@@ -1,0 +1,53 @@
+direction: down
+
+m0: "M0 Foundations" {
+  grid-columns: 4
+  t01: "T01\nRepo foundation"
+  t02: "T02\nModeling guide"
+  t03: "T03\nManifest, schemas"
+  t04: "T04\nGFL toolchain"
+}
+
+m1: "M1 Thin slice end to end" {
+  grid-columns: 3
+  t05: "T05\nThin slice model"
+  t06: "T06\nCompiler core"
+  t07: "T07\nCatalog build"
+  t08: "T08\nGates"
+  t09: "T09\nGraph views v1"
+  t10: "T10\nCatalog polish"
+}
+
+m2: "M2 Transaction spine" {
+  grid-columns: 4
+  t11: "T11\nCustomers, Products"
+  t12: "T12\nInvoicing"
+  t13: "T13\nTreasury"
+  t14: "T14\nPurchasing, Suppliers"
+  t15: "T15\nGL, AP"
+  t16: "T16\nPlatform A"
+  t17: "T17\nPlatform B"
+  t18: "T18\nFlows, check rules"
+}
+
+m3: "M3 Full ERP breadth" {
+  grid-columns: 4
+  t19: "T19\nLogistics, Quality"
+  t20: "T20\nManufacturing"
+  t21: "T21\nAssets, Tax, Controlling"
+  t22: "T22\nBudget, Projects"
+  t23: "T23\nWorkforce, Documents"
+  t24: "T24\nAudit, Integration"
+  t25: "T25\nUniverse schemas"
+  t26: "T26\nViews v2, ADRs"
+}
+
+m4: "M4 Publish and feed back" {
+  grid-columns: 1
+  t27: "T27\nPublish, feed back"
+}
+
+m0 -> m1: "T02, T04 done"
+m1 -> m2: "T10 done"
+m2 -> m3: "T18 done"
+m3 -> m4: "T25, T26 done"
