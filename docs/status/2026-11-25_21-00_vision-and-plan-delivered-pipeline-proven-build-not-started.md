@@ -158,3 +158,17 @@ Ranked by impact. Effort: S under 30 min, M 30 min to 2 h, L over 2 h. Items mar
 1. **Which license does this repo get?** I tried: the repo has no LICENSE file. GFL is proprietary, go-cqrs-lite is MIT. A blueprint that documents a profile for a proprietary language could go either way. It unblocks publishing and hub onboarding.
 2. **GFL: shore 1.0 or pivot to 2.0?** I tried: I read the owner agenda and the worth verdict evidence. Both record the verdict as yours and the evidence as advisory only. It decides which dialect the model is written in long term.
 3. **Where is the catalog site published, and may it be public?** I tried: the hub needs a Forgejo mirror and a headless export. The fleet's website skill points at Firebase. Nothing tells me whether this blueprint is meant to be public or private. It decides the build target for T08 and T27.
+
+## Update, 2026-11-25 21:30 CET
+
+Appended, the report above is unchanged. Done since the report, verified by command:
+
+- N01, N02, N05, N08 are done and now form task T28. The spike, its golden output, the plan data and
+  the renderer are in the repo: `docs/research/spikes/2026-11-25_catalog-v4-model-only/` and
+  `scripts/plan/`. `go run .` there reproduces the golden EventCatalog trees and `architecture.html`.
+- One new verified fact: the D2 export of `catalog/v4 v4.15.1` is not stable across runs
+  (`d2/connections.go:149` iterates a map). The EventCatalog trees and `architecture.html` are stable.
+- The task plan has a second cut: `docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md`,
+  31 tasks, 181 fine tasks of 12 minutes at most, with a mermaid and a D2 execution graph.
+- Still open: N03 (now T29, blocked on Q8), N04 (Q6), N06 and N07 (T31), N09 (T30), N10 (Q7).
+- `git push` is not possible: the repository has no remote.

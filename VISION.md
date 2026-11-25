@@ -127,6 +127,7 @@ Report, Plan to Produce, Request to Service, Hire to Retire, Acquire to Retire.
 
 ## Where to read more
 
-- [Execution plan](docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html): verified inputs, decisions, 27 tasks, 148 fine tasks, risks.
+- [Task plan](docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md): 31 tasks, 181 fine tasks of 12 minutes at most, Pareto tiers, execution graph.
+- [Design and evidence record](docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html): verified inputs, architecture, ERP map, modeling profile, risks, the EventCatalog amendment.
 - [Domain language](docs/DOMAIN_LANGUAGE.md).
 - [Task list](TODO_LIST.md).

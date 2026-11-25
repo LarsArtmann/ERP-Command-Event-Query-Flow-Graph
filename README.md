@@ -45,10 +45,12 @@ compiler between the two. Nothing is written twice.
 
 **Planned, pipeline proven, execution not started** (2026-11-25).
 
-- Done: the [vision](VISION.md), the [execution plan](docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html),
+- Done: the [vision](VISION.md), the [task plan](docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md)
+  (31 tasks), the [design and evidence record](docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html),
   the [task list](TODO_LIST.md), a validated thin slice of the model in `model/`.
-- Proven by a throwaway spike: a model only catalog built with `catalog/v4 v4.15.1` exports a full
-  EventCatalog tree; `@eventcatalog/core 5.18.1` builds it into 168 pages.
+- Proven by a spike that is in the repo: a model only catalog built with `catalog/v4 v4.15.1` exports
+  a full EventCatalog tree; `@eventcatalog/core 5.18.1` builds it into 168 pages. One run is kept as
+  golden output under `docs/research/spikes/`.
 - Not built: the compiler, the graph views, the full ERP model, the published site.
 
 ## Get started
@@ -79,7 +81,8 @@ nix run .#check     # every gate from the plan
 ```text
 model/        the ERP, one GFL file per bounded context (the source of truth)
 schemas/      one JSON Schema per message (planned)
-docs/         plan, diagrams, domain language
+docs/         plans, diagrams, domain language, the spike and its golden output
+scripts/plan/ the data behind every count in the plans, and the renderer
 VISION.md     why this exists and what superb means
 TODO_LIST.md  what is open right now
 AGENTS.md     context for AI sessions

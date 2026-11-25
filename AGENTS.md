@@ -6,14 +6,19 @@ about the upstream tools, and the traps.
 ## Read first
 
 1. `VISION.md`: why, what, scope, success criteria.
-2. `docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html`: verified inputs, decisions, 27 tasks, 148 fine tasks, a dated amendment with the EventCatalog v5 facts.
-3. `TODO_LIST.md`: what is open right now.
-4. `model/sell/sales-orders.gfl`: the modeling profile by example.
+2. `docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md`: the task plan. 31 tasks, 181 fine tasks, Pareto tiers, execution graph.
+3. `docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html`: the design and evidence record. Verified inputs, architecture, modeling profile, risks, the EventCatalog amendment. Its task lists are superseded.
+4. `TODO_LIST.md`: what is open right now.
+5. `model/sell/sales-orders.gfl`: the modeling profile by example.
 
 ## What this repo is
 
 A complete CQRS and event sourced ERP, modeled once in GFL (one file per bounded context), and a
 small compiler that turns the model into graphs and an EventCatalog v5 site.
+
+Also in the repo: the spike that proved the pipeline
+(`docs/research/spikes/2026-11-25_catalog-v4-model-only/`, with golden output) and the data behind
+every count in the plans (`scripts/plan/plan_data.py`).
 
 What it is not: a running ERP, a new language, a new exporter, a place for hand drawn diagrams.
 
@@ -61,6 +66,9 @@ What it is not: a running ERP, a new language, a new exporter, a place for hand 
   is zero findings including warnings.
 - The architecture graph is opt in (`visualiser.architectureGraph.enabled`) and unproven on very
   large catalogs. Core emits `ubiquitous-language.txt` from domain language files.
+- `catalog/v4 v4.15.1` writes identical EventCatalog trees and `architecture.html` across runs. Its
+  D2 export is not stable: `d2/connections.go:149` iterates a map, so edge order changes between
+  runs. Sort D2 output before comparing or rendering it.
 
 ## GFL traps
 
@@ -106,7 +114,9 @@ Planned, not built: `nix run .#catalog`, `nix run .#graphs`, `nix run .#check`.
 ## Conventions
 
 - The plan is a snapshot. Never rewrite it. Open work lives in `TODO_LIST.md`, task IDs unchanged.
-- Every count in the docs comes from the same data set. Recount with a script, never by hand.
+- Every count in the docs comes from `scripts/plan/plan_data.py`. `python3 scripts/plan/render_plan.py --counts`
+  prints the numbers, `--check-todo` verifies `TODO_LIST.md` carries every task and decision id, and a
+  stamp argument rewrites the task plan. Never count by hand and never edit the plan tables by hand.
 - Diagrams: D2 sources live in `docs/architecture-understanding/*.d2`. Render with
   `d2 --layout=elk in.d2 out.svg`. Never hand edit an SVG. `link` is a reserved word in D2:
   a shape named `link` breaks every edge that touches it.
