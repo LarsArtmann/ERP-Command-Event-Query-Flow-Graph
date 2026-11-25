@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "customerId": {
+      "type": "string",
+      "description": "Optional customer filter",
+      "nullable": false,
+      "deprecated": false
+    }
+  }
+}

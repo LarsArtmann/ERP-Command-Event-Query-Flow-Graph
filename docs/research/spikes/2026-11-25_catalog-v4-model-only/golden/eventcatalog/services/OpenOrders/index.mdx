@@ -1,0 +1,31 @@
+---
+id: OpenOrders
+name: Open Orders
+version: 0.1.0
+summary: Read model of orders that are not yet closed
+owners:
+    - sales-core
+receives:
+    -   id: order.placed
+        version: 1.0.0
+    -   id: order.confirmed
+        version: 1.0.0
+    -   id: order.cancelled
+        version: 1.0.0
+    -   id: order.get
+        version: 1.0.0
+    -   id: order.list_open
+        version: 1.0.0
+readsFrom:
+    -   id: open-orders-db
+badges:
+    -   content: projection
+        backgroundColor: green
+        textColor: white
+---
+
+# Open Orders
+
+Read model of orders that are not yet closed
+
+<NodeGraph />

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 2,
+  "resources": [
+    {
+      "id": "OpenOrders",
+      "kind": "services",
+      "version": "0.1.0",
+      "path": "services/OpenOrders/index.mdx"
+    },
+    {
+      "id": "OrderFulfillmentSaga",
+      "kind": "services",
+      "version": "0.1.0",
+      "path": "services/OrderFulfillmentSaga/index.mdx"
+    },
+    {
+      "id": "SalesBackoffice",
+      "kind": "services",
+      "version": "0.1.0",
+      "path": "services/SalesBackoffice/index.mdx"
+    },
+    {
+      "id": "SalesOrder",
+      "kind": "services",
+      "version": "0.1.0",
+      "path": "services/SalesOrder/index.mdx"
+    },
+    {
+      "id": "StockItem",
+      "kind": "services",
+      "version": "0.1.0",
+      "path": "services/StockItem/index.mdx"
+    },
+    {
+      "id": "inventory.reserve",
+      "kind": "commands",
+      "version": "1.0.0",
+      "path": "commands/inventory.reserve/index.mdx"
+    },
+    {
+      "id": "order.cancel",
+      "kind": "commands",
+      "version": "1.0.0",
+      "path": "commands/order.cancel/index.mdx"
+    },
+    {
+      "id": "order.confirm",
+      "kind": "commands",
+      "version": "1.0.0",
+      "path": "commands/order.confirm/index.mdx"
+    },
+    {
+      "id": "order.get",
+      "kind": "commands",
+      "version": "1.0.0",
+      "path": "commands/order.get/index.mdx"
+    },
+    {
+      "id": "order.list_open",
+      "kind": "commands",
+      "version": "1.0.0",
+      "path": "commands/order.list_open/index.mdx"
+    },
+    {
+      "id": "order.place",
+      "kind": "commands",
+      "version": "1.0.0",
+      "path": "commands/order.place/index.mdx"
+    },
+    {
+      "id": "inventory.rejected",
+      "kind": "events",
+      "version": "1.0.0",
+      "path": "events/inventory.rejected/index.mdx"
+    },
+    {
+      "id": "inventory.reserved",
+      "kind": "events",
+      "version": "1.0.0",
+      "path": "events/inventory.reserved/index.mdx"
+    },
+    {
+      "id": "order.cancelled",
+      "kind": "events",
+      "version": "1.0.0",
+      "path": "events/order.cancelled/index.mdx"
+    },
+    {
+      "id": "order.confirmed",
+      "kind": "events",
+      "version": "1.0.0",
+      "path": "events/order.confirmed/index.mdx"
+    },
+    {
+      "id": "order.placed",
+      "kind": "events",
+      "version": "1.0.0",
+      "path": "events/order.placed/index.mdx"
+    },
+    {
+      "id": "order.get",
+      "kind": "queries",
+      "version": "1.0.0",
+      "path": "queries/order.get/index.mdx"
+    },
+    {
+      "id": "order.list_open",
+      "kind": "queries",
+      "version": "1.0.0",
+      "path": "queries/order.list_open/index.mdx"
+    },
+    {
+      "id": "Inventory",
+      "kind": "domains",
+      "version": "0.1.0",
+      "path": "domains/Inventory/index.mdx"
+    },
+    {
+      "id": "SalesOrders",
+      "kind": "domains",
+      "version": "0.1.0",
+      "path": "domains/SalesOrders/index.mdx"
+    },
+    {
+      "id": "open-orders-db",
+      "kind": "containers",
+      "version": "1.0.0",
+      "path": "containers/open-orders-db/index.mdx"
+    },
+    {
+      "id": "sales-order-event-store",
+      "kind": "containers",
+      "version": "1.0.0",
+      "path": "containers/sales-order-event-store/index.mdx"
+    },
+    {
+      "id": "stock-item-event-store",
+      "kind": "containers",
+      "version": "1.0.0",
+      "path": "containers/stock-item-event-store/index.mdx"
+    },
+    {
+      "id": "SalesOrder",
+      "kind": "entities",
+      "version": "1.0.0",
+      "path": "entities/SalesOrder/index.mdx"
+    },
+    {
+      "id": "StockItem",
+      "kind": "entities",
+      "version": "1.0.0",
+      "path": "entities/StockItem/index.mdx"
+    },
+    {
+      "id": "order-to-cash",
+      "kind": "flows",
+      "version": "0.1.0",
+      "path": "flows/order-to-cash/index.mdx"
+    },
+    {
+      "id": "sales-core",
+      "kind": "teams",
+      "version": "",
+      "path": "teams/sales-core.mdx"
+    },
+    {
+      "id": "supply-core",
+      "kind": "teams",
+      "version": "",
+      "path": "teams/supply-core.mdx"
+    }
+  ]
+}

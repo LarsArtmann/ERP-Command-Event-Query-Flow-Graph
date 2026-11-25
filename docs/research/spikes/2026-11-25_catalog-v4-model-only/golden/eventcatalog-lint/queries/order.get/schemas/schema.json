@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "Order identifier",
+      "nullable": false,
+      "deprecated": false
+    }
+  },
+  "required": [
+    "orderId"
+  ]
+}

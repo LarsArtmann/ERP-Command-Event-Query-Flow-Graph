@@ -1,0 +1,29 @@
+---
+id: OrderFulfillmentSaga
+name: Order Fulfillment Saga
+version: 0.1.0
+summary: Reserves stock after an order is placed and confirms the order
+owners:
+    - sales-core
+receives:
+    -   id: order.placed
+        version: 1.0.0
+    -   id: inventory.reserved
+        version: 1.0.0
+    -   id: inventory.rejected
+        version: 1.0.0
+    -   id: inventory.reserve
+        version: 1.0.0
+    -   id: order.confirm
+        version: 1.0.0
+badges:
+    -   content: saga
+        backgroundColor: purple
+        textColor: white
+---
+
+# Order Fulfillment Saga
+
+Reserves stock after an order is placed and confirms the order
+
+<NodeGraph />

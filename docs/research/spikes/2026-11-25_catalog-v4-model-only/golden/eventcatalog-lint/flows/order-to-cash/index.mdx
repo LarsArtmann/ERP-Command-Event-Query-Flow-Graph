@@ -1,0 +1,53 @@
+---
+id: order-to-cash
+name: Order to Cash
+version: 0.1.0
+summary: From a placed order to a reserved order
+steps:
+    -   id: s1
+        title: Sales clerk places the order
+        actor:
+            name: Sales Clerk
+        next_step:
+            id: s2
+    -   id: s2
+        title: Place Order
+        message:
+            id: order.place
+        next_step:
+            id: s3
+    -   id: s3
+        title: Sales Order decides
+        service:
+            id: SalesOrder
+        next_step:
+            id: s4
+    -   id: s4
+        title: Order Placed
+        message:
+            id: order.placed
+        next_step:
+            id: s5
+    -   id: s5
+        title: Fulfillment saga reacts
+        service:
+            id: OrderFulfillmentSaga
+        next_step:
+            id: s6
+    -   id: s6
+        title: Reserve Stock
+        message:
+            id: inventory.reserve
+        next_step:
+            id: s7
+    -   id: s7
+        title: Stock Reserved
+        message:
+            id: inventory.reserved
+---
+
+# Order to Cash
+
+From a placed order to a reserved order
+
+<NodeGraph />

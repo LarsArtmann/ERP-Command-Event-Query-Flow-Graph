@@ -1,0 +1,30 @@
+---
+id: StockItem
+name: Stock Item
+version: 0.1.0
+summary: The stock item write model, one event stream per product per warehouse
+owners:
+    - supply-core
+sends:
+    -   id: inventory.reserved
+        version: 1.0.0
+    -   id: inventory.rejected
+        version: 1.0.0
+receives:
+    -   id: inventory.reserve
+        version: 1.0.0
+writesTo:
+    -   id: stock-item-event-store
+entities:
+    -   id: StockItem
+badges:
+    -   content: aggregate
+        backgroundColor: blue
+        textColor: white
+---
+
+# Stock Item
+
+The stock item write model, one event stream per product per warehouse
+
+<NodeGraph />

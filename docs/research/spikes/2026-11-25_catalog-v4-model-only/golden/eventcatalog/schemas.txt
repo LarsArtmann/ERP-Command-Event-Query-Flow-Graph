@@ -1,0 +1,302 @@
+# Schemas
+
+> All message and entity schemas in this catalog.
+
+## Get Order (v1.0.0)
+Context: Get Order @ Open Orders
+```json
+{
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "Order identifier",
+      "nullable": false,
+      "deprecated": false
+    }
+  },
+  "required": [
+    "orderId"
+  ]
+}
+```
+
+## List Open Orders (v1.0.0)
+Context: List Open Orders @ Open Orders
+```json
+{
+  "type": "object",
+  "properties": {
+    "customerId": {
+      "type": "string",
+      "description": "Optional customer filter",
+      "nullable": false,
+      "deprecated": false
+    }
+  }
+}
+```
+
+## Place Order (v1.0.0)
+Context: Place Order @ Sales Order
+```json
+{
+  "type": "object",
+  "properties": {
+    "customerId": {
+      "type": "string",
+      "description": "Customer identifier",
+      "nullable": false,
+      "deprecated": false
+    },
+    "lines": {
+      "type": "array",
+      "description": "Order lines, at least one",
+      "items": {
+        "type": "object",
+        "description": "One order line",
+        "properties": {
+          "lineNo": {
+            "type": "integer",
+            "description": "Line number, 1-based",
+            "format": "int64",
+            "nullable": false,
+            "deprecated": false
+          },
+          "lineTotal": {
+            "type": "object",
+            "description": "Monetary amount in minor units",
+            "properties": {
+              "amount": {
+                "type": "integer",
+                "description": "Amount in minor units, e.g. cents",
+                "format": "int64",
+                "nullable": false,
+                "deprecated": false
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 code",
+                "nullable": false,
+                "deprecated": false
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "nullable": false,
+            "deprecated": false
+          },
+          "productId": {
+            "type": "string",
+            "description": "Product identifier",
+            "nullable": false,
+            "deprecated": false
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Ordered quantity",
+            "format": "int64",
+            "nullable": false,
+            "deprecated": false
+          },
+          "unitPrice": {
+            "type": "object",
+            "description": "Monetary amount in minor units",
+            "properties": {
+              "amount": {
+                "type": "integer",
+                "description": "Amount in minor units, e.g. cents",
+                "format": "int64",
+                "nullable": false,
+                "deprecated": false
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 code",
+                "nullable": false,
+                "deprecated": false
+              }
+            },
+            "required": [
+              "amount",
+              "currency"
+            ],
+            "nullable": false,
+            "deprecated": false
+          }
+        },
+        "required": [
+          "lineNo",
+          "productId",
+          "quantity",
+          "unitPrice",
+          "lineTotal"
+        ],
+        "nullable": false,
+        "deprecated": false
+      },
+      "nullable": false,
+      "deprecated": false
+    },
+    "orderId": {
+      "type": "string",
+      "description": "Customer-facing order identifier chosen by the client",
+      "nullable": false,
+      "deprecated": false
+    },
+    "placedAt": {
+      "type": "string",
+      "description": "Timestamp of placement",
+      "nullable": false,
+      "deprecated": false
+    }
+  },
+  "required": [
+    "orderId",
+    "customerId",
+    "placedAt",
+    "lines"
+  ]
+}
+```
+
+## Cancel Order (v1.0.0)
+Context: Cancel Order @ Sales Order
+```json
+{
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "Order identifier",
+      "nullable": false,
+      "deprecated": false
+    },
+    "reason": {
+      "type": "string",
+      "description": "Cancellation reason",
+      "nullable": false,
+      "deprecated": false
+    }
+  },
+  "required": [
+    "orderId",
+    "reason"
+  ]
+}
+```
+
+## Confirm Order (v1.0.0)
+Context: Confirm Order @ Sales Order
+```json
+{
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "Order identifier",
+      "nullable": false,
+      "deprecated": false
+    }
+  },
+  "required": [
+    "orderId"
+  ]
+}
+```
+
+## Order Placed (v1.0.0)
+Context: Order Placed @ Sales Order
+```json
+{
+  "type": "object",
+  "properties": {
+    "customerId": {
+      "type": "string",
+      "description": "Customer identifier",
+      "nullable": false,
+      "deprecated": false
+    },
+    "orderId": {
+      "type": "string",
+      "description": "Order identifier",
+      "nullable": false,
+      "deprecated": false
+    },
+    "placedAt": {
+      "type": "string",
+      "description": "Timestamp of placement",
+      "nullable": false,
+      "deprecated": false
+    },
+    "total": {
+      "type": "object",
+      "description": "Monetary amount in minor units",
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "description": "Amount in minor units, e.g. cents",
+          "format": "int64",
+          "nullable": false,
+          "deprecated": false
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code",
+          "nullable": false,
+          "deprecated": false
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "nullable": false,
+      "deprecated": false
+    }
+  },
+  "required": [
+    "orderId",
+    "customerId",
+    "placedAt",
+    "total"
+  ]
+}
+```
+
+## Reserve Stock (v1.0.0)
+Context: Reserve Stock @ Stock Item
+```json
+{
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "Order identifier",
+      "nullable": false,
+      "deprecated": false
+    },
+    "quantity": {
+      "type": "integer",
+      "description": "Quantity to reserve",
+      "format": "int64",
+      "nullable": false,
+      "deprecated": false
+    },
+    "stockItemId": {
+      "type": "string",
+      "description": "Stock item identifier",
+      "nullable": false,
+      "deprecated": false
+    }
+  },
+  "required": [
+    "stockItemId",
+    "quantity",
+    "orderId"
+  ]
+}
+```
+

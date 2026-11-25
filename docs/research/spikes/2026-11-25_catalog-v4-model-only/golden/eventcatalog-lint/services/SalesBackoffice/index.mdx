@@ -1,0 +1,27 @@
+---
+id: SalesBackoffice
+name: Sales Backoffice
+version: 0.1.0
+summary: HTTP entry point of the sales back office
+owners:
+    - sales-core
+receives:
+    -   id: order.place
+        version: 1.0.0
+    -   id: order.cancel
+        version: 1.0.0
+    -   id: order.get
+        version: 1.0.0
+    -   id: order.list_open
+        version: 1.0.0
+badges:
+    -   content: gateway
+        backgroundColor: orange
+        textColor: white
+---
+
+# Sales Backoffice
+
+HTTP entry point of the sales back office
+
+<NodeGraph />

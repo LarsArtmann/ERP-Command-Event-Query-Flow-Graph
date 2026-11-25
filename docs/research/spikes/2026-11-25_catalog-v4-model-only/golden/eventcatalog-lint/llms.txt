@@ -1,0 +1,95 @@
+# ERP Blueprint
+
+> Auto-generated catalog summary for LLM consumption.
+
+## Open Orders (OpenOrders)
+Read model of orders that are not yet closed
+
+### Events
+- Order Placed (v1.0.0) [receives]: An order was placed
+- Order Confirmed (v1.0.0) [receives]: Stock was reserved for the order
+- Order Cancelled (v1.0.0) [receives]: An open order was cancelled
+
+### Queries
+- Get Order (v1.0.0): One order by identifier
+- List Open Orders (v1.0.0): All orders that are not closed
+
+## Order Fulfillment Saga (OrderFulfillmentSaga)
+Reserves stock after an order is placed and confirms the order
+
+### Commands
+- Reserve Stock (v1.0.0): Reserves stock for an order
+- Confirm Order (v1.0.0): Confirms an order whose stock is reserved
+
+### Events
+- Order Placed (v1.0.0) [receives]: An order was placed
+- Stock Reserved (v1.0.0) [receives]: Stock was reserved for an order line
+- Stock Reservation Rejected (v1.0.0) [receives]: Stock could not be reserved
+
+## Sales Backoffice (SalesBackoffice)
+HTTP entry point of the sales back office
+
+### Commands
+- Place Order (v1.0.0): Places a new sales order
+- Cancel Order (v1.0.0): Cancels an open order
+- Get Order (v1.0.0): One order by identifier
+- List Open Orders (v1.0.0): All orders that are not closed
+
+## Sales Order (SalesOrder)
+The sales order write model, one event stream per order
+
+### Commands
+- Place Order (v1.0.0): Places a new sales order
+- Cancel Order (v1.0.0): Cancels an open order
+- Confirm Order (v1.0.0): Confirms an order whose stock is reserved
+
+### Events
+- Order Placed (v1.0.0) [sends]: An order was placed
+- Order Confirmed (v1.0.0) [sends]: Stock was reserved for the order
+- Order Cancelled (v1.0.0) [sends]: An open order was cancelled
+
+## Stock Item (StockItem)
+The stock item write model, one event stream per product per warehouse
+
+### Commands
+- Reserve Stock (v1.0.0): Reserves stock for an order
+
+### Events
+- Stock Reserved (v1.0.0) [sends]: Stock was reserved for an order line
+- Stock Reservation Rejected (v1.0.0) [sends]: Stock could not be reserved
+
+## Data Store: Open Orders Read Model (open-orders-db)
+Type: database
+Technology: sqlite
+Projection of orders that are not closed
+
+## Data Store: Sales Order Event Store (sales-order-event-store)
+Type: database
+Technology: sqlite
+Append-only journal of sales order streams
+
+## Data Store: Stock Item Event Store (stock-item-event-store)
+Type: database
+Technology: sqlite
+Append-only journal of stock item streams
+
+## Flow: Order to Cash (order-to-cash)
+From a placed order to a reserved order
+Steps: 7
+
+## Team: Sales Core (sales-core)
+
+## Team: Supply Core (supply-core)
+
+## Domain: Inventory (Inventory)
+Stock on hand, reservations and movements
+Services: StockItem
+
+## Domain: Sales Orders (SalesOrders)
+Sales orders from placement to closure
+Services: SalesOrder, OrderFulfillmentSaga, OpenOrders, SalesBackoffice
+
+## Entity: Sales Order (SalesOrder)
+
+## Entity: Stock Item (StockItem)
+

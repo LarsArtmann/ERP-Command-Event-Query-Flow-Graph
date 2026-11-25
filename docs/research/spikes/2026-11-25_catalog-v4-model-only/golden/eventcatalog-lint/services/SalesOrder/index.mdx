@@ -1,0 +1,36 @@
+---
+id: SalesOrder
+name: Sales Order
+version: 0.1.0
+summary: The sales order write model, one event stream per order
+owners:
+    - sales-core
+sends:
+    -   id: order.placed
+        version: 1.0.0
+    -   id: order.confirmed
+        version: 1.0.0
+    -   id: order.cancelled
+        version: 1.0.0
+receives:
+    -   id: order.place
+        version: 1.0.0
+    -   id: order.cancel
+        version: 1.0.0
+    -   id: order.confirm
+        version: 1.0.0
+writesTo:
+    -   id: sales-order-event-store
+entities:
+    -   id: SalesOrder
+badges:
+    -   content: aggregate
+        backgroundColor: blue
+        textColor: white
+---
+
+# Sales Order
+
+The sales order write model, one event stream per order
+
+<NodeGraph />

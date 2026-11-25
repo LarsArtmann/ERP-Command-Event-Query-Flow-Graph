@@ -1,0 +1,392 @@
+title: {
+  label: "ERP Blueprint"
+  near: top-center
+  shape: text
+  style: {
+    font-size: 28
+    bold: true
+    underline: true
+  }
+}
+
+classes: {
+  service: {
+    style: {
+      fill: "#e8f5e9"
+      stroke: "#2e7d32"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1b5e20"
+      bold: true
+    }
+  }
+  command: {
+    style: {
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      stroke-width: 2
+      border-radius: 6
+      font-color: "#0d47a1"
+    }
+  }
+  event: {
+    style: {
+      fill: "#fce4ec"
+      stroke: "#c62828"
+      stroke-width: 2
+      border-radius: 6
+      font-color: "#b71c1c"
+    }
+  }
+  query: {
+    style: {
+      fill: "#f3e5f5"
+      stroke: "#6a1b9a"
+      stroke-width: 2
+      border-radius: 6
+      font-color: "#4a148c"
+    }
+  }
+  entity: {
+    style: {
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      stroke-width: 2
+      border-radius: 6
+      font-color: "#006064"
+    }
+  }
+  dataProduct: {
+    style: {
+      fill: "#fff8e1"
+      stroke: "#f57f17"
+      stroke-width: 2
+      border-radius: 6
+      font-color: "#e65100"
+    }
+  }
+  agent: {
+    style: {
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      stroke-width: 2
+      border-radius: 6
+      font-color: "#4a148c"
+    }
+  }
+}
+
+openorders: {
+  class: service
+  label: "Open Orders"
+  direction: down
+
+  order_placed: {
+    class: event
+    shape: queue
+    label: "Order Placed (v1.0.0)"
+    tooltip: "An order was placed"
+  }
+  order_confirmed: {
+    class: event
+    shape: queue
+    label: "Order Confirmed (v1.0.0)"
+    tooltip: "Stock was reserved for the order"
+  }
+  order_cancelled: {
+    class: event
+    shape: queue
+    label: "Order Cancelled (v1.0.0)"
+    tooltip: "An open order was cancelled"
+  }
+  order_get: {
+    class: query
+    label: "Get Order (v1.0.0)"
+    tooltip: "One order by identifier\nFields: orderId: string — Order identifier"
+  }
+  order_list_open: {
+    class: query
+    label: "List Open Orders (v1.0.0)"
+    tooltip: "All orders that are not closed\nFields: customerId: string — Optional customer filter"
+  }
+  openorders.order_placed -> openorders: "receives"
+  openorders.order_confirmed -> openorders: "receives"
+  openorders.order_cancelled -> openorders: "receives"
+  openorders -> openorders.order_get: "handles"
+  openorders -> openorders.order_list_open: "handles"
+
+}
+
+orderfulfillmentsaga: {
+  class: service
+  label: "Order Fulfillment Saga"
+  direction: down
+
+  inventory_reserve: {
+    class: command
+    label: "Reserve Stock (v1.0.0)"
+    tooltip: "Reserves stock for an order"
+  }
+  order_confirm: {
+    class: command
+    label: "Confirm Order (v1.0.0)"
+    tooltip: "Confirms an order whose stock is reserved"
+  }
+  order_placed: {
+    class: event
+    shape: queue
+    label: "Order Placed (v1.0.0)"
+    tooltip: "An order was placed"
+  }
+  inventory_reserved: {
+    class: event
+    shape: queue
+    label: "Stock Reserved (v1.0.0)"
+    tooltip: "Stock was reserved for an order line"
+  }
+  inventory_rejected: {
+    class: event
+    shape: queue
+    label: "Stock Reservation Rejected (v1.0.0)"
+    tooltip: "Stock could not be reserved"
+  }
+  orderfulfillmentsaga -> orderfulfillmentsaga.inventory_reserve: "receives"
+  orderfulfillmentsaga -> orderfulfillmentsaga.order_confirm: "receives"
+  orderfulfillmentsaga.order_placed -> orderfulfillmentsaga: "receives"
+  orderfulfillmentsaga.inventory_reserved -> orderfulfillmentsaga: "receives"
+  orderfulfillmentsaga.inventory_rejected -> orderfulfillmentsaga: "receives"
+
+}
+
+salesbackoffice: {
+  class: service
+  label: "Sales Backoffice"
+  direction: down
+
+  order_place: {
+    class: command
+    label: "Place Order (v1.0.0)"
+    tooltip: "Places a new sales order"
+  }
+  order_cancel: {
+    class: command
+    label: "Cancel Order (v1.0.0)"
+    tooltip: "Cancels an open order"
+  }
+  order_get: {
+    class: command
+    label: "Get Order (v1.0.0)"
+    tooltip: "One order by identifier"
+  }
+  order_list_open: {
+    class: command
+    label: "List Open Orders (v1.0.0)"
+    tooltip: "All orders that are not closed"
+  }
+  salesbackoffice -> salesbackoffice.order_place: "receives"
+  salesbackoffice -> salesbackoffice.order_cancel: "receives"
+  salesbackoffice -> salesbackoffice.order_get: "receives"
+  salesbackoffice -> salesbackoffice.order_list_open: "receives"
+
+}
+
+salesorder: {
+  class: service
+  label: "Sales Order"
+  direction: down
+
+  order_place: {
+    class: command
+    label: "Place Order (v1.0.0)"
+    tooltip: "Places a new sales order\nFields: customerId: string — Customer identifier, lines: array — Order lines, at least one, orderId: string — Customer-facing order identifier chosen by the client, placedAt: string — Timestamp of placement"
+  }
+  order_cancel: {
+    class: command
+    label: "Cancel Order (v1.0.0)"
+    tooltip: "Cancels an open order\nFields: orderId: string — Order identifier, reason: string — Cancellation reason"
+  }
+  order_confirm: {
+    class: command
+    label: "Confirm Order (v1.0.0)"
+    tooltip: "Confirms an order whose stock is reserved\nFields: orderId: string — Order identifier"
+  }
+  order_placed: {
+    class: event
+    shape: queue
+    label: "Order Placed (v1.0.0)"
+    tooltip: "An order was placed\nFields: customerId: string — Customer identifier, orderId: string — Order identifier, placedAt: string — Timestamp of placement, total: object — Monetary amount in minor units"
+  }
+  order_confirmed: {
+    class: event
+    shape: queue
+    label: "Order Confirmed (v1.0.0)"
+    tooltip: "Stock was reserved for the order"
+  }
+  order_cancelled: {
+    class: event
+    shape: queue
+    label: "Order Cancelled (v1.0.0)"
+    tooltip: "An open order was cancelled"
+  }
+  salesorder -> salesorder.order_place: "receives"
+  salesorder -> salesorder.order_cancel: "receives"
+  salesorder -> salesorder.order_confirm: "receives"
+  salesorder.order_placed -> salesorder: "publishes"
+  salesorder.order_confirmed -> salesorder: "publishes"
+  salesorder.order_cancelled -> salesorder: "publishes"
+
+}
+
+stockitem: {
+  class: service
+  label: "Stock Item"
+  direction: down
+
+  inventory_reserve: {
+    class: command
+    label: "Reserve Stock (v1.0.0)"
+    tooltip: "Reserves stock for an order\nFields: orderId: string — Order identifier, quantity: integer — Quantity to reserve, stockItemId: string — Stock item identifier"
+  }
+  inventory_reserved: {
+    class: event
+    shape: queue
+    label: "Stock Reserved (v1.0.0)"
+    tooltip: "Stock was reserved for an order line"
+  }
+  inventory_rejected: {
+    class: event
+    shape: queue
+    label: "Stock Reservation Rejected (v1.0.0)"
+    tooltip: "Stock could not be reserved"
+  }
+  stockitem -> stockitem.inventory_reserve: "receives"
+  stockitem.inventory_reserved -> stockitem: "publishes"
+  stockitem.inventory_rejected -> stockitem: "publishes"
+
+}
+
+salesorder.order_placed -> openorders.order_placed: "order.placed" {
+  style: {
+    stroke: "#c62828"
+    stroke-width: 2
+    animated: true
+  }
+}
+
+salesorder.order_placed -> orderfulfillmentsaga.order_placed: "order.placed" {
+  style: {
+    stroke: "#c62828"
+    stroke-width: 2
+    animated: true
+  }
+}
+
+salesorder.order_confirmed -> openorders.order_confirmed: "order.confirmed" {
+  style: {
+    stroke: "#c62828"
+    stroke-width: 2
+    animated: true
+  }
+}
+
+salesorder.order_cancelled -> openorders.order_cancelled: "order.cancelled" {
+  style: {
+    stroke: "#c62828"
+    stroke-width: 2
+    animated: true
+  }
+}
+
+stockitem.inventory_reserved -> orderfulfillmentsaga.inventory_reserved: "inventory.reserved" {
+  style: {
+    stroke: "#c62828"
+    stroke-width: 2
+    animated: true
+  }
+}
+
+stockitem.inventory_rejected -> orderfulfillmentsaga.inventory_rejected: "inventory.rejected" {
+  style: {
+    stroke: "#c62828"
+    stroke-width: 2
+    animated: true
+  }
+}
+
+
+entity_salesorder: {
+  class: entity
+  label: "Sales Order [Aggregate Root]"
+  shape: cylinder
+  tooltip: "Identifier: orderId\nProperties: orderId: string (required), customerId: string (required)"
+}
+
+entity_stockitem: {
+  class: entity
+  label: "Stock Item [Aggregate Root]"
+  shape: cylinder
+  tooltip: "Identifier: stockItemId"
+}
+
+entity_salesorder -> entity_customer: "many-to-one" {
+  style: {
+    stroke: "#00838f"
+    stroke-dash: 3
+  }
+}
+
+domain_inventory: {
+  label: "Inventory"
+  shape: text
+  style: {
+    font-size: 16
+    bold: true
+    font-color: "#424242"
+  }
+}
+
+domain_inventory -> stockitem: "contains" {
+  style: {
+    stroke: "#bdbdbd"
+    stroke-dash: 3
+  }
+}
+
+domain_salesorders: {
+  label: "Sales Orders"
+  shape: text
+  style: {
+    font-size: 16
+    bold: true
+    font-color: "#424242"
+  }
+}
+
+domain_salesorders -> salesorder: "contains" {
+  style: {
+    stroke: "#bdbdbd"
+    stroke-dash: 3
+  }
+}
+
+domain_salesorders -> orderfulfillmentsaga: "contains" {
+  style: {
+    stroke: "#bdbdbd"
+    stroke-dash: 3
+  }
+}
+
+domain_salesorders -> openorders: "contains" {
+  style: {
+    stroke: "#bdbdbd"
+    stroke-dash: 3
+  }
+}
+
+domain_salesorders -> salesbackoffice: "contains" {
+  style: {
+    stroke: "#bdbdbd"
+    stroke-dash: 3
+  }
+}
+

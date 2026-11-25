@@ -1,0 +1,20 @@
+---
+id: SalesOrder
+name: Sales Order
+version: 1.0.0
+aggregateRoot: true
+identifier: orderId
+properties:
+    -   name: orderId
+        type: string
+        required: true
+    -   name: customerId
+        type: string
+        required: true
+        references: Customer
+        relationType: many-to-one
+---
+
+# Sales Order
+
+<NodeGraph />
