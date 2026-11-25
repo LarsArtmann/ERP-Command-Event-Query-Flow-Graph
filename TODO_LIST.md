@@ -49,6 +49,21 @@ Tick an item here when it is done. Keep IDs: the plan refers to them.
 
 - [ ] **T27 Publish and feed back** (after T25, T26): Static site, hub recipe, upstream requirement packs, leg C verdict. _~85 min_
 
+## From the status report 2026-11-25 21:00
+
+New items, not part of the 27 plan tasks. Source: `docs/status/2026-11-25_21-00_vision-and-plan-delivered-pipeline-proven-build-not-started.md`.
+
+- [ ] **N01 Move the spike into the repo** with a README and its exact commands. Today it lives only in `/tmp/erp-plan/spike/`.
+- [ ] **N02 Commit the plan data and generator** so every count can be recomputed. Today it lives only in `/tmp/erp-plan/gen/`.
+- [ ] **N03 Screenshot the plan in a browser** and fix what looks wrong. Firefox was blocked when the plan was written.
+- [ ] **N04 Add a LICENSE file.** Needs the owner's choice.
+- [ ] **N05 Commit the spike's EventCatalog tree** as the golden output for the seed model.
+- [ ] **N06 Draft the upstream issue for `catalog/v4`**: honor direction for commands and queries, add message triggers.
+- [ ] **N07 Draft the upstream issues for GFL**: domain qualified module path and a tag, `Import` resolution.
+- [ ] **N08 Add the amendment time to the plan.**
+- [ ] **N09 Run the README get started commands from a clean clone.**
+- [ ] **N10 Confirm or rename** `erp-graph` and `ERP Blueprint`.
+
 ## Owner decisions
 
 - [ ] Q1 Approve the plan as written.
