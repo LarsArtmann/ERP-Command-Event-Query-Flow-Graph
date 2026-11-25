@@ -1739,7 +1739,7 @@
           <li>GFL is proprietary and marked unfree in its flake; building it in Nix needs unfree packages allowed.</li>
         </ul>
 
-        <h2 id="amendment"><span class="num">&diams;</span>Amendment, 2026-11-25, later the same day</h2>
+        <h2 id="amendment"><span class="num">&diams;</span>Amendment, 2026-11-25 21:00 CET</h2>
         <p>
           The EventCatalog v5 source research finished after this plan was first spliced. It read the docs
           and zod schemas in <code>event-catalog/eventcatalog</code> at commit <code>8140a7c</code>. No
@@ -1764,6 +1764,16 @@
           Task wording changed in this amendment: T06 (MDX safe text), T08 (warnings included), T26
           (architecture graph measurement). Task count, fine task count and minutes are unchanged.
         </p>
+        <div class="callout callout-warning">
+          <strong>Second note, 2026-11-25 21:22 CET: the task lists are superseded.</strong>
+          Sections 08 to 11 (27 tasks, 148 fine tasks) are replaced by
+          <code>docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md</code>: 31 tasks, 181 fine
+          tasks of 12 minutes at most, computed from <code>scripts/plan/plan_data.py</code>. Design,
+          verified inputs, risks and this amendment still stand. One fact was verified after the amendment:
+          the D2 exporter of <code>catalog/v4 v4.15.1</code> does not emit edges in a stable order
+          (<code>d2/connections.go:149</code> iterates a map; three runs, one differed). Gate V6 therefore
+          sorts D2 output before it is compared.
+        </div>
 
         <h2 id="sources"><span class="num">&diams;</span>Sources</h2>
         <div class="dep-tree">

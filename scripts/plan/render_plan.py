@@ -33,6 +33,8 @@ FINE_DONE = {
     "Annotate the HTML plan amendment with its time",
     "README and AGENTS truth pass",
     "TODO_LIST: map the status report items to task ids",
+    "README, VISION, AGENTS, DOMAIN_LANGUAGE first pass",
+    "Commit the validated seed",
 }
 BLOCKED = {"T29": "Q8"}
 
