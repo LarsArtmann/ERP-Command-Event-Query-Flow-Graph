@@ -293,9 +293,21 @@ def render_markdown(stamp: str, fine: list[tuple[str, str, int]], minutes: dict[
     return "\n".join(parts)
 
 
+def check_todo(repo: Path, minutes: dict[str, int]) -> list[str]:
+    """Return the task and decision ids that TODO_LIST.md does not carry."""
+    path = repo / "TODO_LIST.md"
+    if not path.exists():
+        return ["TODO_LIST.md is missing"]
+    text = path.read_text(encoding="utf-8")
+    missing = [f"{task[0]} ({minutes[task[0]]} min)" for task in TASKS if f"**{task[0]} " not in text]
+    missing.extend(f"{decision[0]} ({decision[1]})" for decision in DECISIONS if f"**{decision[0]}" not in text)
+    return missing
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--counts", action="store_true", help="print the computed numbers")
+    parser.add_argument("--check-todo", action="store_true", help="verify TODO_LIST.md carries every task and decision id")
     parser.add_argument("stamp", nargs="?", help="YYYY-MM-DD_HH-MM. Writes the plan and the D2 source")
     arguments = parser.parse_args()
 
@@ -304,6 +316,12 @@ def main() -> int:
     verify(fine, minutes)
     totals = counts()
     total_minutes = sum(minutes.values())
+    repo = Path(__file__).resolve().parents[2]
+
+    if arguments.check_todo:
+        missing = check_todo(repo, minutes)
+        print("TODO_LIST.md carries every task and decision id" if not missing else "missing from TODO_LIST.md:\n" + "\n".join(missing))
+        return 1 if missing else 0
 
     if arguments.counts or not arguments.stamp:
         summary = dict(totals, tasks=len(TASKS), fine=len(fine), minutes=total_minutes)
@@ -312,7 +330,6 @@ def main() -> int:
             print(f"{task[0]} {minutes[task[0]]:>3} min  {state_of(task[0], minutes, fine)}")
         return 0
 
-    repo = Path(__file__).resolve().parents[2]
     plan = repo / "docs" / "planning" / f"{arguments.stamp}_{PLAN_SLUG}.md"
     diagram = repo / "docs" / "architecture-understanding" / f"{arguments.stamp}_{PLAN_SLUG}-execution-graph.d2"
     plan.write_text(render_markdown(arguments.stamp, fine, minutes), encoding="utf-8")
