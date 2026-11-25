@@ -1,26 +1,17 @@
-direction: right
-
-title: {
-  label: "ERP blueprint: 27 bounded contexts in 6 groups"
-  near: top-center
-  shape: text
-}
+direction: down
 
 sell: "Sell" {
-  direction: down
   customers: "Customers"
   products: "Products"
   salesorders: "SalesOrders"
 }
 
 buy: "Buy" {
-  direction: down
   suppliers: "Suppliers"
   purchasing: "Purchasing"
 }
 
 operate: "Operate" {
-  direction: down
   inventory: "Inventory"
   logistics: "Logistics"
   manufacturing: "Manufacturing"
@@ -28,7 +19,7 @@ operate: "Operate" {
 }
 
 finance: "Finance" {
-  direction: down
+  grid-columns: 2
   invoicing: "Invoicing"
   treasury: "Treasury"
   generalledger: "GeneralLedger"
@@ -40,13 +31,12 @@ finance: "Finance" {
 }
 
 people_work: "People & Work" {
-  direction: down
   workforce: "Workforce"
   projectsandservices: "ProjectsAndServices"
 }
 
 platform: "Platform" {
-  direction: down
+  grid-columns: 2
   identityandaccess: "IdentityAndAccess"
   approvals: "Approvals"
   notifications: "Notifications"

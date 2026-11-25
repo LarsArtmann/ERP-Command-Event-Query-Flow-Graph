@@ -19,7 +19,7 @@ Tick an item here when it is done. Keep IDs: the plan refers to them.
 - [ ] **T05 Thin slice model** (after T02, T04): SalesOrders, Inventory and the Order to Cash flow modeled. _~60 min_
 - [ ] **T06 Compiler core** (after T03, T05): Causal model, GFL JSON front end and profile linter. _~100 min_
 - [ ] **T07 Catalog build** (after T06): Causal model to catalog/v4 Builder to the existing exporters. _~90 min_
-- [ ] **T08 Gates** (after T07): Linter zero findings and a green site build on every change. _~60 min_
+- [ ] **T08 Gates** (after T07): Linter zero findings, warnings included, and a green site build on every change. _~60 min_
 - [ ] **T09 Graph views v1** (after T07): Five views rendered as SVG with one semantic palette. _~100 min_
 - [ ] **T10 Catalog polish** (after T08): A catalog a newcomer can read: landing page, guide, ADRs. _~75 min_
 

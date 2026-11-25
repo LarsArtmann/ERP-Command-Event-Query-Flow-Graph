@@ -6,7 +6,7 @@ about the upstream tools, and the traps.
 ## Read first
 
 1. `VISION.md`: why, what, scope, success criteria.
-2. `docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html`: verified inputs, decisions, 27 tasks, 148 fine tasks.
+2. `docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html`: verified inputs, decisions, 27 tasks, 148 fine tasks, a dated amendment with the EventCatalog v5 facts.
 3. `TODO_LIST.md`: what is open right now.
 4. `model/sell/sales-orders.gfl`: the modeling profile by example.
 
@@ -49,6 +49,18 @@ What it is not: a running ERP, a new language, a new exporter, a place for hand 
   1.4.0. Core reads `domains/*/subdomains/*/index.mdx`: one nesting level.
 - EventCatalog core is BSL 1.1, source available. Free use for LarsArtmann is recorded in the
   go-cqrs-lite `catalog/v4/README.md`.
+- EventCatalog v5 semantics, read in the docs source at commit `8140a7c`: a command or query sits in
+  `sends` of the service that dispatches it and in `receives` of the service that handles it. So the
+  exporter direction gap above is a real defect, not a style choice.
+- `receives[].triggers` with `condition` is EventCatalog's native causality edge: a received message
+  causes the service to send other messages. `catalog/v4` has no field for it yet. It is the target
+  for every `@trigger` scenario.
+- Unknown frontmatter keys fail the EventCatalog build; custom keys need `x-`. A body or summary
+  containing `<` or `{` is parsed as MDX and can break the build. EventCatalog needs Node.js 22.
+- Linter defaults: owner and summary are errors, description and schema are warnings. The gate here
+  is zero findings including warnings.
+- The architecture graph is opt in (`visualiser.architectureGraph.enabled`) and unproven on very
+  large catalogs. Core emits `ubiquitous-language.txt` from domain language files.
 
 ## GFL traps
 
@@ -64,6 +76,7 @@ What it is not: a running ERP, a new language, a new exporter, a place for hand 
 - An indented `@key:` line directly after an unquoted Description block is swallowed into the
   description.
 - GFL is proprietary and marked unfree in its flake. A Nix build needs unfree packages allowed.
+- Summaries and descriptions in the model must not contain `<` or `{`. They end up in MDX pages.
 
 ## Modeling profile in five lines
 
