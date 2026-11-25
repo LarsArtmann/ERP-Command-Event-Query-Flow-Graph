@@ -37,7 +37,7 @@ go-cqrs-lite's existing `catalog/v4` builder, whose exporters already write Even
 an architecture page. Payloads live once, as JSON Schema per message. The language stays in GFL,
 the exporters stay in go-cqrs-lite, and this repo holds only the model and the compiler.
 
-This was proven on 2026-11-25 with a throwaway spike on six services: a model only catalog exported
+This was proven on 2026-11-25 with a spike on six services, kept in the repo with golden output: a model only catalog exported
 34 EventCatalog files, a D2 diagram and an architecture page, and `@eventcatalog/core 5.18.1` built
 168 pages with link validation green.
 
