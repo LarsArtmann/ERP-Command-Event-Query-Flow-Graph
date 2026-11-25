@@ -1,0 +1,72 @@
+# Sales Orders: the sell-side transaction spine.
+Domain: SalesOrders
+  @description: "Sales orders from placement to closure"
+  @owner: "sales-core"
+  @version: "0.1.0"
+
+Feature: SalesOrder
+  @kind: "aggregate"
+  @entity: "SalesOrder"
+  @data-store: "sales-order-event-store"
+
+Description:
+  The sales order write model. One event stream per order.
+
+
+Scenario: Placing an order
+  @decision, @happy-path
+  When the command "order.place" is dispatched
+  Then the events "order.placed" are recorded
+
+Scenario: Cancelling an open order
+  @decision
+  When the command "order.cancel" is dispatched
+  Then the events "order.cancelled" are recorded
+
+Scenario: Confirming a reservation
+  @decision
+  When the command "order.confirm" is dispatched
+  Then the events "order.confirmed" are recorded
+
+Feature: OrderFulfillmentSaga
+  @kind: "saga"
+
+Description:
+  Reserves stock after an order is placed and confirms the order.
+
+Relationships:
+  ListensFrom: SalesOrder with events="order.placed"
+  EmitsTo: StockItem with commands="inventory.reserve"
+  ListensFrom: StockItem with events="inventory.reserved, inventory.rejected"
+  EmitsTo: SalesOrder with commands="order.confirm"
+
+Scenario: A placed order reserves stock
+  @trigger
+  When the event "order.placed" is observed
+  Then the commands "inventory.reserve" are dispatched
+
+Scenario: A reservation confirms the order
+  @trigger
+  When the event "inventory.reserved" is observed
+  Then the commands "order.confirm" are dispatched
+
+Feature: OpenOrders
+  @kind: "projection"
+  @data-store: "open-orders-db"
+
+Description:
+  Read model of orders that are not yet closed.
+
+Relationships:
+  ListensFrom: SalesOrder with events="order.placed, order.confirmed, order.cancelled"
+  ProvidesTo: SalesBackoffice with queries="order.get, order.list_open"
+
+Feature: SalesBackoffice
+  @kind: "gateway"
+  @actor: "SalesClerk"
+
+Description:
+  HTTP entry point of the sales back office.
+
+Relationships:
+  EmitsTo: SalesOrder with commands="order.place, order.cancel"

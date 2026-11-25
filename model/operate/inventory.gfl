@@ -1,0 +1,23 @@
+# Inventory: stock on hand, reservations and movements.
+Domain: Inventory
+  @description: "Stock on hand, reservations and movements"
+  @owner: "supply-core"
+  @version: "0.1.0"
+
+Feature: StockItem
+  @kind: "aggregate"
+  @entity: "StockItem"
+  @data-store: "stock-item-event-store"
+
+Description:
+  The stock item write model. One event stream per product per warehouse.
+
+Scenario: Reserving stock
+  @decision, @happy-path
+  When the command "inventory.reserve" is dispatched
+  Then the events "inventory.reserved" are recorded
+
+Scenario: Reserving more than is on hand
+  @decision
+  When the command "inventory.reserve" is dispatched
+  Then the command "inventory.reserve" is rejected with "InsufficientStock"

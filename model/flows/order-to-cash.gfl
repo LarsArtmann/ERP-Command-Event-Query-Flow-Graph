@@ -1,0 +1,24 @@
+# Cross-context business flows. One feature per flow, one scenario per variant.
+Feature: OrderToCash
+  @kind: "flow"
+  @title: "Order to Cash"
+
+Description:
+  From a placed order to a booked payment.
+
+Scenario: Order is placed, reserved and confirmed
+  @happy-path
+  When the command "order.place" is dispatched
+  Then the event "order.placed" is recorded
+  And the command "inventory.reserve" is dispatched
+  And the event "inventory.reserved" is recorded
+  And the command "order.confirm" is dispatched
+  And the event "order.confirmed" is recorded
+  And the query "order.get" is asked
+
+Scenario: Order is placed but stock is short
+  @exception
+  When the command "order.place" is dispatched
+  Then the event "order.placed" is recorded
+  And the command "inventory.reserve" is dispatched
+  And the query "order.list_open" is asked
