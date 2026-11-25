@@ -1,0 +1,48 @@
+direction: right
+
+title: {
+  label: "ERP blueprint pipeline: one model, every artifact derived"
+  near: top-center
+  shape: text
+}
+
+inputs: "Sources of truth" {
+  gfl: "model/**/*.gfl | One file per bounded context | GFL 1.0 + CQRS profile"
+  schemas: "schemas/**/*.schema.json | Message universe: payloads"
+  manifest: "blueprint.yaml | Domain groups, contexts, teams, versions"
+}
+
+gfl: "gfl CLI (graph-features-language, pinned commit)" {
+  validate: "gfl validate | merged document + event universe"
+  json: "gfl export json | normalized model"
+}
+
+erp: "erp-graph (this repo)" {
+  link: "merge + profile lint | causal model: 5 node kinds, 5 edge kinds"
+  catalog: "catalog build | go-cqrs-lite catalog/v4 Builder"
+  views: "graph views | 9 views, one palette"
+}
+
+exporters: "go-cqrs-lite catalog/v4 exporters (reused, not rewritten)" {
+  ec: "EventCatalog MDX tree | default + plain ref"
+  d2: "D2 diagram"
+  html: "architecture.html"
+}
+
+site: "EventCatalog v5 site" {shape: page}
+graphs: "graphs/*.svg" {shape: page}
+gates: "Gates | linter zero findings | build green | every flow hop is an edge" {style.stroke-dash: 3}
+
+inputs.gfl -> gfl.validate
+inputs.gfl -> gfl.json
+gfl.json -> erp.link
+inputs.manifest -> erp.link
+inputs.schemas -> erp.catalog
+erp.link -> erp.catalog
+erp.link -> erp.views
+erp.catalog -> exporters
+exporters.ec -> site
+exporters.ec -> gates: "plain ref tree"
+exporters.d2 -> graphs
+exporters.html -> graphs
+erp.views -> graphs

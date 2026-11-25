@@ -1,0 +1,95 @@
+direction: down
+
+title: {
+  label: "Execution graph: 27 medium tasks in 5 milestones"
+  near: top-center
+  shape: text
+}
+
+m0: "M0 Foundations" {
+  direction: right
+  t01: "T01 Repo foundation"
+  t02: "T02 Modeling guide: the CQRS profile for GFL 1.0"
+  t03: "T03 Manifest and message universe format"
+  t04: "T04 GFL in the toolchain"
+}
+
+m1: "M1 Thin slice end to end" {
+  direction: right
+  t05: "T05 Thin slice model"
+  t06: "T06 Compiler core"
+  t07: "T07 Catalog build"
+  t08: "T08 Gates"
+  t09: "T09 Graph views v1"
+  t10: "T10 Catalog polish"
+}
+
+m2: "M2 Transaction spine" {
+  direction: right
+  t11: "T11 Customers and Products"
+  t12: "T12 Invoicing"
+  t13: "T13 Treasury"
+  t14: "T14 Purchasing and Suppliers"
+  t15: "T15 General Ledger and Accounts Payable"
+  t16: "T16 Platform spine A"
+  t17: "T17 Platform spine B"
+  t18: "T18 Cross context flows and check rules v2"
+}
+
+m3: "M3 Full ERP breadth" {
+  direction: right
+  t19: "T19 Logistics and Quality"
+  t20: "T20 Manufacturing and inventory depth"
+  t21: "T21 Fixed Assets, Tax and Controlling"
+  t22: "T22 Budgeting and Projects and Services"
+  t23: "T23 Workforce and Documents"
+  t24: "T24 Audit and Integration"
+  t25: "T25 Universe schemas and examples"
+  t26: "T26 Graph views v2, ADR set, ubiquitous language"
+}
+
+m4: "M4 Publish and feed back" {
+  direction: right
+  t27: "T27 Publish and feed back"
+}
+
+t01 -> t02
+t01 -> t03
+t01 -> t04
+t02 -> t05
+t04 -> t05
+t03 -> t06
+t05 -> t06
+t06 -> t07
+t07 -> t08
+t07 -> t09
+t08 -> t10
+t10 -> t11
+t10 -> t12
+t10 -> t13
+t10 -> t14
+t10 -> t15
+t10 -> t16
+t10 -> t17
+t11 -> t18
+t12 -> t18
+t13 -> t18
+t14 -> t18
+t15 -> t18
+t16 -> t18
+t17 -> t18
+t18 -> t19
+t18 -> t20
+t18 -> t21
+t18 -> t22
+t18 -> t23
+t18 -> t24
+t19 -> t25
+t20 -> t25
+t21 -> t25
+t22 -> t25
+t23 -> t25
+t24 -> t25
+t18 -> t26
+t25 -> t27
+t26 -> t27

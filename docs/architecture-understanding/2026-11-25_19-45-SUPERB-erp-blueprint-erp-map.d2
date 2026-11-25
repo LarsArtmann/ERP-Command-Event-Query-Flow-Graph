@@ -1,0 +1,65 @@
+direction: right
+
+title: {
+  label: "ERP blueprint: 27 bounded contexts in 6 groups"
+  near: top-center
+  shape: text
+}
+
+sell: "Sell" {
+  direction: down
+  customers: "Customers"
+  products: "Products"
+  salesorders: "SalesOrders"
+}
+
+buy: "Buy" {
+  direction: down
+  suppliers: "Suppliers"
+  purchasing: "Purchasing"
+}
+
+operate: "Operate" {
+  direction: down
+  inventory: "Inventory"
+  logistics: "Logistics"
+  manufacturing: "Manufacturing"
+  quality: "Quality"
+}
+
+finance: "Finance" {
+  direction: down
+  invoicing: "Invoicing"
+  treasury: "Treasury"
+  generalledger: "GeneralLedger"
+  accountspayable: "AccountsPayable"
+  fixedassets: "FixedAssets"
+  tax: "Tax"
+  controlling: "Controlling"
+  budgeting: "Budgeting"
+}
+
+people_work: "People & Work" {
+  direction: down
+  workforce: "Workforce"
+  projectsandservices: "ProjectsAndServices"
+}
+
+platform: "Platform" {
+  direction: down
+  identityandaccess: "IdentityAndAccess"
+  approvals: "Approvals"
+  notifications: "Notifications"
+  configuration: "Configuration"
+  analytics: "Analytics"
+  documents: "Documents"
+  auditandcompliance: "AuditAndCompliance"
+  integration: "Integration"
+}
+
+sell -> operate: "order.placed"
+operate -> finance: "stock movements"
+buy -> finance: "supplier invoice"
+sell -> finance: "order confirmed"
+finance -> platform: "journal entries"
+people_work -> finance: "payroll, project costs"
