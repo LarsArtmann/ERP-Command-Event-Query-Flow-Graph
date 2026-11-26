@@ -33,9 +33,9 @@ type Step struct {
 }
 
 type Scenario struct {
-	Name  string `json:"name"`
-	Tags  []string
-	Steps []Step `json:"steps"`
+	Name  string   `json:"name"`
+	Tags  []string `json:"tags"`
+	Steps []Step   `json:"steps"`
 }
 
 type Feature struct {

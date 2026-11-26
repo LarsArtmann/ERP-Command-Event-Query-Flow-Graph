@@ -142,6 +142,7 @@ regular:
   - pause
   - perform
   - pick
+  - place
   - post
   - predict
   - prepare

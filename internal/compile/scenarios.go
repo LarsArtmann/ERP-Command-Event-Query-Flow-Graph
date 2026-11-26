@@ -287,11 +287,7 @@ func (c *compiler) lifecycle(state *serviceState, scenario gflsrc.Scenario) *mod
 			continue
 		}
 
-		if transition.From == newState {
-			if result.Initial != "" {
-				c.fail("G25", name, scenario.Name, "only one transition may start from %s", newState)
-			}
-
+		if transition.From == newState && result.Initial == "" {
 			result.Initial = transition.To
 		}
 

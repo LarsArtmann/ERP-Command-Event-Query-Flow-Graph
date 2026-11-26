@@ -111,34 +111,40 @@ func recordedEvents(triggers []model.Trigger) []string {
 
 func (c *compiler) checkFactPairing() {
 	for _, id := range c.order {
-		state := c.services[id]
-
-		for _, decision := range state.decisions {
-			c.checkFact(state, decision)
+		for command := range c.commandsOf(id) {
+			c.checkFact(c.services[id], command)
 		}
 	}
 }
 
-func (c *compiler) checkFact(state *serviceState, decision model.Decision) {
-	if len(decision.Events) == 0 {
-		return
+func (c *compiler) commandsOf(service string) map[string]bool {
+	commands := map[string]bool{}
+
+	for _, decision := range c.services[service].decisions {
+		commands[decision.Command] = true
 	}
 
-	verb := commandVerb(decision.Command)
+	return commands
+}
+
+func (c *compiler) checkFact(state *serviceState, command string) {
+	verb := commandVerb(command)
 	past, known := c.input.Lexicon.Past(verb)
 	if !known {
 		return
 	}
 
-	for _, event := range decision.Events {
-		if _, name, ok := vocabulary.Split(event); ok && slices.Contains(strings.Split(name, "_"), past) {
-			return
+	for _, decision := range state.decisions {
+		for _, event := range decision.Events {
+			if _, name, ok := vocabulary.Split(event); ok && slices.Contains(strings.Split(name, "_"), past) {
+				return
+			}
 		}
 	}
 
-	c.report.Hint("N35", state.file.Path, state.file.ScenarioLine(state.info.ID, decision.Scenario),
+	c.report.Hint("N35", state.file.Path, c.locateLine(state),
 		"Every action leaves a fact with its name on it: record an event whose name contains "+past,
-		"command %s leaves no fact of its own: none of its events contains %q", decision.Command, past)
+		"command %s leaves no fact of its own: none of its events contains %q", command, past)
 }
 
 func commandVerb(command string) string {
