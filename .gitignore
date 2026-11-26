@@ -1,0 +1,21 @@
+# Build output and derived artifacts. Never commit a merged model or a built catalog.
+/build/
+/dist/
+/result
+/result-*
+/out/
+
+# Node
+node_modules/
+
+# Go
+*.test
+*.out
+*.exe
+vendor/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

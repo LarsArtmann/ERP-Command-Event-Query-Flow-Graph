@@ -1,0 +1,4 @@
+# BuildFlow configuration: non-default settings only.
+#
+# Quality runs are `buildflow` (lint, format, test, repair), never the single
+# tools by hand. See the buildflow skill and AGENTS.md.

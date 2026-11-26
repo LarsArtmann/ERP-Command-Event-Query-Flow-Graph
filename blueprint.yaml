@@ -1,0 +1,150 @@
+# The manifest: what spans the model files. The GFL files under model/ hold the content.
+#
+# system      name and presentation of the whole ERP
+# versions    the version of every service and message until one of them moves on its own
+# groups      one per business area: the folder under model/, one EventCatalog domain, one team
+# contexts    the bounded contexts, each one GFL file and one EventCatalog sub domain
+# teams       who owns what; a context inherits the team of its group unless it names its own
+
+system:
+  name: ERP Blueprint
+  version: 0.1.0
+  title: ERP Blueprint
+  tagline: Every action is a command, every fact is an event, every read is a query.
+  summary: >-
+    The command, event, query and flow model of a complete CQRS and event sourced ERP:
+    27 bounded contexts, from order to cash and purchase to pay to payroll, checked by a linter
+    and compiled into this catalog.
+
+versions:
+  service: 0.1.0
+  message: 0.1.0
+
+groups:
+  - id: sell
+    name: Sell
+    summary: Sell side: win, price, order
+    team: sales-core
+  - id: buy
+    name: Buy
+    summary: Buy side: source, order, receive
+    team: procurement
+  - id: operate
+    name: Operate
+    summary: Operate: stock, ship, make, inspect
+    team: supply-core
+  - id: finance
+    name: Finance
+    summary: Finance: bill, collect, pay, report
+    team: finance-core
+  - id: people-work
+    name: People and Work
+    summary: People and work: workforce, projects
+    team: people-core
+  - id: platform
+    name: Platform
+    summary: Platform: shared services every context uses
+    team: platform-core
+
+contexts:
+  - id: Customers
+    group: sell
+    ring: 1
+  - id: Products
+    group: sell
+    ring: 1
+  - id: SalesOrders
+    group: sell
+    ring: 1
+  - id: Suppliers
+    group: buy
+    ring: 1
+  - id: Purchasing
+    group: buy
+    ring: 1
+  - id: Inventory
+    group: operate
+    ring: 1
+  - id: Logistics
+    group: operate
+    ring: 2
+  - id: Manufacturing
+    group: operate
+    ring: 2
+  - id: Quality
+    group: operate
+    ring: 2
+  - id: Invoicing
+    group: finance
+    ring: 1
+  - id: Treasury
+    group: finance
+    ring: 1
+  - id: GeneralLedger
+    group: finance
+    ring: 1
+  - id: AccountsPayable
+    group: finance
+    ring: 1
+  - id: FixedAssets
+    group: finance
+    ring: 2
+  - id: Tax
+    group: finance
+    ring: 2
+  - id: Controlling
+    group: finance
+    ring: 2
+  - id: Budgeting
+    group: finance
+    ring: 2
+  - id: Workforce
+    group: people-work
+    ring: 3
+  - id: ProjectsAndServices
+    group: people-work
+    ring: 2
+  - id: IdentityAndAccess
+    group: platform
+    ring: 1
+  - id: Approvals
+    group: platform
+    ring: 1
+  - id: Notifications
+    group: platform
+    ring: 1
+  - id: Configuration
+    group: platform
+    ring: 1
+  - id: Analytics
+    group: platform
+    ring: 1
+  - id: Documents
+    group: platform
+    ring: 2
+  - id: AuditAndCompliance
+    group: platform
+    ring: 3
+  - id: Integration
+    group: platform
+    ring: 3
+
+teams:
+  - id: sales-core
+    name: Sales Core
+    summary: Owns the sell side: customers, products and sales orders.
+  - id: procurement
+    name: Procurement
+    summary: Owns the buy side: suppliers and purchasing.
+  - id: supply-core
+    name: Supply Core
+    summary: Owns stock, logistics, manufacturing and quality.
+  - id: finance-core
+    name: Finance Core
+    summary: Owns invoicing, treasury, the ledger, payables, assets, tax, controlling and budgets.
+  - id: people-core
+    name: People Core
+    summary: Owns the workforce and project work.
+  - id: platform-core
+    name: Platform Core
+    summary: Owns identity, approvals, notifications, configuration, analytics, documents, audit and integration.
