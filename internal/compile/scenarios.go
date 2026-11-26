@@ -1,6 +1,7 @@
 package compile
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 
@@ -66,8 +67,8 @@ func (c *compiler) aggregateScenarios(state *serviceState) {
 			c.fail("G20", state.info.ID, scenario.Name,
 				"an aggregate decides, it does not react: move this scenario to a saga or a policy")
 		default:
-			c.fail("G22", state.info.ID, scenario.Name,
-				"scenario has no profile tag: use @decision or @lifecycle")
+			c.fail("G20", state.info.ID, scenario.Name,
+				"scenario has no profile tag: tag it @decision or @lifecycle")
 		}
 	}
 
@@ -264,11 +265,12 @@ func (c *compiler) lifecycle(state *serviceState, scenario gflsrc.Scenario) *mod
 
 	result := &model.Lifecycle{Service: name}
 	states := map[string]bool{}
-	branches := map[string]int{}
+	branches := map[string]bool{}
+	rows := map[string]bool{}
 
 	for _, decision := range state.decisions {
 		for _, event := range decision.Events {
-			branches[decision.Command+" -> "+event] = 1
+			branches[decision.Command+" -> "+event] = true
 		}
 	}
 
@@ -281,7 +283,7 @@ func (c *compiler) lifecycle(state *serviceState, scenario gflsrc.Scenario) *mod
 
 		transition := model.Transition{From: row[0], Command: row[1], Event: row[2], To: row[3]}
 
-		if !c.validTransition(transition, branches, name, scenario.Name) {
+		if !c.validTransition(transition, branches, rows, name, scenario.Name) {
 			continue
 		}
 
@@ -317,21 +319,23 @@ func validLifecycleHeader(table [][]string) bool {
 	return true
 }
 
-func (c *compiler) validTransition(transition model.Transition, branches map[string]int, feature, scenario string) bool {
+func (c *compiler) validTransition(transition model.Transition, branches, rows map[string]bool, feature, scenario string) bool {
 	key := transition.Command + " -> " + transition.Event
-	count, known := branches[key]
 
-	if !known {
+	if !branches[key] {
 		c.fail("G25", feature, scenario, "lifecycle row %s is not a decision of %s", key, feature)
 
 		return false
 	}
 
-	if count > 1 {
-		c.fail("G25", feature, scenario, "lifecycle row %s appears more than once", key)
+	rowKey := fmt.Sprintf("%s|%s|%s|%s", transition.From, transition.Command, transition.Event, transition.To)
+	if rows[rowKey] {
+		c.fail("G25", feature, scenario, "lifecycle row %s appears twice", key)
+
+		return false
 	}
 
-	branches[key] = count + 1
+	rows[rowKey] = true
 
 	if transition.From != newState && !pascalPattern.MatchString(strings.ReplaceAll(transition.From, " ", "")) {
 		c.fail("G25", feature, scenario, "state %s is not a PascalCase name", transition.From)

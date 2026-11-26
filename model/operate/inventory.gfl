@@ -1,8 +1,6 @@
 # Inventory: stock on hand, reservations and movements.
 Domain: Inventory
   @description: "Stock on hand, reservations and movements"
-  @owner: "supply-core"
-  @version: "0.1.0"
 
 Feature: StockItem
   @kind: "aggregate"
@@ -14,10 +12,61 @@ Description:
 
 Scenario: Reserving stock
   @decision, @happy-path
-  When the command "inventory.reserve" is dispatched
-  Then the events "inventory.reserved" are recorded
+  When the command "stock.reserve" is dispatched
+  Then the events "stock.reserved" are recorded
 
-Scenario: Reserving more than is on hand
+Scenario: Reserving more than is available
   @decision
-  When the command "inventory.reserve" is dispatched
-  Then the command "inventory.reserve" is rejected with "InsufficientStock"
+  When the command "stock.reserve" is dispatched
+  Then the events "stock.reservation_rejected" are recorded
+
+Scenario: Releasing a reservation
+  @decision
+  When the command "stock.release" is dispatched
+  Then the events "stock.released" are recorded
+
+Scenario: Receiving stock
+  @decision
+  When the command "stock.receive" is dispatched
+  Then the events "stock.received" are recorded
+
+Scenario: Adjusting stock after a count
+  @decision
+  When the command "stock.adjust" is dispatched
+  Then the events "stock.adjusted" are recorded
+
+Scenario: Stock item lifecycle
+  @lifecycle
+  Then the stock item moves between its states
+    | from      | command                   | event                      | to        |
+    | (new)     | stock.receive             | stock.received             | OnHand    |
+    | (new)     | stock.reserve             | stock.reservation_rejected | OnHand    |
+    | OnHand    | stock.reserve             | stock.reserved             | Reserved  |
+    | OnHand    | stock.receive             | stock.received             | OnHand    |
+    | OnHand    | stock.adjust              | stock.adjusted             | OnHand    |
+    | Reserved  | stock.release             | stock.released             | OnHand    |
+    | Reserved  | stock.receive             | stock.received             | Reserved  |
+    | Reserved  | stock.reserve             | stock.reserved             | Reserved  |
+    | Reserved  | stock.reserve             | stock.reservation_rejected | Reserved  |
+    | Reserved  | stock.adjust              | stock.adjusted             | Reserved  |
+
+Feature: StockLevels
+  @kind: "projection"
+  @data-store: "stock-levels-db"
+
+Description:
+  Read model of the stock on hand and reserved per item and warehouse, with the movements that led there.
+
+Relationships:
+  ListensFrom: StockItem with events="stock.reserved, stock.reservation_rejected, stock.released, stock.received, stock.adjusted"
+  ProvidesTo: InventoryGateway with queries="stock.get_level, stock.list_low_stock, stock.list_movements"
+
+Feature: InventoryGateway
+  @kind: "gateway"
+  @actor: "WarehouseClerk"
+
+Description:
+  Entry point of the warehouse back office. Warehouse clerks receive stock, release reservations and adjust stock after a count.
+
+Relationships:
+  EmitsTo: StockItem with commands="stock.release, stock.receive, stock.adjust"

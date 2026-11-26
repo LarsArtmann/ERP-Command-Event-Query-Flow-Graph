@@ -31,6 +31,10 @@ func (c *converter) checkDocument(raw map[string]any) {
 		c.add("C71", "the schema has no description: it becomes the summary of the message in the catalog")
 	}
 
+	if title, _ := raw[titleKey].(string); strings.TrimSpace(title) == "" {
+		c.add("C71", "the schema has no title: it becomes the name of the message in the catalog")
+	}
+
 	if slices.ContainsFunc([]string{"allOf", "oneOf", "anyOf", "not"}, func(key string) bool {
 		_, present := raw[key]
 

@@ -177,8 +177,9 @@ func (c *compiler) linkHop(state *serviceState, variant *model.Variant, index in
 	case previous.Kind == model.CommandRejected:
 		c.fail("S60", state.info.ID, variant.Name, "a rejection ends a variant: nothing follows the rejected command %s", previous.Message)
 	case current.Kind == model.CommandDispatched && previous.Kind == model.EventRecorded:
-		steps[index].By = c.viaFor(from, model.EdgeTriggers, "")
-		c.requireBy(steps[index].By, state, variant, index, "no saga or policy reacts to event %s by dispatching command %s", previous.Message, current.Message)
+		steps[index].By = c.reaction(from, messageRef(model.KindCommand, current.Message))
+		c.requireBy(steps[index].By, state, variant, index,
+			"no saga or policy reacts to event %s by dispatching command %s", previous.Message, current.Message)
 	case current.Kind == model.EventRecorded && previous.Kind == model.EventRecorded:
 		steps[index].By = c.viaFor(from, model.EdgeProduces, "")
 		c.requireBy(steps[index].By, state, variant, index, "no saga or policy records event %s after observing event %s", current.Message, previous.Message)
@@ -225,6 +226,22 @@ func (c *compiler) viaFor(from model.Ref, kinds ...model.EdgeKind) []string {
 	return viaServices(c.edgesWhere(func(edge model.Edge) bool {
 		return edge.From == from && slices.Contains(kinds, edge.Kind)
 	}))
+}
+
+func (c *compiler) reaction(from, to model.Ref) []string {
+	var reactors []string
+
+	for _, trigger := range c.edgesWhere(func(edge model.Edge) bool {
+		return edge.To == from && edge.Kind == model.EdgeProduces && edge.From.Kind == model.KindEvent
+	}) {
+		for _, edge := range c.edgesWhere(func(edge model.Edge) bool {
+			return edge.From == trigger.From && edge.To == to && edge.Kind == model.EdgeTriggers && edge.Via == trigger.Via
+		}) {
+			reactors = append(reactors, edge.Via)
+		}
+	}
+
+	return sortedUnique(append(reactors, c.viaFor(from, model.EdgeTriggers)...))
 }
 
 func (c *compiler) viaTo(to model.Ref, kinds ...model.EdgeKind) []string {

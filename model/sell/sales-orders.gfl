@@ -1,8 +1,6 @@
 # Sales Orders: the sell-side transaction spine.
 Domain: SalesOrders
   @description: "Sales orders from placement to closure"
-  @owner: "sales-core"
-  @version: "0.1.0"
 
 Feature: SalesOrder
   @kind: "aggregate"
@@ -12,11 +10,25 @@ Feature: SalesOrder
 Description:
   The sales order write model. One event stream per order.
 
-
 Scenario: Placing an order
   @decision, @happy-path
   When the command "order.place" is dispatched
   Then the events "order.placed" are recorded
+
+Scenario: Placing an order without lines
+  @decision
+  When the command "order.place" is dispatched
+  Then the command "order.place" is rejected with "EmptyOrder"
+
+Scenario: Adding a line
+  @decision
+  When the command "order.add_line" is dispatched
+  Then the events "order.line_added" are recorded
+
+Scenario: Adding a note
+  @decision
+  When the command "order.add_note" is dispatched
+  Then the events "order.note_added" are recorded
 
 Scenario: Cancelling an open order
   @decision
@@ -28,45 +40,80 @@ Scenario: Confirming a reservation
   When the command "order.confirm" is dispatched
   Then the events "order.confirmed" are recorded
 
+Scenario: Order lifecycle
+  @lifecycle
+  Then the sales order moves between its states
+    | from      | command         | event            | to        |
+    | (new)     | order.place     | order.placed     | Open      |
+    | Open      | order.add_line  | order.line_added | Open      |
+    | Open      | order.add_note  | order.note_added | Open      |
+    | Open      | order.cancel    | order.cancelled  | Cancelled |
+    | Open      | order.confirm   | order.confirmed  | Confirmed |
+    | Confirmed | order.add_note  | order.note_added | Confirmed |
+    | Confirmed | order.cancel    | order.cancelled  | Cancelled |
+
 Feature: OrderFulfillmentSaga
   @kind: "saga"
 
 Description:
-  Reserves stock after an order is placed and confirms the order.
-
-Relationships:
-  ListensFrom: SalesOrder with events="order.placed"
-  EmitsTo: StockItem with commands="inventory.reserve"
-  ListensFrom: StockItem with events="inventory.reserved, inventory.rejected"
-  EmitsTo: SalesOrder with commands="order.confirm"
+  Reserves stock for a placed order, confirms the order when the stock is reserved and cancels it when the reservation fails.
 
 Scenario: A placed order reserves stock
-  @trigger
+  @trigger, @happy-path
   When the event "order.placed" is observed
-  Then the commands "inventory.reserve" are dispatched
+  Then the event "order_fulfillment.started" is recorded
+  Then the commands "stock.reserve" are dispatched
 
 Scenario: A reservation confirms the order
   @trigger
-  When the event "inventory.reserved" is observed
+  When the event "stock.reserved" is observed
   Then the commands "order.confirm" are dispatched
+
+Scenario: A confirmed order completes the fulfillment
+  @trigger
+  When the event "order.confirmed" is observed
+  Then the event "order_fulfillment.completed" is recorded
+
+Scenario: A rejected reservation cancels the order
+  @trigger, @compensation
+  When the event "stock.reservation_rejected" is observed
+  Then the commands "order.cancel" are dispatched
+
+Scenario: A cancelled order releases its stock and completes the fulfillment
+  @trigger, @compensation
+  When the event "order.cancelled" is observed
+  Then the commands "stock.release" are dispatched
+  Then the event "order_fulfillment.completed" is recorded
 
 Feature: OpenOrders
   @kind: "projection"
   @data-store: "open-orders-db"
 
 Description:
-  Read model of orders that are not yet closed.
+  Read model of the orders that are not yet confirmed or cancelled.
 
 Relationships:
-  ListensFrom: SalesOrder with events="order.placed, order.confirmed, order.cancelled"
-  ProvidesTo: SalesBackoffice with queries="order.get, order.list_open"
+  ListensFrom: SalesOrder with events="order.placed, order.line_added, order.note_added, order.confirmed"
+  ProvidesTo: SalesBackoffice with queries="order.get, order.list_open, order.list_by_customer"
+
+Feature: OrderHistory
+  @kind: "projection"
+  @data-store: "order-history-db"
+
+Description:
+  Read model of everything that happened to an order, including the steps of its fulfillment.
+
+Relationships:
+  ListensFrom: SalesOrder with events="order.placed, order.line_added, order.note_added, order.cancelled, order.confirmed"
+  ListensFrom: OrderFulfillmentSaga with events="order_fulfillment.started, order_fulfillment.completed"
+  ProvidesTo: SalesBackoffice with queries="order.list_history, order.list_cancellations, order.search"
 
 Feature: SalesBackoffice
   @kind: "gateway"
-  @actor: "SalesClerk"
+  @actor: "SalesClerk, SalesManager"
 
 Description:
-  HTTP entry point of the sales back office.
+  Entry point of the sales back office. Sales clerks place, extend and cancel orders and read what happened to them.
 
 Relationships:
-  EmitsTo: SalesOrder with commands="order.place, order.cancel"
+  EmitsTo: SalesOrder with commands="order.place, order.add_line, order.add_note, order.cancel"

@@ -23,27 +23,27 @@ versions:
 groups:
   - id: sell
     name: Sell
-    summary: Sell side: win, price, order
+    summary: "Sell side: win, price, order"
     team: sales-core
   - id: buy
     name: Buy
-    summary: Buy side: source, order, receive
+    summary: "Buy side: source, order, receive"
     team: procurement
   - id: operate
     name: Operate
-    summary: Operate: stock, ship, make, inspect
+    summary: "Operate: stock, ship, make, inspect"
     team: supply-core
   - id: finance
     name: Finance
-    summary: Finance: bill, collect, pay, report
+    summary: "Finance: bill, collect, pay, report"
     team: finance-core
   - id: people-work
     name: People and Work
-    summary: People and work: workforce, projects
+    summary: "People and work: workforce, projects"
     team: people-core
   - id: platform
     name: Platform
-    summary: Platform: shared services every context uses
+    summary: "Platform: shared services every context uses"
     team: platform-core
 
 contexts:
@@ -132,10 +132,10 @@ contexts:
 teams:
   - id: sales-core
     name: Sales Core
-    summary: Owns the sell side: customers, products and sales orders.
+    summary: "Owns the sell side: customers, products and sales orders."
   - id: procurement
     name: Procurement
-    summary: Owns the buy side: suppliers and purchasing.
+    summary: "Owns the buy side: suppliers and purchasing."
   - id: supply-core
     name: Supply Core
     summary: Owns stock, logistics, manufacturing and quality.

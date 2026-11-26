@@ -30,15 +30,19 @@ var askerKinds = []model.ServiceKind{model.Gateway, model.External, model.Saga, 
 func (c *compiler) collectRelationships() {
 	for _, id := range c.order {
 		state := c.services[id]
+		seen := map[string]int{}
 
 		for _, relationship := range state.feature.Relationships {
-			c.checkRelationship(state, relationship)
+			occurrence := seen[relationship.Type]
+			seen[relationship.Type] = occurrence + 1
+
+			c.checkRelationship(state, relationship, occurrence)
 		}
 	}
 }
 
-func (c *compiler) checkRelationship(state *serviceState, relationship gflsrc.Relationship) {
-	line := state.file.RelationshipLine(state.info.ID, relationship.Type)
+func (c *compiler) checkRelationship(state *serviceState, relationship gflsrc.Relationship, occurrence int) {
+	line := relationshipLine(state, relationship.Type, occurrence)
 
 	shape, known := relationshipShapes[relationship.Type]
 	if !known {
@@ -59,7 +63,7 @@ func (c *compiler) checkRelationship(state *serviceState, relationship gflsrc.Re
 	}
 
 	for _, target := range relationship.Targets {
-		declared := c.declaredTarget(state, shape, target, line)
+		declared := c.declaredTarget(state, shape, target, line, relationship.Type)
 		if declared == nil {
 			continue
 		}
@@ -75,11 +79,24 @@ func (c *compiler) checkRelationship(state *serviceState, relationship gflsrc.Re
 	}
 }
 
-func (c *compiler) declaredTarget(state *serviceState, shape relationshipShape, target gflsrc.Target, line int) *declaredMessages {
+func relationshipLine(state *serviceState, relationshipType string, occurrence int) int {
+	lines := state.file.RelationshipLines(state.info.ID, relationshipType)
+	if occurrence < len(lines) {
+		return lines[occurrence]
+	}
+
+	if len(lines) > 0 {
+		return lines[len(lines)-1]
+	}
+
+	return state.file.FeatureLine(state.info.ID)
+}
+
+func (c *compiler) declaredTarget(state *serviceState, shape relationshipShape, target gflsrc.Target, line int, relationshipType string) *declaredMessages {
 	if target.Constraint == nil || target.Constraint.Key != shape.key {
 		c.report.Hint("S55", state.file.Path, line,
 			"Write the constraint as with "+shape.key+"=\"a, b\"",
-			"%s: %s needs a %s constraint", state.info.ID, shape.verb, shape.key)
+			"%s: %s needs the constraint with %s=\"...\"", state.info.ID, shape.verb, shape.key)
 
 		return nil
 	}

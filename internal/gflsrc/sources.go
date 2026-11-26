@@ -244,27 +244,28 @@ func (f File) ScenarioLine(featureID, scenarioName string) int {
 	return 0
 }
 
-func (f File) RelationshipLine(featureID, relationshipType string) int {
+func (f File) RelationshipLines(featureID, relationshipType string) []int {
 	start := f.FeatureLines[featureID]
 	if start == 0 {
-		return 0
+		return nil
 	}
 
 	prefix := relationshipType + ":"
+	var lines []int
 
 	for index := start; index < len(f.Lines); index++ {
 		line := f.Lines[index]
 
 		if featurePattern.MatchString(line) || scenarioP.MatchString(line) {
-			return start
+			break
 		}
 
 		if strings.HasPrefix(strings.TrimSpace(line), prefix) {
-			return index + 1
+			lines = append(lines, index+1)
 		}
 	}
 
-	return start
+	return lines
 }
 
 func (f File) StepLine(featureID, scenarioName, keyword, text string) int {
