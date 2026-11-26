@@ -38,12 +38,12 @@ node node_modules/@eventcatalog/linter/dist/cli/index.js ../eventcatalog-lint
 
 ## Expected output
 
-| Path | Files | Verified |
-| ---- | ----- | -------- |
-| `eventcatalog/` | 22 | `eventcatalog build`: exit 0, 168 pages, link validation green |
-| `eventcatalog-lint/` | 34 | linter 1.4.0 at full severity: 35 problems (24 errors, 11 warnings) |
-| `catalog.d2` | 35 edges | content stable, edge order not stable |
-| `architecture.html` | 1 | byte identical across three runs |
+| Path                 | Files    | Verified                                                            |
+| -------------------- | -------- | ------------------------------------------------------------------- |
+| `eventcatalog/`      | 22       | `eventcatalog build`: exit 0, 168 pages, link validation green      |
+| `eventcatalog-lint/` | 34       | linter 1.4.0 at full severity: 35 problems (24 errors, 11 warnings) |
+| `catalog.d2`         | 35 edges | content stable, edge order not stable                               |
+| `architecture.html`  | 1        | byte identical across three runs                                    |
 
 The 35 linter problems are content gaps in the spike's input, not exporter defects: events, queries
 and flows without owners, events without a schema, teams without a summary. They are the quality bar

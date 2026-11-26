@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@eventcatalog/core": "^5.9.1"
+    "@eventcatalog/core": "^5.18.1"
   },
   "description": "ERP Blueprint event catalog",
   "name": "erp-blueprint",

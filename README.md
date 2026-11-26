@@ -9,10 +9,10 @@ pictures and the catalog from that single text.
 
 ## What you get
 
-| Artifact | Content |
-| --------- | ------- |
-| **The model** | 27 bounded contexts, 137 services, 39 business flows, one file per context in `model/` |
-| **The graphs** | Nine views: system map, context map, command, event, query, flow, saga, lifecycle, ownership. Static SVG plus the interactive graph in the catalog |
+| Artifact        | Content                                                                                                                                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **The model**   | 27 bounded contexts, 137 services, 39 business flows, one file per context in `model/`                                                                                                                                |
+| **The graphs**  | Nine views: system map, context map, command, event, query, flow, saga, lifecycle, ownership. Static SVG plus the interactive graph in the catalog                                                                    |
 | **The catalog** | An EventCatalog v5 site: domains with ubiquitous language, services, commands, events, queries with schemas, typed flows, data stores, entities, ADRs, teams. Linter clean, build green, with `llms.txt` for AI tools |
 
 ## Why

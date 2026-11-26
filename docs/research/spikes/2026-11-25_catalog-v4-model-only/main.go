@@ -172,8 +172,7 @@ func main() {
 		catalog.ServiceReadsFrom("open-orders-db"),
 	)
 
-	b.AddService("SalesBackoffice", "Sales Backoffice", "0.1.0", "HTTP entry point of the sales back office",
-	)
+	b.AddService("SalesBackoffice", "Sales Backoffice", "0.1.0", "HTTP entry point of the sales back office")
 	b.ConfigureService("SalesBackoffice",
 		catalog.ServiceBadges(catalog.Badge{Content: "gateway", BackgroundColor: "orange"}),
 		catalog.ServiceOwners("sales-core"),
@@ -212,7 +211,7 @@ func main() {
 
 	cat := b.Build()
 
-	must(eventcatalog.NewExporter(out+"/eventcatalog").Export(cat))
+	must(eventcatalog.NewExporter(out + "/eventcatalog").Export(cat))
 	must(eventcatalog.NewExporter(out+"/eventcatalog-lint", eventcatalog.WithPlainRefIDs(), eventcatalog.WithSkipBootstrapFiles()).Export(cat))
 
 	d2Text := d2.NewExporter("ERP Blueprint", "0.1.0").Export(cat)

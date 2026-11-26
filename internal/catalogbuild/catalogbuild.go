@@ -93,13 +93,13 @@ func sortedTeams(teams []model.Team) []model.Team {
 func (b *builder) addDataStores() {
 	for _, store := range b.stores() {
 		b.inner.AddDataStore(catalog.DataStore{
-			ID:             catalog.DataStoreID(store.ID),
-			Name:           catalog.Name(naming.Title(store.ID)),
-			Version:        catalog.Version(b.options.Versions.Service),
-			Summary:        catalog.Summary(store.Summary),
-			ContainerType:  "database",
-			Authoritative:  store.Event,
-			Owners:         []string{store.Team},
+			ID:            catalog.DataStoreID(store.ID),
+			Name:          catalog.Name(naming.Title(store.ID)),
+			Version:       catalog.Version(b.options.Versions.Service),
+			Summary:       catalog.Summary(store.Summary),
+			ContainerType: "database",
+			Authoritative: store.Event,
+			Owners:        []string{store.Team},
 		})
 	}
 }

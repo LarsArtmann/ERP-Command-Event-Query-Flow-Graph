@@ -24,14 +24,14 @@ What it is not: a running ERP, a new language, a new exporter, a place for hand 
 
 ## Decisions (change only with new evidence)
 
-| # | Decision | Because |
-| - | -------- | ------- |
-| D1 | GFL files under `model/` are the source of truth | Hand written catalog pages drift |
-| D2 | Compile target is go-cqrs-lite `catalog/v4` and its exporters | Reuses a tested exporter; GFL's bridge freeze forbids new format adapters |
-| D3 | GFL is consumed through its CLI (`gfl validate`, `gfl export json`) on the merged document | `gfl-lang` cannot be fetched as a Go module |
-| D4 | Payloads are one JSON Schema per message under `schemas/` | No runtime coupling |
-| D5 | `typespec-eventsourcing` is an optional, gated leg | It cannot express order lines, money or sagas today |
-| D6 | Model in GFL 1.0 plus the profile now, codemod to GFL 2.0 when ratified | Nothing can be modeled until the GFL Q3 decision otherwise |
+| #  | Decision                                                                                   | Because                                                                   |
+| -- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| D1 | GFL files under `model/` are the source of truth                                           | Hand written catalog pages drift                                          |
+| D2 | Compile target is go-cqrs-lite `catalog/v4` and its exporters                              | Reuses a tested exporter; GFL's bridge freeze forbids new format adapters |
+| D3 | GFL is consumed through its CLI (`gfl validate`, `gfl export json`) on the merged document | `gfl-lang` cannot be fetched as a Go module                               |
+| D4 | Payloads are one JSON Schema per message under `schemas/`                                  | No runtime coupling                                                       |
+| D5 | `typespec-eventsourcing` is an optional, gated leg                                         | It cannot express order lines, money or sagas today                       |
+| D6 | Model in GFL 1.0 plus the profile now, codemod to GFL 2.0 when ratified                    | Nothing can be modeled until the GFL Q3 decision otherwise                |
 
 ## Verified facts (2026-11-25)
 

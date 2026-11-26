@@ -60,18 +60,18 @@ Tick an item when it is done. Keep the IDs: the plans refer to them. Minutes com
 
 Source: `docs/status/2026-11-25_21-00_vision-and-plan-delivered-pipeline-proven-build-not-started.md`.
 
-| Item | Now lives in | State |
-| ---- | ------------ | ----- |
-| N01 Move the spike into the repo | T28 | done |
-| N02 Commit the plan data and generator | T28 | done |
-| N03 Screenshot the plan in a browser | T29 | blocked on Q8 |
-| N04 Add a LICENSE file | Q6 | open |
-| N05 Commit the spike's EventCatalog tree | T28 | done |
-| N06 Draft the upstream issue for `catalog/v4` | T31 | open |
-| N07 Draft the upstream issues for GFL | T31 | open |
-| N08 Add the amendment time to the plan | T28 | done |
-| N09 Run the README get started commands from a clean clone | T30 | open |
-| N10 Confirm or rename `erp-graph` and `ERP Blueprint` | Q7 | open |
+| Item                                                       | Now lives in | State         |
+| ---------------------------------------------------------- | ------------ | ------------- |
+| N01 Move the spike into the repo                           | T28          | done          |
+| N02 Commit the plan data and generator                     | T28          | done          |
+| N03 Screenshot the plan in a browser                       | T29          | blocked on Q8 |
+| N04 Add a LICENSE file                                     | Q6           | open          |
+| N05 Commit the spike's EventCatalog tree                   | T28          | done          |
+| N06 Draft the upstream issue for `catalog/v4`              | T31          | open          |
+| N07 Draft the upstream issues for GFL                      | T31          | open          |
+| N08 Add the amendment time to the plan                     | T28          | done          |
+| N09 Run the README get started commands from a clean clone | T30          | open          |
+| N10 Confirm or rename `erp-graph` and `ERP Blueprint`      | Q7           | open          |
 
 ## Decisions only the owner can make
 

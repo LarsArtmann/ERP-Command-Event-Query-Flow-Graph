@@ -107,10 +107,10 @@ func (b *builder) entities() []catalog.Entity {
 func (b *builder) entity(view entityView) catalog.Entity {
 	service := view.Aggregate
 	entity := catalog.Entity{
-		ID:           catalog.EntityID(naming.Kebab(service.Entity)),
-		Name:         catalog.Name(naming.Title(service.Entity)),
-		Version:      catalog.Version(b.options.Versions.Service),
-		Summary:      catalog.Summary(fmt.Sprintf("The %s aggregate root, owned by %s.", strings.ToLower(naming.Title(service.Entity)), naming.Title(service.ID))),
+		ID:            catalog.EntityID(naming.Kebab(service.Entity)),
+		Name:          catalog.Name(naming.Title(service.Entity)),
+		Version:       catalog.Version(b.options.Versions.Service),
+		Summary:       catalog.Summary(fmt.Sprintf("The %s aggregate root, owned by %s.", strings.ToLower(naming.Title(service.Entity)), naming.Title(service.ID))),
 		AggregateRoot: true,
 		Identifier:    naming.LowerFirst(service.Entity) + "Id",
 		Owners:        []string{b.teamOfContext(service.Context)},

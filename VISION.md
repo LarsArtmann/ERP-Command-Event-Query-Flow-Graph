@@ -22,10 +22,10 @@ every documentation page from it.
 
 ## What we build
 
-| Artifact | What makes it superb |
-| -------- | -------------------- |
-| **The model** | Complete: every bounded context a full ERP needs. Consistent: one documented profile, enforced by a linter, so a hundred services written by different agents read the same. Checked: every flow hop is a declared edge. |
-| **The graphs** | Purposeful: nine views, each answering one question. Readable at ERP scale: no hairball, one semantic palette everywhere, identical to the palette in the catalog. Deterministic: a diff of the model is a diff of the graph. |
+| Artifact        | What makes it superb                                                                                                                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **The model**   | Complete: every bounded context a full ERP needs. Consistent: one documented profile, enforced by a linter, so a hundred services written by different agents read the same. Checked: every flow hop is a declared edge.              |
+| **The graphs**  | Purposeful: nine views, each answering one question. Readable at ERP scale: no hairball, one semantic palette everywhere, identical to the palette in the catalog. Deterministic: a diff of the model is a diff of the graph.         |
 | **The catalog** | An EventCatalog v5 site that lints clean at full severity and builds green. Every message has an owner, a summary, a schema and an example. A newcomer reaches any answer in three clicks. AI tools get `llms.txt` and `schemas.txt`. |
 
 ## The architecture in one paragraph
@@ -60,26 +60,26 @@ This was proven on 2026-11-25 with a spike on six services, kept in the repo wit
 
 The ERP has 27 bounded contexts in 6 groups. Ring 1 is the transaction spine and is modeled first.
 
-| Group | Contexts (ring) |
-| ----- | --------------- |
-| Sell | Customers (1), Products (1), SalesOrders (1) |
-| Buy | Suppliers (1), Purchasing (1) |
-| Operate | Inventory (1), Logistics (2), Manufacturing (2), Quality (2) |
-| Finance | Invoicing (1), Treasury (1), GeneralLedger (1), AccountsPayable (1), FixedAssets (2), Tax (2), Controlling (2), Budgeting (2) |
-| People and Work | ProjectsAndServices (2), Workforce (3) |
-| Platform | IdentityAndAccess (1), Approvals (1), Notifications (1), Configuration (1), Analytics (1), Documents (2), AuditAndCompliance (3), Integration (3) |
+| Group           | Contexts (ring)                                                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sell            | Customers (1), Products (1), SalesOrders (1)                                                                                                      |
+| Buy             | Suppliers (1), Purchasing (1)                                                                                                                     |
+| Operate         | Inventory (1), Logistics (2), Manufacturing (2), Quality (2)                                                                                      |
+| Finance         | Invoicing (1), Treasury (1), GeneralLedger (1), AccountsPayable (1), FixedAssets (2), Tax (2), Controlling (2), Budgeting (2)                     |
+| People and Work | ProjectsAndServices (2), Workforce (3)                                                                                                            |
+| Platform        | IdentityAndAccess (1), Approvals (1), Notifications (1), Configuration (1), Analytics (1), Documents (2), AuditAndCompliance (3), Integration (3) |
 
 Targets, to be calibrated on the thin slice:
 
-| Measure | Target | Basis |
-| ------- | ------ | ----- |
-| Bounded contexts | 27 | 15 in ring 1, 9 in ring 2, 3 in ring 3 |
-| Services | 137 | 47 aggregates, 10 sagas, 10 policies, 39 projections, 26 gateways, 5 external systems |
-| Commands | 235 | 5 per aggregate |
-| Events | 255 | 5 per aggregate, 2 progress events per saga |
-| Queries | 117 | 3 per projection |
-| Business flows | 39 | order to cash, purchase to pay, record to report, and 36 more |
-| ADRs | 12 | event sourcing, sagas, outbox, gapless numbers, money, and more |
+| Measure          | Target | Basis                                                                                 |
+| ---------------- | ------ | ------------------------------------------------------------------------------------- |
+| Bounded contexts | 27     | 15 in ring 1, 9 in ring 2, 3 in ring 3                                                |
+| Services         | 137    | 47 aggregates, 10 sagas, 10 policies, 39 projections, 26 gateways, 5 external systems |
+| Commands         | 235    | 5 per aggregate                                                                       |
+| Events           | 255    | 5 per aggregate, 2 progress events per saga                                           |
+| Queries          | 117    | 3 per projection                                                                      |
+| Business flows   | 39     | order to cash, purchase to pay, record to report, and 36 more                         |
+| ADRs             | 12     | event sourcing, sagas, outbox, gapless numbers, money, and more                       |
 
 The end to end flows that tie the contexts together: Order to Cash, Purchase to Pay, Record to
 Report, Plan to Produce, Request to Service, Hire to Retire, Acquire to Retire.
@@ -107,23 +107,23 @@ Report, Plan to Produce, Request to Service, Hire to Retire, Acquire to Retire.
 
 ## Stages
 
-| Stage | Outcome |
-| ----- | ------- |
-| M0 Foundations | Repo, modeling guide, manifest and schema format, GFL in the toolchain |
-| M1 Thin slice end to end | Order to cash slice through the whole pipeline, linter clean, site green, five graph views |
-| M2 Transaction spine | Sell, buy, finance and platform ring 1 contexts, the three core flows, structural check rules |
-| M3 Full ERP breadth | Rings 2 and 3, schemas for every message, lifecycle and saga graphs, twelve ADRs |
-| M4 Publish and feed back | Static site, hub recipe, requirement packs for GFL and go-cqrs-lite |
+| Stage                    | Outcome                                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| M0 Foundations           | Repo, modeling guide, manifest and schema format, GFL in the toolchain                        |
+| M1 Thin slice end to end | Order to cash slice through the whole pipeline, linter clean, site green, five graph views    |
+| M2 Transaction spine     | Sell, buy, finance and platform ring 1 contexts, the three core flows, structural check rules |
+| M3 Full ERP breadth      | Rings 2 and 3, schemas for every message, lifecycle and saga graphs, twelve ADRs              |
+| M4 Publish and feed back | Static site, hub recipe, requirement packs for GFL and go-cqrs-lite                           |
 
 ## Decisions needed
 
-| # | Question | Recommendation |
-| - | -------- | -------------- |
-| Q1 | Approve the plan as written? | Yes |
-| Q2 | Is `catalog/v4` the compile target? | Yes |
-| Q3 | GFL: shore 1.0 or pivot to 2.0? | 2.0. The ERP needs exactly its ontology |
+| #  | Question                             | Recommendation                               |
+| -- | ------------------------------------ | -------------------------------------------- |
+| Q1 | Approve the plan as written?         | Yes                                          |
+| Q2 | Is `catalog/v4` the compile target?  | Yes                                          |
+| Q3 | GFL: shore 1.0 or pivot to 2.0?      | 2.0. The ERP needs exactly its ontology      |
 | Q4 | Where is the catalog site published? | Own static site first, hub onboarding second |
-| Q5 | Does the code leg get a spike? | Only in the last task |
+| Q5 | Does the code leg get a spike?       | Only in the last task                        |
 
 ## Where to read more
 

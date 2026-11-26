@@ -114,7 +114,6 @@ openorders: {
   openorders.order_cancelled -> openorders: "receives"
   openorders -> openorders.order_get: "handles"
   openorders -> openorders.order_list_open: "handles"
-
 }
 
 orderfulfillmentsaga: {
@@ -155,7 +154,6 @@ orderfulfillmentsaga: {
   orderfulfillmentsaga.order_placed -> orderfulfillmentsaga: "receives"
   orderfulfillmentsaga.inventory_reserved -> orderfulfillmentsaga: "receives"
   orderfulfillmentsaga.inventory_rejected -> orderfulfillmentsaga: "receives"
-
 }
 
 salesbackoffice: {
@@ -187,7 +185,6 @@ salesbackoffice: {
   salesbackoffice -> salesbackoffice.order_cancel: "receives"
   salesbackoffice -> salesbackoffice.order_get: "receives"
   salesbackoffice -> salesbackoffice.order_list_open: "receives"
-
 }
 
 salesorder: {
@@ -234,7 +231,6 @@ salesorder: {
   salesorder.order_placed -> salesorder: "publishes"
   salesorder.order_confirmed -> salesorder: "publishes"
   salesorder.order_cancelled -> salesorder: "publishes"
-
 }
 
 stockitem: {
@@ -262,7 +258,6 @@ stockitem: {
   stockitem -> stockitem.inventory_reserve: "receives"
   stockitem.inventory_reserved -> stockitem: "publishes"
   stockitem.inventory_rejected -> stockitem: "publishes"
-
 }
 
 salesorder.order_placed -> openorders.order_placed: "order.placed" {
@@ -312,7 +307,6 @@ stockitem.inventory_rejected -> orderfulfillmentsaga.inventory_rejected: "invent
     animated: true
   }
 }
-
 
 entity_salesorder: {
   class: entity
@@ -389,4 +383,3 @@ domain_salesorders -> salesbackoffice: "contains" {
     stroke-dash: 3
   }
 }
-
