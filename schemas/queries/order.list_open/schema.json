@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Open Orders",
+  "description": "The orders that are open, newest first.",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "customerId": {
+      "type": "string",
+      "description": "Only orders of this customer, when given."
+    },
+    "limit": {
+      "type": "integer",
+      "description": "The most orders to return, at most 100."
+    }
+  }
+}

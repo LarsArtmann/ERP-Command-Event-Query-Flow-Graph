@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cancel Order",
+  "description": "Cancels an open or confirmed order and releases its reserved stock.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "reason",
+    "cancelledBy"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order to cancel."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why the order is cancelled."
+    },
+    "cancelledBy": {
+      "type": "string",
+      "description": "The user who cancels, or the saga when stock was short."
+    }
+  }
+}

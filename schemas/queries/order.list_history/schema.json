@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Order History",
+  "description": "Everything that happened to one order, in order.",
+  "type": "object",
+  "required": [
+    "orderId"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order whose history is listed."
+    }
+  }
+}

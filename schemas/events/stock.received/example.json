@@ -1,0 +1,8 @@
+{
+  "stockItemId": "P-1001-WH-01",
+  "quantity": {
+    "value": 50,
+    "unit": "piece"
+  },
+  "receivedAt": "2026-11-25T09:30:00Z"
+}

@@ -1,0 +1,10 @@
+{
+  "orderId": "SO-2026-0042",
+  "customerId": "C-2048",
+  "orderDate": "2026-11-25",
+  "lineCount": 1,
+  "total": {
+    "amount": 12990,
+    "currency": "EUR"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Fulfillment Started",
+  "description": "The fulfillment of an order began.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "startedAt"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order being fulfilled."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the fulfillment began."
+    }
+  }
+}

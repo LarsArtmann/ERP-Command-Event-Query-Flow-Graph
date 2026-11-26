@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release Stock Reservation",
+  "description": "Releases the reservation of one item in one warehouse for an order.",
+  "type": "object",
+  "required": [
+    "stockItemId",
+    "orderId"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item whose reservation is released."
+    },
+    "orderId": {
+      "type": "string",
+      "description": "The order whose reservation is released."
+    }
+  }
+}

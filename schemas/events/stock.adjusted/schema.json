@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stock Adjusted",
+  "description": "The stock on hand was corrected after a count.",
+  "type": "object",
+  "required": [
+    "stockItemId",
+    "previousQuantity",
+    "countedQuantity",
+    "reason"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item."
+    },
+    "previousQuantity": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The stock on hand before the correction."
+    },
+    "countedQuantity": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The stock on hand after the correction."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why the stock was corrected."
+    }
+  }
+}

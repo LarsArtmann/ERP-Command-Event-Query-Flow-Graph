@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Orders by Customer",
+  "description": "All orders of one customer, newest first.",
+  "type": "object",
+  "required": [
+    "customerId"
+  ],
+  "properties": {
+    "customerId": {
+      "type": "string",
+      "description": "The customer whose orders are listed."
+    }
+  }
+}

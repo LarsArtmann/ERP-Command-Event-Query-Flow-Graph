@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stock Reservation Released",
+  "description": "A reservation was released.",
+  "type": "object",
+  "required": [
+    "stockItemId",
+    "orderId",
+    "quantity"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item."
+    },
+    "orderId": {
+      "type": "string",
+      "description": "The order whose reservation was released."
+    },
+    "quantity": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The released quantity."
+    }
+  }
+}

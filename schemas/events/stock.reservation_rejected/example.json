@@ -1,0 +1,13 @@
+{
+  "stockItemId": "P-1001-WH-01",
+  "orderId": "SO-2026-0042",
+  "requested": {
+    "value": 2,
+    "unit": "piece"
+  },
+  "available": {
+    "value": 0,
+    "unit": "piece"
+  },
+  "reason": "InsufficientStock"
+}

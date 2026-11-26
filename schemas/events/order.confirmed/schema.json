@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Confirmed",
+  "description": "An order was confirmed because its stock is reserved.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "confirmedAt",
+    "total"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The confirmed order."
+    },
+    "confirmedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the order was confirmed."
+    },
+    "total": {
+      "$ref": "../../common/definitions.json#/$defs/Money",
+      "description": "The order total."
+    }
+  }
+}

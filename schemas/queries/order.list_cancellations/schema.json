@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Order Cancellations",
+  "description": "The orders cancelled in a period.",
+  "type": "object",
+  "required": [
+    "period"
+  ],
+  "properties": {
+    "period": {
+      "$ref": "../../common/definitions.json#/$defs/Period",
+      "description": "The period the cancellations are listed for."
+    }
+  }
+}

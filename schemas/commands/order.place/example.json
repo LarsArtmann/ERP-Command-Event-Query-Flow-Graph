@@ -1,0 +1,23 @@
+{
+  "orderId": "SO-2026-0042",
+  "customerId": "C-2048",
+  "orderDate": "2026-11-25",
+  "lines": [
+    {
+      "lineNo": 1,
+      "productId": "P-1001",
+      "quantity": {
+        "value": 2,
+        "unit": "piece"
+      },
+      "unitPrice": {
+        "amount": 6495,
+        "currency": "EUR"
+      },
+      "lineTotal": {
+        "amount": 12990,
+        "currency": "EUR"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stock Reservation Rejected",
+  "description": "A reservation was rejected because the stock was insufficient.",
+  "type": "object",
+  "required": [
+    "stockItemId",
+    "orderId",
+    "requested",
+    "available",
+    "reason"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item."
+    },
+    "orderId": {
+      "type": "string",
+      "description": "The order the reservation was for."
+    },
+    "requested": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The quantity that was requested."
+    },
+    "available": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The quantity that was available."
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "InsufficientStock",
+        "UnknownItem"
+      ],
+      "description": "Why the reservation was rejected."
+    }
+  }
+}

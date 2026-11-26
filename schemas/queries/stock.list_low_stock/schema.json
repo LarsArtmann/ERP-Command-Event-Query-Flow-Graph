@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Low Stock",
+  "description": "The items whose available stock is below their reorder point.",
+  "type": "object",
+  "required": [
+    "warehouseId"
+  ],
+  "properties": {
+    "warehouseId": {
+      "type": "string",
+      "description": "The warehouse whose items are checked."
+    }
+  }
+}

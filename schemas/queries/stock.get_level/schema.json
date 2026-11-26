@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Get Stock Level",
+  "description": "The stock on hand and reserved of one item in one warehouse.",
+  "type": "object",
+  "required": [
+    "stockItemId"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item to read."
+    }
+  }
+}

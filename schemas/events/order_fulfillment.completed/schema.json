@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Fulfillment Completed",
+  "description": "The fulfillment of an order ended, confirmed or compensated.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "outcome",
+    "completedAt"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order whose fulfillment ended."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "Confirmed",
+        "Cancelled"
+      ],
+      "description": "How the fulfillment ended."
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the fulfillment ended."
+    }
+  }
+}

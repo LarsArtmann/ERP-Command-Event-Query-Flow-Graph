@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Note Added",
+  "description": "A note was added to an order.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "note",
+    "author",
+    "addedAt"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order the note belongs to."
+    },
+    "note": {
+      "type": "string",
+      "description": "The note text."
+    },
+    "author": {
+      "type": "string",
+      "description": "The user who wrote the note."
+    },
+    "addedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the note was added."
+    }
+  }
+}

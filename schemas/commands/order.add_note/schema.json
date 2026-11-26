@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Add Order Note",
+  "description": "Adds a note to an open or confirmed order.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "note",
+    "author"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order the note belongs to."
+    },
+    "note": {
+      "type": "string",
+      "description": "The note text."
+    },
+    "author": {
+      "type": "string",
+      "description": "The user who wrote the note."
+    }
+  }
+}

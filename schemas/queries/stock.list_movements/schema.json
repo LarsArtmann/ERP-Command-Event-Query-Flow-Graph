@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Stock Movements",
+  "description": "The reservations and movements of one item, newest first.",
+  "type": "object",
+  "required": [
+    "stockItemId"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item whose movements are listed."
+    },
+    "limit": {
+      "type": "integer",
+      "description": "The most movements to return, at most 100."
+    }
+  }
+}

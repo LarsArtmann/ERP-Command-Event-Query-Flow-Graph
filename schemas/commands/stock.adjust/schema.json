@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Adjust Stock",
+  "description": "Corrects the stock on hand after a count.",
+  "type": "object",
+  "required": [
+    "stockItemId",
+    "countedQuantity",
+    "reason"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item that is corrected."
+    },
+    "countedQuantity": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The quantity found by the count."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why the stock differs, for example damage or a counting error."
+    }
+  }
+}

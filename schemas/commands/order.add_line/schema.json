@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Add Order Line",
+  "description": "Adds a line to an order that is still open.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "line"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order that receives the line."
+    },
+    "line": {
+      "$ref": "../../common/definitions.json#/$defs/OrderLine",
+      "description": "The new line with its next free line number."
+    }
+  }
+}

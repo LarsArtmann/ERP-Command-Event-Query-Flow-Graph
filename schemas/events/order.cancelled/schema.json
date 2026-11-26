@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Cancelled",
+  "description": "An open or confirmed order was cancelled.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "reason",
+    "cancelledAt"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The cancelled order."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Why the order was cancelled."
+    },
+    "cancelledAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the order was cancelled."
+    }
+  }
+}

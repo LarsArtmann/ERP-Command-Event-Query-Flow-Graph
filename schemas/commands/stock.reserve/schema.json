@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reserve Stock",
+  "description": "Reserves stock of one item in one warehouse for an order line.",
+  "type": "object",
+  "required": [
+    "stockItemId",
+    "orderId",
+    "lineNo",
+    "quantity"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item, one product in one warehouse."
+    },
+    "orderId": {
+      "type": "string",
+      "description": "The order the reservation is for."
+    },
+    "lineNo": {
+      "type": "integer",
+      "description": "The order line the reservation is for."
+    },
+    "quantity": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The quantity to reserve."
+    }
+  }
+}

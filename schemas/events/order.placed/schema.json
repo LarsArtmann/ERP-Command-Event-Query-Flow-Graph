@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Placed",
+  "description": "A sales order was placed with its lines.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "customerId",
+    "orderDate",
+    "lineCount",
+    "total"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The new order."
+    },
+    "customerId": {
+      "type": "string",
+      "description": "The customer who placed the order."
+    },
+    "orderDate": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the order was placed."
+    },
+    "lineCount": {
+      "type": "integer",
+      "description": "The number of lines."
+    },
+    "total": {
+      "$ref": "../../common/definitions.json#/$defs/Money",
+      "description": "The order total."
+    }
+  }
+}

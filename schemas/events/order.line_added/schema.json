@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order Line Added",
+  "description": "A line was added to an open order.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "line",
+    "newTotal"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order that received the line."
+    },
+    "line": {
+      "$ref": "../../common/definitions.json#/$defs/OrderLine",
+      "description": "The added line."
+    },
+    "newTotal": {
+      "$ref": "../../common/definitions.json#/$defs/Money",
+      "description": "The order total after the line was added."
+    }
+  }
+}

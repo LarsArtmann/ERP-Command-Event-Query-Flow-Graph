@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receive Stock",
+  "description": "Books goods that arrived in a warehouse.",
+  "type": "object",
+  "required": [
+    "stockItemId",
+    "quantity",
+    "receivedAt"
+  ],
+  "properties": {
+    "stockItemId": {
+      "type": "string",
+      "description": "The stock item that receives the goods."
+    },
+    "quantity": {
+      "$ref": "../../common/definitions.json#/$defs/Quantity",
+      "description": "The received quantity."
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the goods were received."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Place Order",
+  "description": "Places a new sales order with at least one line for a customer.",
+  "type": "object",
+  "required": [
+    "orderId",
+    "customerId",
+    "orderDate",
+    "lines"
+  ],
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "description": "The order identifier, chosen by the client and unique per tenant."
+    },
+    "customerId": {
+      "type": "string",
+      "description": "The customer who places the order."
+    },
+    "orderDate": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the order is placed."
+    },
+    "lines": {
+      "type": "array",
+      "description": "The ordered lines, at least one.",
+      "minItems": 1,
+      "items": {
+        "$ref": "../../common/definitions.json#/$defs/OrderLine"
+      }
+    }
+  }
+}

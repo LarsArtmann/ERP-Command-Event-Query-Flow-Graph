@@ -226,13 +226,14 @@ func (c *converter) resolve(ref string) map[string]any {
 		return pointer(c.document(), fragment)
 	}
 
-	if strings.Contains(file, "..") || !strings.HasPrefix(filepath.ToSlash(filepath.Clean(filepath.Join(c.dir, file))), SchemasDir+"/"+CommonDir+"/") {
+	absolute := filepath.Clean(filepath.Join(c.dir, file))
+
+	relative, relErr := filepath.Rel(c.root, absolute)
+	if relErr != nil || !strings.HasPrefix(filepath.ToSlash(relative)+"/", SchemasDir+"/"+CommonDir+"/") {
 		c.add("C76", fmt.Sprintf("reference %q must point into schemas/%s/", ref, CommonDir))
 
 		return nil
 	}
-
-	absolute := filepath.Join(c.dir, file)
 
 	loaded, ok := c.cache[absolute]
 	if !ok {
