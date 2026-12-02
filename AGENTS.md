@@ -124,3 +124,13 @@ Planned, not built: `nix run .#catalog`, `nix run .#graphs`, `nix run .#check`.
   the dark template.
 - The merged document is build output. Never commit it.
 - Targets in the docs (235 commands, 255 events, 117 queries) are planning assumptions, not facts.
+
+## Remotes (since 2026-11-26)
+
+Forgejo-canonical (fleet pattern): `origin` =
+`forgejo@evo-x2.home.lan:lars/ERP-Command-Event-Query-Flow-Graph.git`,
+`github` = `git@github.com:LarsArtmann/ERP-Command-Event-Query-Flow-Graph.git`
+is a PUBLIC Forgejo push mirror (8h + sync_on_commit, hand-attached at
+creation; owned idempotently by `forgejo.canonicalRepos` in SystemNix from
+the next deploy). Both repos PUBLIC. Push to `origin` first; the mirror
+follows.
