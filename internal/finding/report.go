@@ -68,7 +68,7 @@ func severityMark(severity Severity) string {
 }
 
 func writeIndented(w io.Writer, text, indent string) {
-	for _, line := range strings.Split(text, "\n") {
+	for line := range strings.SplitSeq(text, "\n") {
 		fmt.Fprintln(w, indent+line)
 	}
 }

@@ -2,6 +2,7 @@ package compile
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/larsartmann/erp-command-event-query-flow-graph/internal/gflsrc"
 	"github.com/larsartmann/erp-command-event-query-flow-graph/internal/model"
@@ -112,15 +113,15 @@ func (c *compiler) declaredTarget(state *serviceState, shape relationshipShape, 
 }
 
 func joinKinds(kinds []model.ServiceKind) string {
-	result := ""
+	var result strings.Builder
 
 	for i, kind := range kinds {
 		if i > 0 {
-			result += " or a "
+			result.WriteString(" or a ")
 		}
 
-		result += string(kind)
+		result.WriteString(string(kind))
 	}
 
-	return result
+	return result.String()
 }

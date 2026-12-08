@@ -273,7 +273,7 @@ func (c *converter) document() map[string]any {
 func pointer(node map[string]any, fragment string) map[string]any {
 	target := node
 
-	for _, step := range strings.Split(strings.TrimPrefix(fragment, "/"), "/") {
+	for step := range strings.SplitSeq(strings.TrimPrefix(fragment, "/"), "/") {
 		if step == "" {
 			continue
 		}

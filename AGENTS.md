@@ -111,6 +111,9 @@ cat model/sell/*.gfl model/operate/*.gfl model/flows/*.gfl > /tmp/erp.gfl
 
 Planned, not built: `nix run .#catalog`, `nix run .#graphs`, `nix run .#check`.
 
+- Plain `buildflow` is the canonical gate (`--dry-run --verbose` first); never overlap two
+  full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ## Conventions
 
 - The plan is a snapshot. Never rewrite it. Open work lives in `TODO_LIST.md`, task IDs unchanged.
