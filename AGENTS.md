@@ -10,6 +10,7 @@ about the upstream tools, and the traps.
 3. `docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html`: the design and evidence record. Verified inputs, architecture, modeling profile, risks, the EventCatalog amendment. Its task lists are superseded.
 4. `TODO_LIST.md`: what is open right now.
 5. `model/sell/sales-orders.gfl`: the modeling profile by example.
+6. `ROADMAP.md`: long-term direction. Holds the owner's ambition from 2026-12-10: an ERP built from this blueprint should be as good as SAP plus Celonis, with the open considerations for both halves.
 
 ## What this repo is
 

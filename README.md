@@ -85,6 +85,7 @@ docs/         plans, diagrams, domain language, the spike and its golden output
 scripts/plan/ the data behind every count in the plans, and the renderer
 VISION.md     why this exists and what superb means
 TODO_LIST.md  what is open right now
+ROADMAP.md    long-term direction and raw ideas
 AGENTS.md     context for AI sessions
 ```
 
