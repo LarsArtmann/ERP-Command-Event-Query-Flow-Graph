@@ -1,10 +1,10 @@
 module github.com/larsartmann/erp-command-event-query-flow-graph
 
-go 1.27.3
+go 1.27.4
 
 require (
 	github.com/go-faster/yaml v0.4.6
-	github.com/kaptinlin/jsonschema v0.9.10
+	github.com/kaptinlin/jsonschema v0.9.12
 	github.com/larsartmann/cmdguard/v5 v5.1.0
 	github.com/larsartmann/go-cqrs-lite/catalog/v4 v4.16.1
 )
@@ -83,9 +83,9 @@ require (
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/term v0.47.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
 )
