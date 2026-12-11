@@ -975,6 +975,184 @@ TASKS = [
             ("Review every draft against the source it cites", 12),
         ],
     ),
+    (
+        "T32",
+        "M1",
+        "Green tree",
+        "`go build ./...`, `go vet ./...` and `go test ./...` exit 0, and so does the pre-commit run",
+        5,
+        5,
+        [],
+        [],
+        [],
+        [
+            (
+                "Four mechanical errors: sortedKeys, the second ringColor, two serviceIDs calls; dead sorter, example and messageView out",
+                12,
+            ),
+            ("The two calls to functions never written (addFlows, addDecisions) out; T07 writes both", 6),
+            ("buildflow -s gomod-check --fix on the root module and the spike module", 6),
+            ("go build, go vet, go test and the buildflow Go steps green; the linter result recorded", 6),
+        ],
+    ),
+    (
+        "T33",
+        "M1",
+        "Rule tests: files and naming",
+        "Every rule about files, metadata and names has a spec with a fixture that must fail",
+        5,
+        4,
+        ["T32"],
+        [],
+        [],
+        [
+            ("Ginkgo suite in internal/compile and a failing fixture per rule", 12),
+            ("Table tests: step grammar and vocabulary past forms", 12),
+            ("Specs P01 to P07: files and layout", 12),
+            ("Specs P10 to P14: metadata and identifiers", 12),
+            ("Specs N30 to N36: message names", 12),
+            ("Specs G20 to G27: scenarios and the lifecycle table", 12),
+        ],
+    ),
+    (
+        "T34",
+        "M1",
+        "Rule tests: edges and schemas",
+        "Every rule about edges, schemas and sources has a spec; the rule table is complete",
+        5,
+        4,
+        ["T33"],
+        [],
+        [],
+        [
+            ("Specs S50 to S58: messages and relationships", 12),
+            ("Specs S60 to S62: flow hops, cycles, duplicates", 12),
+            ("Schema rules C70 to C76 and G00 into compile.Rules, with specs", 12),
+            ("Tests for universe: $ref, unsupported constructs, examples valid and invalid", 12),
+            ("Table tests: naming, manifest and vocabulary validation", 12),
+            ("Tests for gflsrc: file scan against export order, missing gfl, failing gfl validate", 12),
+        ],
+    ),
+    (
+        "T35",
+        "M1",
+        "Golden, CLI and coverage",
+        "The compiled thin slice is a snapshot, the CLI contract is tested, coverage is measured",
+        4,
+        4,
+        ["T34"],
+        [],
+        [],
+        [
+            ("Golden test: the thin slice compiles to a fixed snapshot", 12),
+            (
+                "CLI tests: lint exits 0 clean, 1 with errors, 1 with warnings under --strict; rules",
+                12,
+            ),
+            ("cmdguard describe contract test for the CLI", 12),
+            ("Finding report tests: counts, hints, MDX safe text", 12),
+            ("Coverage of at least 80 percent of internal/, measured", 12),
+        ],
+    ),
+    (
+        "T36",
+        "M1",
+        "Semantic rules",
+        "The linter reads a state across the steps of a variant and across a saga: S63, S64, N37",
+        5,
+        5,
+        ["T35"],
+        [],
+        [],
+        [
+            ("Go semantics: lifecycle rows, runs, reachable states (the Lean spec, ported)", 12),
+            ("Rule S63: a variant is a run of the model", 12),
+            ("Rule S64: every trigger-dispatched command is handled in every reachable state", 12),
+            ("Specs for S63 and S64, each on a fixture that must fail", 12),
+            ("Rule N37: every event names the business object it belongs to, with specs", 8),
+        ],
+    ),
+    (
+        "T37",
+        "M1",
+        "Thin slice true",
+        "Every variant of Order to Cash is a run of the model; no trigger dispatches an unhandled command",
+        5,
+        5,
+        ["T36"],
+        [],
+        [],
+        [
+            ("Stock short path: stock.release only when a reservation exists", 12),
+            (
+                "Compensation trigger: a reservation that arrives for a cancelled order is released",
+                12,
+            ),
+            (
+                "order.cancel and order.confirm on a cancelled order: idempotent, or rejected with a reason",
+                12,
+            ),
+            ("Saga state: triggers stop once the saga is done", 12),
+            ("StockItem: a reservation entity or quantities; the duplicate rows are gone", 12),
+            ("Flow preconditions (Given) in the profile and in all three variants", 12),
+            (
+                "Exception variant lists the saga events, or the profile says flows leave them out",
+                6,
+            ),
+            (
+                "S63 and S64 green on the thin slice; every gap of the spike closed or accepted in writing",
+                12,
+            ),
+        ],
+    ),
+    (
+        "T38",
+        "M0",
+        "Five documents true",
+        "AGENTS.md, README.md, VISION.md, TODO_LIST.md and the domain language match the code and the commands",
+        5,
+        4,
+        ["T32"],
+        [],
+        [],
+        [
+            ("TODO_LIST.md: every state and every minute from --counts", 12),
+            (
+                "AGENTS.md: current profile, erp-graph commands, facts of both reports, docs/status in Read first",
+                12,
+            ),
+            ("README.md: status, get started with erp-graph lint, layout", 12),
+            (
+                "VISION.md and docs/DOMAIN_LANGUAGE.md: measured state per success criterion; lifecycle terms",
+                12,
+            ),
+            ("Second look: every stated command run once, every number from the script", 12),
+        ],
+    ),
+    (
+        "T39",
+        "M4",
+        "Lean leg spike",
+        "A rebuilt Lean spike that ends in a verdict: emitted model, a failing gate, two invariants",
+        3,
+        3,
+        ["T08", "T37"],
+        [],
+        [],
+        [
+            ("Emit Model.lean from the causal model; deterministic; never committed", 12),
+            ("Spec.lean from the status report: rows, runs, reachable states", 12),
+            ("The search returns a completed flag and fails when the fuel runs out", 12),
+            (
+                "A gate that fails: a variant that is not a run, an unhandled trigger command, sorry",
+                12,
+            ),
+            ("Lean findings in the internal/finding format, next to the profile findings", 12),
+            ("Two invariants: reserved never above on hand; a balanced journal entry", 12),
+            ("Core Lean only, toolchain pinned, spike README with a golden build.log", 12),
+            ("AGENTS.md: the Lean facts, only if the verdict is yes", 6),
+        ],
+    ),
 ]
 
 SHORT = {
@@ -1002,61 +1180,104 @@ SHORT = {
     "T22": "Budget, Projects",
     "T23": "Workforce, Documents",
     "T24": "Audit, Integration",
-    "T25": "Universe schemas",
+    "T25": "Schema audit, plan check",
     "T26": "Views v2, ADRs",
     "T27": "Publish, feed back",
     "T28": "Evidence, plan hygiene",
     "T29": "Browser check",
     "T30": "README from clone",
     "T31": "Upstream drafts",
+    "T32": "Green tree",
+    "T33": "Rule tests: files",
+    "T34": "Rule tests: edges",
+    "T35": "Golden, CLI, coverage",
+    "T36": "Semantic rules",
+    "T37": "Thin slice true",
+    "T38": "Five documents true",
+    "T39": "Lean leg spike",
 }
 
-TIER_OF = {"M0": 1, "M1": 1, "M2": 2, "M3": 3, "M4": 4}
+# Task keyed tiers. Tier 1 is done first, then 2, 3 and 4. Every task that is not listed is
+# tier 4.
+TIER_OF = {task[0]: 4 for task in TASKS}
+TIER_OF.update(
+    {
+        "T32": 1,
+        "T38": 2,
+        "T01": 3,
+        "T02": 3,
+        "T03": 3,
+        "T04": 3,
+        "T05": 3,
+        "T06": 3,
+        "T07": 3,
+        "T08": 3,
+        "T28": 3,
+        "T33": 3,
+        "T34": 3,
+        "T35": 3,
+        "T36": 3,
+        "T37": 3,
+    }
+)
+
 TIERS = [
     (
         1,
-        "1%: prove",
+        "1%: green",
         "51%",
-        "The whole pipeline proven on real ERP content, with evidence in the repo. From here everything else is content, not machinery.",
+        "The tree builds, vets and tests. Nothing can be verified until this is true, and it has been false since 2026-11-26.",
     ),
     (
         2,
-        "4%: spine",
+        "4%: true",
         "64%",
-        "The money paths: order to cash, purchase to pay, record to report, on the platform spine. Upstream drafts go out early because lead time is long.",
+        "The five documents a session reads first agree with the code, the commands and the open work.",
     ),
     (
         3,
-        "20%: breadth",
+        "20%: machinery to trust",
         "80%",
-        "Operations, finance depth, people, platform depth, schemas for every message, the remaining graph views, the checks nobody could run earlier.",
+        "Guide, rule tests, semantic rules, a true thin slice, the catalog build and its gates. After this, content is parallel, mechanical and checked.",
     ),
     (
         4,
-        "the other 20%",
+        "the rest: content and closing",
         "100%",
-        "Publish, federate, hand the full evidence back to GFL and go-cqrs-lite, and give the code leg its verdict.",
+        "The contexts that are not modeled, the remaining flows, the graphs, the polish, publishing, and one gated Lean spike.",
     ),
 ]
 
 MINUTES_PER_SERVICE = 4
 MAX_FINE_MINUTES = 12
-GRID = {"M0": 4, "M1": 3, "M2": 5, "M3": 4, "M4": 1}
-AFTER = {
-    "M1": "T02, T04 done",
-    "M2": "T10 done",
-    "M3": "T18 done",
-    "M4": "T25, T26 done",
+
+# Columns of each tier container in the D2 execution graph.
+GRID = {1: 1, 2: 1, 3: 4, 4: 4}
+
+# Tasks the execution graph draws as one node: (node, what they are, members). The members are
+# independent of each other and run in parallel.
+GRAPH_GROUPS = [
+    ("spine", "the transaction spine", ["T11", "T12", "T13", "T14", "T15", "T16", "T17"]),
+    ("rings", "rings 2 and 3", ["T19", "T20", "T21", "T22", "T23", "T24"]),
+]
+
+# What the execution graph writes on the edges that carry the order of the plan. Keys are node
+# ids: a lower case task id, or the node of a group.
+GRAPH_LABELS = {
+    ("t32", "t02"): "green before new",
+    ("t02", "spine"): "the guide",
+    ("t08", "spine"): "the gates",
+    ("t37", "spine"): "a true example",
 }
 
 # id, question, recommendation, what it unblocks, tried
 DECISIONS = [
     (
         "Q1",
-        "Approve the plan as written?",
+        "Approve the third cut as written?",
         "Yes",
-        "T01 onwards",
-        "The pipeline is proven and now reproducible from the repo.",
+        "T32 onwards",
+        "Two cuts were approved by instruction and neither was executed in order. This cut makes the order a dependency of every task.",
     ),
     (
         "Q2",
@@ -1068,16 +1289,16 @@ DECISIONS = [
     (
         "Q3",
         "GFL: shore 1.0 or pivot to 2.0?",
-        "2.0",
-        "T02, T06",
-        "Owner agenda and worth verdict both leave the verdict to you.",
+        "Settled by D6 until you say otherwise: 1.0 plus the profile now, a codemod when 2.0 is ratified",
+        "nothing. T02 and T06 build on 1.0",
+        "The second cut recommended 2.0. AGENTS.md records D6, and the compiler and the thin slice are written on 1.0.",
     ),
     (
         "Q4",
-        "Where is the catalog site published, and may it be public?",
+        "Where is the catalog site hosted, and may it be public?",
         "Own static site first, hub second",
-        "T08, T27",
-        "The hub needs a Forgejo mirror; nothing says whether the blueprint is public.",
+        "T27",
+        "A Forgejo mirror exists since 2026-11-26 and both remotes are public, so the blueprint is public. Where the site is hosted is not decided.",
     ),
     (
         "Q5",
@@ -1107,4 +1328,148 @@ DECISIONS = [
         "T29",
         "Firefox is blocked in yolo mode, so no HTML report was seen rendered.",
     ),
+    (
+        "Q9",
+        "Does Lean become an optional, gated leg of this repo?",
+        "Not now. One spike after T08 and T37 (T39) that ends in a verdict, not in a leg",
+        "T39",
+        f"A throwaway spike on 2026-12-11 found three defects that the {AT_HEAD['rules']} rules miss. Its files were lost with /tmp; the findings are in the status report. VISION.md rules out a new exporter.",
+    ),
+    (
+        "Q10",
+        "What does silence mean: a command reaches a state without a lifecycle row. And may a saga carry state?",
+        "Confirm the six profile changes of 2026-11-26. Missing row = rejection with one standard reason. A saga gets a done state, so its triggers stop after completion",
+        "T37, and the semantics part of T02",
+        f"The spike counted {LEAN_SPIKE['gaps']} gaps on the thin slice, {LEAN_SPIKE['trigger_gaps']} with a trigger as dispatcher. Until this is answered every lifecycle is either wrong or unfinished, and nobody can tell which.",
+    ),
+    (
+        "Q11",
+        "Rewrite the history to remove the commits that do not build?",
+        "No",
+        "nothing",
+        "Several commits since 392b30d do not build. Both remotes are public mirrors, so a rewrite is a force push and breaks every clone.",
+    ),
+    (
+        "Q12",
+        "Which generated files are committed?",
+        "Execution graph SVGs and catalog.index.json: yes. The catalog tree, the site and the model JSON: no, they are rebuilt",
+        "T08, T27",
+        "The spike directory tracks a 9.2 MB executable that changes on every run. .gitignore already excludes build/.",
+    ),
+    (
+        "Q13",
+        "May this repo correct the direction of sent commands and queries on the exported service pages?",
+        "Yes: a small, tested pass that becomes a no-op once catalog/v4 is fixed",
+        "one fine task of T07",
+        "The catalog/v4 exporter puts sent commands and queries under receives; the architecture exporter honors direction. Verified at v4.15.1 in the spike.",
+    ),
+]
+
+# The two status reports whose next lists are routed, with the number of items in each list.
+REPORTS = {
+    "2026-11-26": (
+        "docs/status/2026-11-26_05-40_compiler-core-lints-thin-slice-clean-catalog-build-half-written-tree-red.md",
+        50,
+    ),
+    "2026-12-11": (
+        "docs/status/2026-12-11_05-07_lean-spike-finds-semantic-gaps-tree-still-red-spike-only-in-tmp.md",
+        42,
+    ),
+}
+
+# Where every item of both next lists went: (report, items, lives in, state). "none" marks an
+# item that is not work on the repo. The renderer asserts that every item appears exactly once.
+ROUTING = [
+    ("2026-11-26", (1,), "T32", "Build fixed by 89f4c1d. The buildflow preflight still asks for go mod tidy on two modules"),
+    ("2026-11-26", (2,), "T32", "Open: the same six errors"),
+    ("2026-11-26", (3,), "T07", "Open"),
+    ("2026-11-26", (4,), "T34", "Open"),
+    ("2026-11-26", (5,), "T06", "Open"),
+    ("2026-11-26", (6,), "T32, T01", "dprint runs since 9e4f19e. golangci-lint and the full buildflow run: not recorded"),
+    ("2026-11-26", (7,), "T33, T34", "Open"),
+    ("2026-11-26", (8,), "T34", "Open"),
+    ("2026-11-26", (9,), "T33, T34", "Open"),
+    ("2026-11-26", (10,), "T34", "Open"),
+    ("2026-11-26", (11,), "T35", "Open"),
+    ("2026-11-26", (12,), "T34", "Open"),
+    ("2026-11-26", (13,), "T35", "Open"),
+    ("2026-11-26", (14,), "T35", "Open"),
+    ("2026-11-26", (15,), "T02", "Open"),
+    ("2026-11-26", (16,), "T03", "Open. The helper in /tmp is lost, so it is rewritten"),
+    ("2026-11-26", (17,), "T07, T10, T26", "Open"),
+    ("2026-11-26", (18,), "T07", "Open"),
+    ("2026-11-26", (19,), "T07", "Blocked on Q13"),
+    ("2026-11-26", (20,), "T07, T09", "Open"),
+    ("2026-11-26", (21,), "T08", "Open"),
+    ("2026-11-26", (22,), "T08", "Open"),
+    ("2026-11-26", (23,), "T08", "Open"),
+    ("2026-11-26", (24,), "T08", "Open"),
+    ("2026-11-26", (25,), "T08", "Open"),
+    ("2026-11-26", (26,), "T01, T04", "Open"),
+    ("2026-11-26", (27,), "T01, T08", "Open"),
+    ("2026-11-26", (28,), "T09", "Open"),
+    ("2026-11-26", (29,), "T10", "Open"),
+    ("2026-11-26", (30,), "T38", "TODO_LIST.md is done with the third cut. The other four documents are open"),
+    ("2026-11-26", (31,), "T25", "Open"),
+    ("2026-11-26", (32,), "T02", "Open"),
+    ("2026-11-26", (33,), "T11, T12, T13, T14, T15, T16, T17", "Open"),
+    ("2026-11-26", (34,), "T18", "Open"),
+    ("2026-11-26", (35,), "T19, T20, T21, T22, T23, T24", "Open"),
+    ("2026-11-26", (36,), "T25", "Open"),
+    ("2026-11-26", (37,), "T26", "Open"),
+    ("2026-11-26", (38,), "T31", "Open"),
+    ("2026-11-26", (39,), "T27", "Blocked on Q4, Q6"),
+    ("2026-11-26", (40,), "T29", "Blocked on Q8"),
+    ("2026-11-26", (41,), "T30", "Open"),
+    ("2026-11-26", (42,), "T26", "Open"),
+    ("2026-11-26", (43,), "Q12", "Open"),
+    ("2026-11-26", (44,), "Q11", "Open"),
+    ("2026-11-26", (45,), "T18", "Open"),
+    ("2026-11-26", (46,), "T07", "Open"),
+    ("2026-11-26", (47,), "T10", "Open"),
+    ("2026-11-26", (48,), "T38", "Open"),
+    ("2026-11-26", (49,), "T38", "Open"),
+    ("2026-11-26", (50,), "T35", "Open"),
+    ("2026-12-11", (1,), "T32", "Open"),
+    ("2026-12-11", (2,), "T38", f"Done {AT_HEAD['date']}: zero findings, {AT_HEAD['services']} services, {AT_HEAD['commands']} commands, {AT_HEAD['events']} events, {AT_HEAD['queries']} queries, {AT_HEAD['edges']} edges"),
+    ("2026-12-11", (3,), "T33, T34", "Open"),
+    ("2026-12-11", (4,), "T35", "Open"),
+    ("2026-12-11", (5,), "T33, T34", "Open"),
+    ("2026-12-11", (6,), "T32", "Open"),
+    ("2026-12-11", (7,), "T06", "Open"),
+    ("2026-12-11", (8,), "T06", "Open"),
+    ("2026-12-11", (9,), "Q10", "Open"),
+    (
+        "2026-12-11",
+        (10, 11, 12, 13, 14, 15, 16, 17),
+        "T37",
+        "Blocked on Q10",
+    ),
+    ("2026-12-11", (18,), "Q10, T37", "Blocked on Q10"),
+    ("2026-12-11", (19,), "T36", "Open"),
+    ("2026-12-11", (20,), "Q9", "Open"),
+    ("2026-12-11", (21,), "T39", "Void: the spike was lost from /tmp before it could be copied. T39 rebuilds it"),
+    ("2026-12-11", (22, 23, 24, 25, 26, 27), "T39", "Blocked on Q9"),
+    ("2026-12-11", (28,), "T39, ROADMAP", "Two invariants are in T39. The rest only if Q9 is yes"),
+    ("2026-12-11", (29,), "T39", "Blocked on Q9"),
+    ("2026-12-11", (30,), "ROADMAP", "Stays a raw idea"),
+    ("2026-12-11", (31,), "T38", "Done with the third cut"),
+    ("2026-12-11", (32,), "T38", "Open"),
+    ("2026-12-11", (33,), "T02", "Open"),
+    ("2026-12-11", (34,), "Q10", "Open"),
+    ("2026-12-11", (35,), "Q6", "Open"),
+    ("2026-12-11", (36,), "T10, T26", "Open"),
+    ("2026-12-11", (37,), "T28", "Open"),
+    ("2026-12-11", (38,), "T38", "Open: the newest report in docs/status goes into Read first"),
+    ("2026-12-11", (39, 40, 41), "none", "Not work on the repo: how a session behaves. No task"),
+]
+
+# (idea of ROADMAP.md, lives in, state)
+ROADMAP_ROUTING = [
+    ("The event envelope as a requirement of the blueprint", "T26", "One ADR in the set of twelve"),
+    ("Every event names the business object it belongs to", "T36", "Rule N37, with specs"),
+    ("A conformance read model in Analytics", "ROADMAP", "Stays: it changes the inventory of services"),
+    ("An export of the event history as XES or OCEL 2.0", "ROADMAP", "Stays: it needs the envelope ADR first"),
+    ("A BPMN diagram for every flow", "ROADMAP", "Stays"),
+    ("Considerations C1 to C8", "ROADMAP", "Stay. The SAP half has no measure yet"),
 ]
