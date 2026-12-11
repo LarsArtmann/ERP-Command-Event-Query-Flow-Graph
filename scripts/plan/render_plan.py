@@ -80,7 +80,7 @@ BLOCKED = {"T29": "Q8", "T27": "Q6, Q4", "T37": "Q10", "T39": "Q9"}
 FIRST_CUT = (
     "docs/planning/2026-11-25_19-45-SUPERB-erp-blueprint-pareto-execution-plan.html"
 )
-SECOND_CUT = "docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md"
+SECOND_CUT_PLAN = "docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md"
 PLAN_SLUG = "SUPERB-erp-blueprint-full-plan"
 
 # Tracked files that another session modified while this cut was written. The auto-commit daemon
@@ -769,6 +769,9 @@ def verify_graph() -> None:
 
 
 def verify_routing() -> None:
+    assert {source for source, _numbers, _lives_in, _state in ROUTING} <= set(REPORTS), (
+        "a routing row names a report that is not in REPORTS"
+    )
     for report, (_path, items, _section, _note) in REPORTS.items():
         routed = [
             item
@@ -1410,7 +1413,7 @@ def render_markdown(
     add("# ERP blueprint: full plan, third cut\n")
     add(
         f"Written {stamp.replace('_', ' ')} CET at HEAD `{head_sha()}`, the commit before this "
-        f"plan. Supersedes `{SECOND_CUT}`, the second cut of 2026-11-25, which superseded the "
+        f"plan. Supersedes `{SECOND_CUT_PLAN}`, the second cut of 2026-11-25, which superseded the "
         f"task lists of the first cut, `{FIRST_CUT}`. Neither older file is changed: the first "
         "cut stays the design and evidence record, the second cut stays the record of what was "
         "planned and in which order.\n"
