@@ -17,6 +17,11 @@ needs, so that no runtime built from it has to rediscover its own processes. The
 halves and they are in different states: the Celonis half is a list of open considerations below,
 and the SAP half has no measure yet.
 
+The field has a name: process intelligence. Gartner rates it as a market, "Process Intelligence
+Platforms" (the title of SAP Signavio's 2026 report page), and Celonis, SAP Signavio and Appian name
+products this way. The words this theme uses are defined in the
+[domain language](docs/DOMAIN_LANGUAGE.md#process-intelligence).
+
 #### What the blueprint already gives an ERP built from it
 
 - **The event log is the system of record.** Every fact is a typed, immutable event
@@ -33,6 +38,26 @@ and the SAP half has no measure yet.
 "As good as SAP" is not defined. The blueprint covers business vocabulary: commands, events and
 queries per context, and by principle nothing about storage, transports or deployment.
 
+**The bar moved.** SAP acquired Signavio in 2021 and sells "SAP Signavio Process Intelligence".
+SAP and Celonis are in court against each other: "In March 2025, Celonis sued SAP in federal
+district court in San Francisco alleging that SAP engaged in anticompetitive practices that hinder
+Celonis' ability to compete in the process mining market" (Celonis, June 5, 2025). Celonis still
+lists SAP as a source system: "More than 600 teams around the world are actively using our Extractor
+for SAP". So "SAP plus Celonis" today means an ERP with process intelligence built in, and that is
+the bar.
+
+What SAP says about itself, as a first reference point for a checklist:
+
+- Scope: "hundreds of business processes across finance, supply chain, project and service
+  management, and HR", with six end-to-end processes named: "order-to-cash, procure-to-pay,
+  record-to-report, ideation-to-market, service excellence, and hire-to-retire".
+- Localization: "Geographic coverage in more than 130 countries with more than 1,000 local versions in
+  over 40 languages."
+
+Four of the six end-to-end processes have a flow here under the same name (order to cash, purchase
+to pay, record to report, hire to retire). Request to Service is close to service excellence. Ideation
+to market has no counterpart.
+
 Dimensions to assess before the claim can mean anything:
 
 - Functional depth per context: what a context must do, not only which messages it has.
@@ -45,7 +70,20 @@ Dimensions to assess before the claim can mean anything:
 Raw ideas:
 
 - A parity checklist per context, so that "as good as" becomes a number that can be counted.
+- A flow and a context for ideation to market (product ideas, launch, marketing), or a written
+  decision that the ERP does not cover it.
 - A code leg that proves the blueprint can run (the optional leg in VISION.md).
+
+Sources. SAP statements were read by a research agent through a reader proxy on 2026-12-10,
+because sap.com refuses direct reads: [S/4HANA](https://www.sap.com/products/erp/s4hana.html) and
+[embedded localization](https://www.sap.com/products/embedded-localization.html). Read directly:
+[Celonis legal update, June 5, 2025](https://www.celonis.com/news/press/legal-update-sap-agrees-to-not-interfere-with-celonis-extractor-in-antitrust-litigation),
+[Celonis on its Extractor for SAP](https://www.celonis.com/blog/celonis-process-connectors-free-your-processes-and-fuel-your-ai-revolution),
+[SAP completes the acquisition of Signavio](https://www.signavio.com/news/sap-acquisition-signavio/).
+SAP's side was read by the agent too, on a page whose title was confirmed directly:
+[SAP statement on a German patent ruling](https://www.signavio.com/sap-statement-on-german-patent-ruling-concerning-sap-signavio-process-intelligence/),
+which speaks of "several ongoing disputes between SAP and Celonis, including patent actions
+brought by SAP in Germany and the United States".
 
 #### The Celonis half: considerations
 
