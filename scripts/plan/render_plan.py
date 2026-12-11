@@ -19,7 +19,6 @@ from plan_data import (
     KIND,
     LEAN_SPIKE,
     MAX_FINE_MINUTES,
-    MILESTONES,
     MINUTES_PER_SERVICE,
     OWNED,
     REPORTS,
@@ -884,34 +883,42 @@ def render_where_it_stands(
     without_tests = AT_HEAD["packages"] - AT_HEAD["packages_with_tests"] - 1
     states = {task[0]: state_of(task[0], minutes, fine) for task in TASKS}
 
-    def count(prefixes: tuple[str, ...]) -> int:
-        return sum(1 for state in states.values() if state.startswith(prefixes))
+    def states_with(*tokens: str) -> list[str]:
+        return [
+            state for state in states.values() if all(token in state for token in tokens)
+        ]
+
+    done = sum(1 for state in states.values() if state == "done")
+    written = sum(1 for state in states.values() if state == "written, untested")
+    blocked = states_with("blocked")
+    partial = [state for state in states_with("partial") if "blocked" not in state]
+    not_started = [state for state in states_with("not started") if "blocked" not in state]
 
     parts.append("## 2. Where it stands\n")
     parts.append(
         table(
             ["State", "Tasks", "Meaning"],
             [
-                ["done", str(count(("done",))), "Finished and verified by a command"],
+                ["done", str(done), "Finished and verified by a command"],
                 [
                     "written, untested",
-                    str(count(("written",))),
+                    str(written),
                     "Every fine task exists and works on the thin slice. Nothing tests it",
                 ],
                 [
                     "partial",
-                    str(count(("partial", "blocked, partial"))),
+                    str(len(partial)),
                     "Some fine tasks are done or written. Section 5 says which",
                 ],
                 [
                     "blocked",
-                    str(count(("blocked", "not started"))),
+                    str(len(blocked)),
                     "Needs an owner decision before anyone can start: "
                     + ", ".join(sorted(BLOCKED)),
                 ],
                 [
                     "not started",
-                    str(count(("not started",))),
+                    str(len(not_started)),
                     "Planned, nothing written",
                 ],
             ],

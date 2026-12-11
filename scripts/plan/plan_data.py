@@ -1462,6 +1462,7 @@ ROUTING = [
     ("2026-12-11", (37,), "T28", "Open"),
     ("2026-12-11", (38,), "T38", "Open: the newest report in docs/status goes into Read first"),
     ("2026-12-11", (39, 40, 41), "none", "Not work on the repo: how a session behaves. No task"),
+    ("2026-12-11", (42,), "T32", "Open"),
 ]
 
 # (idea of ROADMAP.md, lives in, state)
