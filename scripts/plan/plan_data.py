@@ -415,11 +415,11 @@ OWNED = {
     "X": (0, 0, 0),
 }
 
-# The thin slice as `erp-graph lint` printed it at HEAD ea53dce on 2026-12-11 15:47 CET, and
-# what `go build ./...` and `go test ./...` said about the same commit. Quoted, not computed.
+# What `go build ./...`, `go test ./...` and `erp-graph lint` said about HEAD 58a326c on
+# 2026-12-11 17:25 CET. Quoted, not computed.
 AT_HEAD = {
-    "sha": "ea53dce",
-    "date": "2026-12-11 15:47",
+    "sha": "58a326c",
+    "date": "2026-12-11 17:25",
     "services": 8,
     "commands": 9,
     "events": 12,
@@ -432,8 +432,9 @@ AT_HEAD = {
     "rules": 39,
     "packages": 13,
     "packages_with_tests": 1,
-    "build_errors": 6,
     "rules_missing_from_the_table": 8,
+    "red_since": "2026-11-26",
+    "green_again": "2026-12-11 16:16",
 }
 
 # What the Lean spike of 2026-12-11 counted, quoted from its status report. The spike itself
@@ -587,7 +588,7 @@ TASKS = [
         "T07",
         "M1",
         "Catalog build",
-        "Causal model to catalog/v4 Builder to the existing exporters. Half written; the package does not compile until T32",
+        "Causal model to catalog/v4 Builder to the existing exporters. Written, never run: nothing calls the builder yet",
         5,
         5,
         ["T06", "T32"],
@@ -597,11 +598,11 @@ TASKS = [
             ("Services and messages", 12),
             ("Domains, teams, badges", 12),
             ("Data stores and entities", 12),
-            ("Flows with typed steps", 12),
+            ("Flows with typed steps, one per variant; ADRs and custom docs (the name after Q14)", 12),
+            ("Smoke test: compile the thin slice, run the builder, assert the resource counts", 12),
             ("erp-graph build: lint, catalog, export; stops on findings", 12),
             ("Exporter wiring: default tree plus plain ref tree; direction fix with tests (after Q13)", 12),
             ("Deterministic output, sorted D2, catalog.index.json", 12),
-            ("Badge text color from the palette; dead types out; receives[].triggers evaluated", 6),
         ],
     ),
     (
@@ -660,6 +661,8 @@ TASKS = [
             ("ADR-002 no synchronous calls between aggregates", 12),
             ("ADR-003 sagas and outbox across contexts", 12),
             ("Document that EventCatalog cannot show query response shapes", 8),
+            ("Ring and variant badges: text color from the palette", 6),
+            ("Evaluate receives[].triggers, the causality edge of EventCatalog, before building it", 6),
         ],
     ),
     (
@@ -922,6 +925,7 @@ TASKS = [
             ("README and AGENTS truth pass", 8),
             ("TODO_LIST: map the status report items to task ids", 4),
             ("Remove the tracked 9.2 MB executable from the spike directory and ignore it", 6),
+            ("Run the docs gates on docs/status and archive what they flag: banner, manifest, index", 12),
         ],
     ),
     (
@@ -973,13 +977,14 @@ TASKS = [
             ("GFL: domain qualified module path and a tag", 12),
             ("GFL: resolve Import across files", 12),
             ("Review every draft against the source it cites", 12),
+            ("catalog/v4: service and data store refs in flow steps get their own types", 6),
         ],
     ),
     (
         "T32",
         "M1",
         "Green tree",
-        "`go build ./...`, `go vet ./...` and `go test ./...` exit 0, and so does the pre-commit run",
+        "`go build ./...`, `go vet ./...` and `go test ./...` exit 0, and the buildflow run stays green",
         5,
         5,
         [],
@@ -990,9 +995,9 @@ TASKS = [
                 "Four mechanical errors: sortedKeys, the second ringColor, two serviceIDs calls; dead sorter, example and messageView out",
                 12,
             ),
-            ("The two calls to functions never written (addFlows, addDecisions) out; T07 writes both", 6),
-            ("buildflow -s gomod-check --fix on the root module and the spike module", 6),
-            ("go build, go vet, go test and the buildflow Go steps green; the linter result recorded", 6),
+            ("go mod tidy on the root module and the spike module", 6),
+            ("golangci-lint over internal/catalogbuild; fix what it finds", 12),
+            ("buildflow run green; the library policy warning for cqrs-htmx answered", 6),
         ],
     ),
     (
@@ -1051,6 +1056,7 @@ TASKS = [
             ),
             ("cmdguard describe contract test for the CLI", 12),
             ("Finding report tests: counts, hints, MDX safe text", 12),
+            ("Specs for catalogbuild: roles, message owners, flow step chains", 12),
             ("Coverage of at least 80 percent of internal/, measured", 12),
         ],
     ),
@@ -1122,6 +1128,7 @@ TASKS = [
                 12,
             ),
             ("README.md: status, get started with erp-graph lint, layout", 12),
+            ("CHANGELOG.md and CONTRIBUTING.md: true content, or out. The license is Q6", 12),
             (
                 "VISION.md and docs/DOMAIN_LANGUAGE.md: measured state per success criterion; lifecycle terms",
                 12,
@@ -1310,9 +1317,9 @@ DECISIONS = [
     (
         "Q6",
         "Which license does this repo get?",
-        "Owner's choice",
-        "Publishing, hub onboarding",
-        "No LICENSE file. GFL is proprietary, go-cqrs-lite is MIT.",
+        "Owner's choice. Say whether the proprietary file stays",
+        "Publishing, hub onboarding, T27, T38",
+        "A proprietary LICENSE file appeared on 2026-12-11 in a heuristic commit (f7d9741), with template text for CHANGELOG.md and CONTRIBUTING.md. Nobody chose it. Both remotes are public.",
     ),
     (
         "Q7",
@@ -1363,29 +1370,43 @@ DECISIONS = [
         "one fine task of T07",
         "The catalog/v4 exporter puts sent commands and queries under receives; the architecture exporter honors direction. Verified at v4.15.1 in the spike.",
     ),
+    (
+        "Q14",
+        "Was `addDecisions` meant to register ADRs and custom docs? The fix session of 2026-12-11 renamed it `addDocs`.",
+        "Yes, keep it. catalog/v4 has no resource for decisions or triggers, and receives[].triggers is their native home (T10 evaluates it)",
+        "the name of one fine task of T07",
+        "catalog/v4 v4.16.1 has no resource for model.Decisions or model.Triggers. The only unconsumed Options fields were ADRs and Docs.",
+    ),
 ]
 
-# The two status reports whose next lists are routed, with the number of items in each list.
+# The three status reports whose next lists are routed: (path, items, section of the list).
 REPORTS = {
     "2026-11-26": (
         "docs/status/2026-11-26_05-40_compiler-core-lints-thin-slice-clean-catalog-build-half-written-tree-red.md",
         50,
+        9,
     ),
-    "2026-12-11": (
+    "2026-12-11 05:07": (
         "docs/status/2026-12-11_05-07_lean-spike-finds-semantic-gaps-tree-still-red-spike-only-in-tmp.md",
         42,
+        10,
+    ),
+    "2026-12-11 16:32": (
+        "docs/status/2026-12-11_16-32_catalog-build-tree-green-six-errors-fixed-fix-session-incomplete.md",
+        30,
+        6,
     ),
 }
 
 # Where every item of both next lists went: (report, items, lives in, state). "none" marks an
 # item that is not work on the repo. The renderer asserts that every item appears exactly once.
 ROUTING = [
-    ("2026-11-26", (1,), "T32", "Build fixed by 89f4c1d. The buildflow preflight still asks for go mod tidy on two modules"),
-    ("2026-11-26", (2,), "T32", "Open: the same six errors"),
-    ("2026-11-26", (3,), "T07", "Open"),
+    ("2026-11-26", (1,), "T32", "go build passes. The buildflow preflight still asks for go mod tidy on two modules"),
+    ("2026-11-26", (2,), "T32", "Done 2026-12-11 16:16 by the fix session (4bc0cc0 to 66e8df7)"),
+    ("2026-11-26", (3,), "T10", "Partly done: service-kind badges. Ring and variant badges are open"),
     ("2026-11-26", (4,), "T34", "Open"),
     ("2026-11-26", (5,), "T06", "Open"),
-    ("2026-11-26", (6,), "T32, T01", "dprint runs since 9e4f19e. golangci-lint and the full buildflow run: not recorded"),
+    ("2026-11-26", (6,), "T32, T01", "dprint runs since 9e4f19e. golangci-lint and a green buildflow run are open"),
     ("2026-11-26", (7,), "T33, T34", "Open"),
     ("2026-11-26", (8,), "T34", "Open"),
     ("2026-11-26", (9,), "T33, T34", "Open"),
@@ -1396,7 +1417,7 @@ ROUTING = [
     ("2026-11-26", (14,), "T35", "Open"),
     ("2026-11-26", (15,), "T02", "Open"),
     ("2026-11-26", (16,), "T03", "Open. The helper in /tmp is lost, so it is rewritten"),
-    ("2026-11-26", (17,), "T07, T10, T26", "Open"),
+    ("2026-11-26", (17,), "T07, T10, T26", "Flows and docs are written, never run. ADRs, custom docs and language are open"),
     ("2026-11-26", (18,), "T07", "Open"),
     ("2026-11-26", (19,), "T07", "Blocked on Q13"),
     ("2026-11-26", (20,), "T07, T09", "Open"),
@@ -1430,12 +1451,12 @@ ROUTING = [
     ("2026-11-26", (48,), "T38", "Open"),
     ("2026-11-26", (49,), "T38", "Open"),
     ("2026-11-26", (50,), "T35", "Open"),
-    ("2026-12-11", (1,), "T32", "Open"),
+    ("2026-12-11", (1,), "T32", "Done 2026-12-11 16:16 by the fix session"),
     ("2026-12-11", (2,), "T38", f"Done {AT_HEAD['date']}: zero findings, {AT_HEAD['services']} services, {AT_HEAD['commands']} commands, {AT_HEAD['events']} events, {AT_HEAD['queries']} queries, {AT_HEAD['edges']} edges"),
     ("2026-12-11", (3,), "T33, T34", "Open"),
     ("2026-12-11", (4,), "T35", "Open"),
     ("2026-12-11", (5,), "T33, T34", "Open"),
-    ("2026-12-11", (6,), "T32", "Open"),
+    ("2026-12-11", (6,), "T32", "Open: go mod tidy, golangci-lint, the buildflow run"),
     ("2026-12-11", (7,), "T06", "Open"),
     ("2026-12-11", (8,), "T06", "Open"),
     ("2026-12-11", (9,), "Q10", "Open"),
@@ -1457,12 +1478,47 @@ ROUTING = [
     ("2026-12-11", (32,), "T38", "Open"),
     ("2026-12-11", (33,), "T02", "Open"),
     ("2026-12-11", (34,), "Q10", "Open"),
-    ("2026-12-11", (35,), "Q6", "Open"),
+    ("2026-12-11", (35,), "Q6", "A proprietary LICENSE exists since f7d9741. Whether it stays is Q6"),
     ("2026-12-11", (36,), "T10, T26", "Open"),
     ("2026-12-11", (37,), "T28", "Open"),
     ("2026-12-11", (38,), "T38", "Open: the newest report in docs/status goes into Read first"),
     ("2026-12-11", (39, 40, 41), "none", "Not work on the repo: how a session behaves. No task"),
     ("2026-12-11", (42,), "T32", "Open"),
+    ("2026-12-11 16:32", (1,), "T28", "Done with the third cut: the renderer is rewritten and passes ruff"),
+    ("2026-12-11 16:32", (2,), "T32", "Open"),
+    ("2026-12-11 16:32", (3,), "T07", "Open"),
+    ("2026-12-11 16:32", (4,), "T32", "Open"),
+    ("2026-12-11 16:32", (5,), "T32", "Open"),
+    ("2026-12-11 16:32", (6,), "Q14", "Open"),
+    ("2026-12-11 16:32", (7,), "T07", "Open"),
+    ("2026-12-11 16:32", (8,), "T07", "Open"),
+    ("2026-12-11 16:32", (9,), "T07", "Blocked on Q13"),
+    ("2026-12-11 16:32", (10,), "T33, T34", "Open"),
+    ("2026-12-11 16:32", (11,), "T35", "Open"),
+    ("2026-12-11 16:32", (12,), "T02", "Open"),
+    ("2026-12-11 16:32", (13,), "T35", "Open"),
+    ("2026-12-11 16:32", (14,), "T31", "Open"),
+    ("2026-12-11 16:32", (15,), "T28", "Open"),
+    ("2026-12-11 16:32", (16,), "none", "Not work on the repo: the BuildFlow install on this host"),
+    ("2026-12-11 16:32", (17,), "none", "Not work on the repo: the BuildFlow state DB on this host"),
+    ("2026-12-11 16:32", (18,), "T32", "Open"),
+    ("2026-12-11 16:32", (19,), "T28", "Open"),
+    ("2026-12-11 16:32", (20,), "T38", "Done with the third cut"),
+    ("2026-12-11 16:32", (21,), "T38", "Open"),
+    ("2026-12-11 16:32", (22,), "T01", "Open"),
+    ("2026-12-11 16:32", (23,), "T34", "Open"),
+    ("2026-12-11 16:32", (24,), "T06", "Open"),
+    ("2026-12-11 16:32", (25,), "T03", "Open. The helper in /tmp is lost, so it is rewritten"),
+    ("2026-12-11 16:32", (26,), "T38", "Open"),
+    ("2026-12-11 16:32", (27,), "T09, T26", "Open"),
+    ("2026-12-11 16:32", (28,), "T08", "Open"),
+    ("2026-12-11 16:32", (29,), "Q6, Q8, Q13", "Open"),
+    (
+        "2026-12-11 16:32",
+        (30,),
+        "T11, T12, T13, T14, T15, T16, T17",
+        "Open, after T02, T08 and T37",
+    ),
 ]
 
 # (idea of ROADMAP.md, lives in, state)
@@ -1472,5 +1528,10 @@ ROADMAP_ROUTING = [
     ("A conformance read model in Analytics", "ROADMAP", "Stays: it changes the inventory of services"),
     ("An export of the event history as XES or OCEL 2.0", "ROADMAP", "Stays: it needs the envelope ADR first"),
     ("A BPMN diagram for every flow", "ROADMAP", "Stays"),
+    (
+        "A flow and a context for ideation to market",
+        "ROADMAP",
+        "Stays, or becomes a written decision that the ERP does not cover it",
+    ),
     ("Considerations C1 to C8", "ROADMAP", "Stay. The SAP half has no measure yet"),
 ]
