@@ -53,6 +53,7 @@ FINE_DONE = {
     "schemas/ layout and file naming",
     "Merge step: model/**/*.gfl to build/erp.gfl",
     "Validate and drift gate wiring",
+    "Four mechanical errors: sortedKeys, the second ringColor, two serviceIDs calls; dead sorter, example and messageView out",
     "TODO_LIST.md: every state and every minute from --counts",
 }
 FINE_WRITTEN = {
@@ -69,6 +70,7 @@ FINE_WRITTEN = {
     "Services and messages",
     "Domains, teams, badges",
     "Data stores and entities",
+    "Flows with typed steps, one per variant; ADRs and custom docs (the name after Q14)",
     "Rule: every flow hop is an existing edge",
     "Rule: unreachable commands and orphan events",
     "Rule: saga cycles warning",
@@ -81,7 +83,8 @@ FIRST_CUT = (
 SECOND_CUT = "docs/planning/2026-11-25_21-22_SUPERB-erp-blueprint-full-plan.md"
 PLAN_SLUG = "SUPERB-erp-blueprint-full-plan"
 
-# Tracked files that another session left modified when this cut was written.
+# Tracked files that another session modified while this cut was written. The auto-commit daemon
+# committed them as heuristic commits, 8ef2741 and d6b7815.
 FOREIGN_CHANGES = [
     "docs/research/spikes/2026-11-25_catalog-v4-model-only/catalog-v4-model-only",
     "docs/research/spikes/2026-11-25_catalog-v4-model-only/golden/eventcatalog/package.json",
@@ -93,8 +96,8 @@ BREAKDOWN = [
         1,
         "Green tree",
         ["T32"],
-        "the four mechanical errors, the two dangling calls, go mod tidy on two modules, then "
-        "build, vet and test green.",
+        "the four mechanical errors are fixed. Left: go mod tidy on two modules, golangci-lint "
+        "on the package that was repaired, and a buildflow run that stays green.",
     ),
     (
         2,
@@ -122,8 +125,9 @@ BREAKDOWN = [
         3,
         "The pipeline",
         ["T07", "T08"],
-        "the catalog build through catalog/v4, the export of both trees, erp-graph build, diff "
-        "and check, and the gates: EventCatalog linter at zero findings, site build, determinism.",
+        "the catalog build through catalog/v4, a smoke test that runs it, the export of both "
+        "trees, erp-graph build, diff and check, and the gates: EventCatalog linter at zero "
+        "findings, site build, determinism.",
     ),
     (
         3,
@@ -249,9 +253,21 @@ ERRATA = [
     ),
     (
         "The linter cannot be run at HEAD",
-        "Status report 2026-12-11, Not verified",
-        "`go build ./...` fails, but `cmd/erp-graph` does not import the broken package. Built "
-        "alone it runs, and it prints zero findings.",
+        "Status reports of 2026-12-11, 05:07 (Not verified) and 16:32 (section 4)",
+        "Wrong for both. `go build ./...` failed, but `cmd/erp-graph` does not import the broken "
+        "package. Built alone it ran all along, and it printed zero findings at 15:47.",
+    ),
+    (
+        "The six errors of internal/catalogbuild are open",
+        "This cut, while it was being written",
+        "A second session fixed them at 16:16 on 2026-12-11, commits 4bc0cc0 to 66e8df7. The "
+        "tree builds, vets and tests again. T32 keeps what is left.",
+    ),
+    (
+        "No LICENSE file",
+        "TODO_LIST.md and the plans, until 2026-12-11",
+        "A proprietary LICENSE file exists since f7d9741, with template text for CHANGELOG.md "
+        "and CONTRIBUTING.md. Nobody chose it. It is Q6.",
     ),
     (
         "The Lean spike is in /tmp",
@@ -299,7 +315,9 @@ CALLS = [
     "The history is not rewritten. A red commit in the history costs less than a force push on "
     "two public remotes (Q11).",
     "The red package is fixed forward, not deleted. Its errors are small and known, and the "
-    "catalog build is the next machinery task anyway.",
+    "catalog build is the next machinery task anyway. A second session did fix it at 16:16.",
+    "The `addDocs` of that session stays until you say otherwise (Q14). Renaming it again "
+    "costs more than the question.",
 ]
 
 GATES = [
@@ -398,8 +416,8 @@ RISKS = [
     ],
     [
         "R6",
-        "The tree goes red again. The auto-commit daemon commits every state, and for fifteen "
-        "days nothing noticed",
+        "The tree goes red again. The auto-commit daemon commits every state. The tree was red "
+        "for fifteen days and nothing in the repo noticed",
         "High",
         "High",
         "V0 in the pre-commit run and in CI (T01, T32). Tests with every change from T33 on",
@@ -749,7 +767,7 @@ def verify_graph() -> None:
 
 
 def verify_routing() -> None:
-    for report, (_path, items) in REPORTS.items():
+    for report, (_path, items, _section, _note) in REPORTS.items():
         routed = [
             item
             for source, numbers, *_rest in ROUTING
@@ -813,12 +831,14 @@ def render_why(fine: list[tuple[str, str, int]], minutes: dict[str, int]) -> str
     parts: list[str] = []
     parts.append("## 1. Why there is a third cut\n")
     parts.append(
-        "Two status reports, 2026-11-26 and 2026-12-11, found the same thing about the second "
-        "cut. Its order was right and it was not followed: the model and the compiler came "
-        "before the guide, the compiler was committed half written, and the tree has not built "
-        "since. Its states went stale on the day the compiler was written. This cut keeps every "
-        "task that is still right, changes the order where the order was the problem, and makes "
-        "the order a dependency.\n"
+        "Three status reports, one on 2026-11-26 and two on 2026-12-11, found the same thing "
+        "about the second cut. Its order was right and it was not followed: the model and the "
+        "compiler came before the guide, and the compiler was committed half written. The tree "
+        "did not build for fifteen days, until the session behind the third report fixed it "
+        f"at {AT_HEAD['green_again']}, while this cut was being written. The states of the "
+        "second cut went stale on the day the compiler was written. This cut keeps every task "
+        "that is still right, changes the order where the order was the problem, and makes the "
+        "order a dependency.\n"
     )
     parts.append(
         table(
@@ -826,9 +846,10 @@ def render_why(fine: list[tuple[str, str, int]], minutes: dict[str, int]) -> str
             [
                 [
                     "Tree",
-                    "Assumed green. It has been red since 2026-11-26: `go build ./...` fails "
-                    "on six errors",
-                    "T32 Green tree is the first task. No other task starts before it",
+                    f"Assumed green. It was red from {AT_HEAD['red_since']} to "
+                    f"{AT_HEAD['green_again']}: `go build ./...` failed on six errors",
+                    "T32 keeps it green: go mod tidy, golangci-lint, the buildflow run. No "
+                    "other task starts before it",
                 ],
                 [
                     "Order",
@@ -896,7 +917,7 @@ def render_where_it_stands(
     parts: list[str] = []
     messages_at_head = AT_HEAD["commands"] + AT_HEAD["events"] + AT_HEAD["queries"]
     messages_target = totals["commands"] + totals["events"] + totals["queries"]
-    without_tests = AT_HEAD["packages"] - AT_HEAD["packages_with_tests"] - 1
+    without_tests = AT_HEAD["packages"] - AT_HEAD["packages_with_tests"]
     states = {task[0]: state_of(task[0], minutes, fine) for task in TASKS}
 
     def states_with(*tokens: str) -> list[str]:
@@ -947,15 +968,13 @@ def render_where_it_stands(
             [
                 [
                     "Go build, whole module",
-                    f"`go build ./...` fails. {AT_HEAD['build_errors']} errors in "
-                    "`internal/catalogbuild`: `sortedKeys` undefined, `ringColor` declared "
-                    "twice, `addFlows` and `addDecisions` called and never written, two wrong "
-                    "arguments to `serviceIDs`",
+                    f"`go build ./...` exits 0. The six errors in `internal/catalogbuild` were "
+                    f"fixed on {AT_HEAD['green_again']}",
                 ],
                 [
                     "Go build, the CLI",
-                    "`go build -o /tmp/erp-graph-check ./cmd/erp-graph` exits 0. `cmd/erp-graph` "
-                    "does not import the broken package",
+                    "`go build -o /tmp/erp-graph-check ./cmd/erp-graph` exits 0. The CLI has two "
+                    "commands, `lint` and `rules`. Nothing calls the catalog builder yet",
                 ],
                 [
                     "Profile linter",
@@ -970,11 +989,11 @@ def render_where_it_stands(
                     f"{AT_HEAD['scenarios']} scenarios, no drift against the event universe of "
                     f"{AT_HEAD['events']} events",
                 ],
-                ["Go vet", "`go vet ./internal/compile/`: no output"],
+                ["Go vet", "`go vet ./...`: no output"],
                 [
                     "Go tests",
-                    f"`go test ./...`: {AT_HEAD['packages_with_tests']} package passes "
-                    f"(`internal/naming`), {without_tests} have no test file, 1 does not build",
+                    f"`go test ./...` exits 0. {AT_HEAD['packages_with_tests']} package has "
+                    f"tests and passes (`internal/naming`), {without_tests} have no test file",
                 ],
                 [
                     "Rule table",
@@ -984,7 +1003,9 @@ def render_where_it_stands(
                 ],
                 [
                     "Repo",
-                    "no `flake.nix`, no `LICENSE`, `.github/` holds `dependabot.yml` only",
+                    "no `flake.nix`. `.github/` holds `dependabot.yml` only. `LICENSE` is "
+                    "proprietary since f7d9741, and `CHANGELOG.md` and `CONTRIBUTING.md` are "
+                    "template text (Q6)",
                 ],
                 [
                     "Evidence",
@@ -1042,16 +1063,19 @@ def render_where_it_stands(
     )
     dirty = "\n".join(f"- `{path}`" for path in FOREIGN_CHANGES)
     parts.append(
-        "Working tree when this cut was written. Another session modified two tracked files in "
-        "the spike directory at 07:07: the rebuilt executable, and the golden `package.json` "
-        "(core `^5.21.1` to `^5.24.0`). The plan is written against the working tree as it is. "
-        "The two files are not touched and not committed. T28 takes the executable out of git, "
-        "which ends this kind of dirt:\n\n" + dirty + "\n"
+        "A second session worked in this checkout while the cut was written. It fixed the six "
+        "compile errors, and the auto-commit daemon committed its files and the two below, "
+        "modified at 07:07, as heuristic commits (8ef2741, d6b7815):\n\n" + dirty + "\n"
     )
     parts.append(
-        "Not verified in this cut: `golangci-lint`, the full `buildflow` run and `nix build` "
-        "were not run, and there is no flake. The catalog build was not run, because its package "
-        "does not compile.\n"
+        "This cut touched neither of them. T28 takes the executable out of git, which ends this "
+        "kind of dirt.\n"
+    )
+    parts.append(
+        "Not verified in this cut: `go mod tidy` on the two modules the buildflow preflight "
+        "flags, `golangci-lint`, a full `buildflow` run, and `nix build`, for which there is no "
+        "flake. The catalog builder has never been run by anyone: nothing calls it. That is T32 "
+        "and T07.\n"
     )
     return "\n".join(parts)
 
@@ -1319,14 +1343,13 @@ def render_assumptions() -> str:
 
 
 def render_errata_and_routing() -> str:
-    items_total = sum(items for _path, items in REPORTS.values())
-    sections = REPORTS.keys()
+    items_total = sum(items for _path, items, _section, _note in REPORTS.values())
     parts: list[str] = []
     parts.append("## 11. Errata and routing\n")
     parts.append(
         "A plan written without reading the last one dispatches work that is already done. The "
-        f"two status reports list {items_total} next items. Each one has exactly one home below, "
-        "and the renderer asserts that none is missing and none is counted twice.\n"
+        f"{len(REPORTS)} status reports list {items_total} next items. Each one has exactly one "
+        "home below, and the renderer asserts that none is missing and none is counted twice.\n"
     )
     parts.append("### 11.1 Corrections to earlier documents\n")
     parts.append(
@@ -1339,12 +1362,13 @@ def render_errata_and_routing() -> str:
     parts.extend(f"{number}. {call}" for number, call in enumerate(CALLS, start=1))
     parts.append("")
     number = 3
-    for report in sections:
-        path, items = REPORTS[report]
+    for report, (path, items, section, note) in REPORTS.items():
         parts.append(
             f"### 11.{number} Next list of the status report of {report}, {items} items\n"
         )
-        parts.append(f"Source: `{path}`.\n")
+        parts.append(f"Source: `{path}`, section {section}.\n")
+        if note:
+            parts.append(note + "\n")
         rows = []
         for source, numbers, lives_in, state in ROUTING:
             if source != report:
