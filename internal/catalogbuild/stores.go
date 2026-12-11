@@ -2,6 +2,7 @@ package catalogbuild
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 
@@ -43,7 +44,8 @@ func (b *builder) stores() []storeView {
 		}
 	}
 
-	ids := append(sortedKeys(eventOwners), sortedKeys(readOwners)...)
+	ids := slices.Collect(maps.Keys(eventOwners))
+	ids = append(ids, slices.Collect(maps.Keys(readOwners))...)
 	slices.Sort(ids)
 
 	stores := make([]storeView, 0, len(ids))
@@ -174,40 +176,20 @@ func (b *builder) teamOfContext(context string) string {
 	return ""
 }
 
-func (b *builder) teamOfService(service string) string {
+func (b *builder) serviceOf(id string) (model.Service, bool) {
 	for _, item := range b.options.Model.Services {
-		if item.ID == service {
-			return b.teamOfContext(item.Context)
+		if item.ID == id {
+			return item, true
 		}
 	}
 
+	return model.Service{}, false
+}
+
+func (b *builder) teamOfService(service string) string {
+	if item, ok := b.serviceOf(service); ok {
+		return b.teamOfContext(item.Context)
+	}
+
 	return ""
-}
-
-func badge(content, color string) catalog.Badge {
-	return catalog.Badge{Content: content, BackgroundColor: catalog.Color(color), TextColor: catalog.Color("white")}
-}
-
-func ringColor(ring int) string {
-	switch ring {
-	case 1:
-		return "green"
-	case 2:
-		return "blue"
-	default:
-		return "purple"
-	}
-}
-
-func variantColor(kind model.VariantKind) string {
-	switch kind {
-	case model.HappyPath:
-		return "green"
-	case model.Exception:
-		return "red"
-	case model.Compensation:
-		return "amber"
-	default:
-		return "sky"
-	}
 }
