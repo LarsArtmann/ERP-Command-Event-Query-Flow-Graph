@@ -475,7 +475,10 @@ TASKS = [
         [
             ("Directory skeleton: model/, schemas/, cmd/, internal/", 10),
             ("README, VISION, AGENTS, DOMAIN_LANGUAGE first pass", 12),
-            ("flake.nix: dev shell with go, gfl, d2 and node; the erp-graph package", 12),
+            (
+                "flake.nix: dev shell with go, gfl, d2 and node; the erp-graph package",
+                12,
+            ),
             ("flake.nix apps: catalog, graphs, check, site; nix build proven", 12),
             ("CI workflow: build, vet, test, lint and site on every push", 10),
         ],
@@ -498,8 +501,14 @@ TASKS = [
             ("Worked example and anti patterns", 10),
             ("Map every guide rule to a lint rule", 10),
             ("Review the guide against the validated seed", 10),
-            ("Semantics: lifecycle table, silence, saga state, flow preconditions (after Q10)", 10),
-            ("Complete model/vocabulary.yaml from the command lists of the 27 contexts", 12),
+            (
+                "Semantics: lifecycle table, silence, saga state, flow preconditions (after Q10)",
+                10,
+            ),
+            (
+                "Complete model/vocabulary.yaml from the command lists of the 27 contexts",
+                12,
+            ),
         ],
     ),
     (
@@ -598,10 +607,19 @@ TASKS = [
             ("Services and messages", 12),
             ("Domains, teams, badges", 12),
             ("Data stores and entities", 12),
-            ("Flows with typed steps, one per variant; ADRs and custom docs (the name after Q14)", 12),
-            ("Smoke test: compile the thin slice, run the builder, assert the resource counts", 12),
+            (
+                "Flows with typed steps, one per variant; ADRs and custom docs (the name after Q14)",
+                12,
+            ),
+            (
+                "Smoke test: compile the thin slice, run the builder, assert the resource counts",
+                12,
+            ),
             ("erp-graph build: lint, catalog, export; stops on findings", 12),
-            ("Exporter wiring: default tree plus plain ref tree; direction fix with tests (after Q13)", 12),
+            (
+                "Exporter wiring: default tree plus plain ref tree; direction fix with tests (after Q13)",
+                12,
+            ),
             ("Deterministic output, sorted D2, catalog.index.json", 12),
         ],
     ),
@@ -617,7 +635,10 @@ TASKS = [
         [],
         [
             ("EC linter pinned in the repo: zero findings, warnings included", 12),
-            ("eventcatalog build gate with link validation; pages and duration recorded", 12),
+            (
+                "eventcatalog build gate with link validation; pages and duration recorded",
+                12,
+            ),
             ("Determinism gate: two builds, diff -r", 12),
             ("erp-graph diff on catalog.index.json: added, removed, changed", 10),
             ("erp-graph check: every gate in one command", 12),
@@ -662,7 +683,10 @@ TASKS = [
             ("ADR-003 sagas and outbox across contexts", 12),
             ("Document that EventCatalog cannot show query response shapes", 8),
             ("Ring and variant badges: text color from the palette", 6),
-            ("Evaluate receives[].triggers, the causality edge of EventCatalog, before building it", 6),
+            (
+                "Evaluate receives[].triggers, the causality edge of EventCatalog, before building it",
+                6,
+            ),
         ],
     ),
     (
@@ -763,10 +787,16 @@ TASKS = [
             ("Rule: every flow hop is an existing edge", 12),
             ("Rule: unreachable commands and orphan events", 12),
             ("Rule: saga cycles warning", 10),
-            ("Order to Cash end to end: every hop a declared edge, every variant a run", 12),
+            (
+                "Order to Cash end to end: every hop a declared edge, every variant a run",
+                12,
+            ),
             ("Rule: symmetry of declared edges and schema coverage", 12),
             ("Decide the severity of S61 against the zero-warning gate", 6),
-            ("Semantic rules at spine scale: runs and handled commands for every saga", 10),
+            (
+                "Semantic rules at spine scale: runs and handled commands for every saga",
+                10,
+            ),
         ],
     ),
     (
@@ -861,7 +891,10 @@ TASKS = [
                 "Schema lint against best-practices/schema-required, examples validated",
                 12,
             ),
-            ("Script: compare the compiled model with plan_data.py; recalibrate the targets", 12),
+            (
+                "Script: compare the compiled model with plan_data.py; recalibrate the targets",
+                12,
+            ),
         ],
     ),
     (
@@ -924,8 +957,14 @@ TASKS = [
             ("Annotate the HTML plan amendment with its time", 4),
             ("README and AGENTS truth pass", 8),
             ("TODO_LIST: map the status report items to task ids", 4),
-            ("Remove the tracked 9.2 MB executable from the spike directory and ignore it", 6),
-            ("Run the docs gates on docs/status and archive what they flag: banner, manifest, index", 12),
+            (
+                "Remove the tracked 9.2 MB executable from the spike directory and ignore it",
+                6,
+            ),
+            (
+                "Run the docs gates on docs/status and archive what they flag: banner, manifest, index",
+                12,
+            ),
         ],
     ),
     (
@@ -977,7 +1016,10 @@ TASKS = [
             ("GFL: domain qualified module path and a tag", 12),
             ("GFL: resolve Import across files", 12),
             ("Review every draft against the source it cites", 12),
-            ("catalog/v4: service and data store refs in flow steps get their own types", 6),
+            (
+                "catalog/v4: service and data store refs in flow steps get their own types",
+                6,
+            ),
         ],
     ),
     (
@@ -997,7 +1039,10 @@ TASKS = [
             ),
             ("go mod tidy on the root module and the spike module", 6),
             ("golangci-lint over internal/catalogbuild; fix what it finds", 12),
-            ("buildflow run green; the library policy warning for cqrs-htmx answered", 6),
+            (
+                "buildflow run green; the library policy warning for cqrs-htmx answered",
+                6,
+            ),
         ],
     ),
     (
@@ -1033,9 +1078,15 @@ TASKS = [
             ("Specs S50 to S58: messages and relationships", 12),
             ("Specs S60 to S62: flow hops, cycles, duplicates", 12),
             ("Schema rules C70 to C76 and G00 into compile.Rules, with specs", 12),
-            ("Tests for universe: $ref, unsupported constructs, examples valid and invalid", 12),
+            (
+                "Tests for universe: $ref, unsupported constructs, examples valid and invalid",
+                12,
+            ),
             ("Table tests: naming, manifest and vocabulary validation", 12),
-            ("Tests for gflsrc: file scan against export order, missing gfl, failing gfl validate", 12),
+            (
+                "Tests for gflsrc: file scan against export order, missing gfl, failing gfl validate",
+                12,
+            ),
         ],
     ),
     (
@@ -1071,11 +1122,20 @@ TASKS = [
         [],
         [],
         [
-            ("Go semantics: lifecycle rows, runs, reachable states (the Lean spec, ported)", 12),
+            (
+                "Go semantics: lifecycle rows, runs, reachable states (the Lean spec, ported)",
+                12,
+            ),
             ("Rule S63: a variant is a run of the model", 12),
-            ("Rule S64: every trigger-dispatched command is handled in every reachable state", 12),
+            (
+                "Rule S64: every trigger-dispatched command is handled in every reachable state",
+                12,
+            ),
             ("Specs for S63 and S64, each on a fixture that must fail", 12),
-            ("Rule N37: every event names the business object it belongs to, with specs", 8),
+            (
+                "Rule N37: every event names the business object it belongs to, with specs",
+                8,
+            ),
         ],
     ),
     (
@@ -1099,7 +1159,10 @@ TASKS = [
                 12,
             ),
             ("Saga state: triggers stop once the saga is done", 12),
-            ("StockItem: a reservation entity or quantities; the duplicate rows are gone", 12),
+            (
+                "StockItem: a reservation entity or quantities; the duplicate rows are gone",
+                12,
+            ),
             ("Flow preconditions (Given) in the profile and in all three variants", 12),
             (
                 "Exception variant lists the saga events, or the profile says flows leave them out",
@@ -1128,12 +1191,18 @@ TASKS = [
                 12,
             ),
             ("README.md: status, get started with erp-graph lint, layout", 12),
-            ("CHANGELOG.md and CONTRIBUTING.md: true content, or out. The license is Q6", 12),
+            (
+                "CHANGELOG.md and CONTRIBUTING.md: true content, or out. The license is Q6",
+                12,
+            ),
             (
                 "VISION.md and docs/DOMAIN_LANGUAGE.md: measured state per success criterion; lifecycle terms",
                 12,
             ),
-            ("Second look: every stated command run once, every number from the script", 12),
+            (
+                "Second look: every stated command run once, every number from the script",
+                12,
+            ),
         ],
     ),
     (
@@ -1147,16 +1216,31 @@ TASKS = [
         [],
         [],
         [
-            ("Emit Model.lean from the causal model; deterministic; never committed", 12),
+            (
+                "Emit Model.lean from the causal model; deterministic; never committed",
+                12,
+            ),
             ("Spec.lean from the status report: rows, runs, reachable states", 12),
-            ("The search returns a completed flag and fails when the fuel runs out", 12),
+            (
+                "The search returns a completed flag and fails when the fuel runs out",
+                12,
+            ),
             (
                 "A gate that fails: a variant that is not a run, an unhandled trigger command, sorry",
                 12,
             ),
-            ("Lean findings in the internal/finding format, next to the profile findings", 12),
-            ("Two invariants: reserved never above on hand; a balanced journal entry", 12),
-            ("Core Lean only, toolchain pinned, spike README with a golden build.log", 12),
+            (
+                "Lean findings in the internal/finding format, next to the profile findings",
+                12,
+            ),
+            (
+                "Two invariants: reserved never above on hand; a balanced journal entry",
+                12,
+            ),
+            (
+                "Core Lean only, toolchain pinned, spike README with a golden build.log",
+                12,
+            ),
             ("AGENTS.md: the Lean facts, only if the verdict is yes", 6),
         ],
     ),
@@ -1264,7 +1348,11 @@ GRID = {1: 1, 2: 1, 3: 4, 4: 4}
 # Tasks the execution graph draws as one node: (node, what they are, members). The members are
 # independent of each other and run in parallel.
 GRAPH_GROUPS = [
-    ("spine", "the transaction spine", ["T11", "T12", "T13", "T14", "T15", "T16", "T17"]),
+    (
+        "spine",
+        "the transaction spine",
+        ["T11", "T12", "T13", "T14", "T15", "T16", "T17"],
+    ),
     ("rings", "rings 2 and 3", ["T19", "T20", "T21", "T22", "T23", "T24"]),
 ]
 
@@ -1406,12 +1494,32 @@ REPORTS = {
 # Where every item of both next lists went: (report, items, lives in, state). "none" marks an
 # item that is not work on the repo. The renderer asserts that every item appears exactly once.
 ROUTING = [
-    ("2026-11-26", (1,), "T32", "go build passes. The buildflow preflight still asks for go mod tidy on two modules"),
-    ("2026-11-26", (2,), "T32", "Done 2026-12-11 16:16 by the fix session (4bc0cc0 to 66e8df7)"),
-    ("2026-11-26", (3,), "T10", "Partly done: service-kind badges. Ring and variant badges are open"),
+    (
+        "2026-11-26",
+        (1,),
+        "T32",
+        "go build passes. The buildflow preflight still asks for go mod tidy on two modules",
+    ),
+    (
+        "2026-11-26",
+        (2,),
+        "T32",
+        "Done 2026-12-11 16:16 by the fix session (4bc0cc0 to 66e8df7)",
+    ),
+    (
+        "2026-11-26",
+        (3,),
+        "T10",
+        "Partly done: service-kind badges. Ring and variant badges are open",
+    ),
     ("2026-11-26", (4,), "T34", "Open"),
     ("2026-11-26", (5,), "T06", "Open"),
-    ("2026-11-26", (6,), "T32, T01", "dprint runs since 9e4f19e. golangci-lint and a green buildflow run are open"),
+    (
+        "2026-11-26",
+        (6,),
+        "T32, T01",
+        "dprint runs since 9e4f19e. golangci-lint and a green buildflow run are open",
+    ),
     ("2026-11-26", (7,), "T33, T34", "Open"),
     ("2026-11-26", (8,), "T34", "Open"),
     ("2026-11-26", (9,), "T33, T34", "Open"),
@@ -1421,8 +1529,18 @@ ROUTING = [
     ("2026-11-26", (13,), "T35", "Open"),
     ("2026-11-26", (14,), "T35", "Open"),
     ("2026-11-26", (15,), "T02", "Open"),
-    ("2026-11-26", (16,), "T03", "Open. The helper in /tmp is lost, so it is rewritten"),
-    ("2026-11-26", (17,), "T07, T10, T26", "Flows and docs are written, never run. ADRs, custom docs and language are open"),
+    (
+        "2026-11-26",
+        (16,),
+        "T03",
+        "Open. The helper in /tmp is lost, so it is rewritten",
+    ),
+    (
+        "2026-11-26",
+        (17,),
+        "T07, T10, T26",
+        "Flows and docs are written, never run. ADRs, custom docs and language are open",
+    ),
     ("2026-11-26", (18,), "T07", "Open"),
     ("2026-11-26", (19,), "T07", "Blocked on Q13"),
     ("2026-11-26", (20,), "T07, T09", "Open"),
@@ -1435,7 +1553,12 @@ ROUTING = [
     ("2026-11-26", (27,), "T01, T08", "Open"),
     ("2026-11-26", (28,), "T09", "Open"),
     ("2026-11-26", (29,), "T10", "Open"),
-    ("2026-11-26", (30,), "T38", "TODO_LIST.md is done with the third cut. The other four documents are open"),
+    (
+        "2026-11-26",
+        (30,),
+        "T38",
+        "TODO_LIST.md is done with the third cut. The other four documents are open",
+    ),
     ("2026-11-26", (31,), "T25", "Open"),
     ("2026-11-26", (32,), "T02", "Open"),
     ("2026-11-26", (33,), "T11, T12, T13, T14, T15, T16, T17", "Open"),
@@ -1457,11 +1580,21 @@ ROUTING = [
     ("2026-11-26", (49,), "T38", "Open"),
     ("2026-11-26", (50,), "T35", "Open"),
     ("2026-12-11 05:07", (1,), "T32", "Done 2026-12-11 16:16 by the fix session"),
-    ("2026-12-11 05:07", (2,), "T38", f"Done {AT_HEAD['date']}: zero findings, {AT_HEAD['services']} services, {AT_HEAD['commands']} commands, {AT_HEAD['events']} events, {AT_HEAD['queries']} queries, {AT_HEAD['edges']} edges"),
+    (
+        "2026-12-11 05:07",
+        (2,),
+        "T38",
+        f"Done {AT_HEAD['date']}: zero findings, {AT_HEAD['services']} services, {AT_HEAD['commands']} commands, {AT_HEAD['events']} events, {AT_HEAD['queries']} queries, {AT_HEAD['edges']} edges",
+    ),
     ("2026-12-11 05:07", (3,), "T33, T34", "Open"),
     ("2026-12-11 05:07", (4,), "T35", "Open"),
     ("2026-12-11 05:07", (5,), "T33, T34", "Open"),
-    ("2026-12-11 05:07", (6,), "T32", "Open: go mod tidy, golangci-lint, the buildflow run"),
+    (
+        "2026-12-11 05:07",
+        (6,),
+        "T32",
+        "Open: go mod tidy, golangci-lint, the buildflow run",
+    ),
     ("2026-12-11 05:07", (7,), "T06", "Open"),
     ("2026-12-11 05:07", (8,), "T06", "Open"),
     ("2026-12-11 05:07", (9,), "Q10", "Open"),
@@ -1474,22 +1607,52 @@ ROUTING = [
     ("2026-12-11 05:07", (18,), "Q10, T37", "Blocked on Q10"),
     ("2026-12-11 05:07", (19,), "T36", "Open"),
     ("2026-12-11 05:07", (20,), "Q9", "Open"),
-    ("2026-12-11 05:07", (21,), "T39", "Void: the spike was lost from /tmp before it could be copied. T39 rebuilds it"),
+    (
+        "2026-12-11 05:07",
+        (21,),
+        "T39",
+        "Void: the spike was lost from /tmp before it could be copied. T39 rebuilds it",
+    ),
     ("2026-12-11 05:07", (22, 23, 24, 25, 26, 27), "T39", "Blocked on Q9"),
-    ("2026-12-11 05:07", (28,), "T39, ROADMAP", "Two invariants are in T39. The rest only if Q9 is yes"),
+    (
+        "2026-12-11 05:07",
+        (28,),
+        "T39, ROADMAP",
+        "Two invariants are in T39. The rest only if Q9 is yes",
+    ),
     ("2026-12-11 05:07", (29,), "T39", "Blocked on Q9"),
     ("2026-12-11 05:07", (30,), "ROADMAP", "Stays a raw idea"),
     ("2026-12-11 05:07", (31,), "T38", "Done with the third cut"),
     ("2026-12-11 05:07", (32,), "T38", "Open"),
     ("2026-12-11 05:07", (33,), "T02", "Open"),
     ("2026-12-11 05:07", (34,), "Q10", "Open"),
-    ("2026-12-11 05:07", (35,), "Q6", "A proprietary LICENSE exists since f7d9741. Whether it stays is Q6"),
+    (
+        "2026-12-11 05:07",
+        (35,),
+        "Q6",
+        "A proprietary LICENSE exists since f7d9741. Whether it stays is Q6",
+    ),
     ("2026-12-11 05:07", (36,), "T10, T26", "Open"),
     ("2026-12-11 05:07", (37,), "T28", "Open"),
-    ("2026-12-11 05:07", (38,), "T38", "Open: the newest report in docs/status goes into Read first"),
-    ("2026-12-11 05:07", (39, 40, 41), "none", "Not work on the repo: how a session behaves. No task"),
+    (
+        "2026-12-11 05:07",
+        (38,),
+        "T38",
+        "Open: the newest report in docs/status goes into Read first",
+    ),
+    (
+        "2026-12-11 05:07",
+        (39, 40, 41),
+        "none",
+        "Not work on the repo: how a session behaves. No task",
+    ),
     ("2026-12-11 05:07", (42,), "T32", "Open"),
-    ("2026-12-11 16:32", (1,), "T28", "Done with the third cut: the renderer is rewritten and passes ruff"),
+    (
+        "2026-12-11 16:32",
+        (1,),
+        "T28",
+        "Done with the third cut: the renderer is rewritten and passes ruff",
+    ),
     ("2026-12-11 16:32", (2,), "T32", "Open"),
     ("2026-12-11 16:32", (3,), "T07", "Open"),
     ("2026-12-11 16:32", (4,), "T32", "Open"),
@@ -1504,8 +1667,18 @@ ROUTING = [
     ("2026-12-11 16:32", (13,), "T35", "Open"),
     ("2026-12-11 16:32", (14,), "T31", "Open"),
     ("2026-12-11 16:32", (15,), "T28", "Open"),
-    ("2026-12-11 16:32", (16,), "none", "Not work on the repo: the BuildFlow install on this host"),
-    ("2026-12-11 16:32", (17,), "none", "Not work on the repo: the BuildFlow state DB on this host"),
+    (
+        "2026-12-11 16:32",
+        (16,),
+        "none",
+        "Not work on the repo: the BuildFlow install on this host",
+    ),
+    (
+        "2026-12-11 16:32",
+        (17,),
+        "none",
+        "Not work on the repo: the BuildFlow state DB on this host",
+    ),
     ("2026-12-11 16:32", (18,), "T32", "Open"),
     ("2026-12-11 16:32", (19,), "T28", "Open"),
     ("2026-12-11 16:32", (20,), "T38", "Done with the third cut"),
@@ -1513,7 +1686,12 @@ ROUTING = [
     ("2026-12-11 16:32", (22,), "T01", "Open"),
     ("2026-12-11 16:32", (23,), "T34", "Open"),
     ("2026-12-11 16:32", (24,), "T06", "Open"),
-    ("2026-12-11 16:32", (25,), "T03", "Open. The helper in /tmp is lost, so it is rewritten"),
+    (
+        "2026-12-11 16:32",
+        (25,),
+        "T03",
+        "Open. The helper in /tmp is lost, so it is rewritten",
+    ),
     ("2026-12-11 16:32", (26,), "T38", "Open"),
     ("2026-12-11 16:32", (27,), "T09, T26", "Open"),
     ("2026-12-11 16:32", (28,), "T08", "Open"),
@@ -1528,10 +1706,26 @@ ROUTING = [
 
 # (idea of ROADMAP.md, lives in, state)
 ROADMAP_ROUTING = [
-    ("The event envelope as a requirement of the blueprint", "T26", "One ADR in the set of twelve"),
-    ("Every event names the business object it belongs to", "T36", "Rule N37, with specs"),
-    ("A conformance read model in Analytics", "ROADMAP", "Stays: it changes the inventory of services"),
-    ("An export of the event history as XES or OCEL 2.0", "ROADMAP", "Stays: it needs the envelope ADR first"),
+    (
+        "The event envelope as a requirement of the blueprint",
+        "T26",
+        "One ADR in the set of twelve",
+    ),
+    (
+        "Every event names the business object it belongs to",
+        "T36",
+        "Rule N37, with specs",
+    ),
+    (
+        "A conformance read model in Analytics",
+        "ROADMAP",
+        "Stays: it changes the inventory of services",
+    ),
+    (
+        "An export of the event history as XES or OCEL 2.0",
+        "ROADMAP",
+        "Stays: it needs the envelope ADR first",
+    ),
     ("A BPMN diagram for every flow", "ROADMAP", "Stays"),
     (
         "A flow and a context for ideation to market",

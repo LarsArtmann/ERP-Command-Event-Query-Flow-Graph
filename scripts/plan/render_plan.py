@@ -750,9 +750,9 @@ def verify_tiers() -> None:
     assert [tier for tier, *_rest in TIERS] == list(range(1, len(TIERS) + 1)), (
         "tiers are numbered from 1"
     )
-    assert {TIER_OF[task_id] for task_id in known} == {tier for tier, *_rest in TIERS}, (
-        "every tier has a task"
-    )
+    assert {TIER_OF[task_id] for task_id in known} == {
+        tier for tier, *_rest in TIERS
+    }, "every tier has a task"
     assert set(GRID) == {tier for tier, *_rest in TIERS}, "every tier has a grid"
 
 
@@ -763,7 +763,9 @@ def verify_graph() -> None:
     assert set(grouped) <= known, "a graph group names an unknown task"
     edges = {(source, target) for source, target, _label in graph_edges()}
     for edge in GRAPH_LABELS:
-        assert edge in edges, f"a graph label sits on an edge that does not exist: {edge}"
+        assert edge in edges, (
+            f"a graph label sits on an edge that does not exist: {edge}"
+        )
 
 
 def verify_routing() -> None:
@@ -785,7 +787,9 @@ def verify_routing() -> None:
 
 
 def verify_breakdown() -> None:
-    listed = [task_id for _tier, _heading, task_ids, _why in BREAKDOWN for task_id in task_ids]
+    listed = [
+        task_id for _tier, _heading, task_ids, _why in BREAKDOWN for task_id in task_ids
+    ]
     assert sorted(listed) == sorted(task[0] for task in TASKS), (
         "the Pareto breakdown lists every task once"
     )
@@ -806,15 +810,12 @@ def verify(fine: list[tuple[str, str, int]], minutes: dict[str, int]) -> None:
         "fine task over the limit or without minutes"
     )
     assert all(30 <= total <= 100 for total in minutes.values()), minutes
-    covered = (
-        set(THIN)
-        | {
-            service
-            for task_id, text, _count in fine
-            if task_id != "T05" and text.startswith("Model ")
-            for service in text.split(": ", 1)[1].split(", ")
-        }
-    )
+    covered = set(THIN) | {
+        service
+        for task_id, text, _count in fine
+        if task_id != "T05" and text.startswith("Model ")
+        for service in text.split(": ", 1)[1].split(", ")
+    }
     assert covered == set(services), sorted(set(services) ^ covered)
     known = {task[0] for task in TASKS}
     for task in TASKS:
@@ -922,14 +923,18 @@ def render_where_it_stands(
 
     def states_with(*tokens: str) -> list[str]:
         return [
-            state for state in states.values() if all(token in state for token in tokens)
+            state
+            for state in states.values()
+            if all(token in state for token in tokens)
         ]
 
     done = sum(1 for state in states.values() if state == "done")
     written = sum(1 for state in states.values() if state == "written, untested")
     blocked = states_with("blocked")
     partial = [state for state in states_with("partial") if "blocked" not in state]
-    not_started = [state for state in states_with("not started") if "blocked" not in state]
+    not_started = [
+        state for state in states_with("not started") if "blocked" not in state
+    ]
 
     parts.append("## 2. Where it stands\n")
     parts.append(
@@ -961,7 +966,9 @@ def render_where_it_stands(
             ],
         )
     )
-    parts.append(f"Verified by command for this cut on {AT_HEAD['date']} at `{AT_HEAD['sha']}`:\n")
+    parts.append(
+        f"Verified by command for this cut on {AT_HEAD['date']} at `{AT_HEAD['sha']}`:\n"
+    )
     parts.append(
         table(
             ["Fact", "Command and result"],
@@ -1039,7 +1046,9 @@ def render_where_it_stands(
             ],
         )
     )
-    holds = sum(1 for _criterion, state, _closes in SUCCESS if state.startswith("holds"))
+    holds = sum(
+        1 for _criterion, state, _closes in SUCCESS if state.startswith("holds")
+    )
     parts.append(
         f"The success criteria of VISION.md. {holds} of {len(SUCCESS)} hold, both on the thin "
         "slice:\n"
@@ -1301,7 +1310,10 @@ def render_risks() -> str:
     parts: list[str] = []
     parts.append("## 9. Risks\n")
     parts.append(
-        table(["#", "Risk", "Likelihood", "Impact", "Mitigation"], [list(row) for row in RISKS])
+        table(
+            ["#", "Risk", "Likelihood", "Impact", "Mitigation"],
+            [list(row) for row in RISKS],
+        )
     )
     return "\n".join(parts)
 
@@ -1493,7 +1505,11 @@ def main() -> int:
 
     if arguments.counts or not arguments.stamp:
         summary = dict(
-            totals, tasks=len(TASKS), fine=len(fine), minutes=total_minutes, left=total_left
+            totals,
+            tasks=len(TASKS),
+            fine=len(fine),
+            minutes=total_minutes,
+            left=total_left,
         )
         print(" ".join(f"{key}={value}" for key, value in sorted(summary.items())))
         for task in TASKS:
@@ -1517,9 +1533,7 @@ def main() -> int:
         / "architecture-understanding"
         / f"{arguments.stamp}_{PLAN_SLUG}-execution-graph.d2"
     )
-    plan.write_text(
-        render_markdown(arguments.stamp, fine, minutes), encoding="utf-8"
-    )
+    plan.write_text(render_markdown(arguments.stamp, fine, minutes), encoding="utf-8")
     diagram.write_text(render_d2(), encoding="utf-8")
     print(f"wrote {plan.relative_to(repo)} and {diagram.relative_to(repo)}")
     return 0
