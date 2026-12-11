@@ -12,11 +12,6 @@ import (
 	"github.com/larsartmann/go-cqrs-lite/catalog/v4"
 )
 
-type messageView struct {
-	schema universe.Message
-	team   string
-}
-
 func (b *builder) addServices() {
 	for _, service := range b.sortedServices() {
 		b.addService(service)
@@ -39,7 +34,7 @@ func (b *builder) addService(service model.Service) {
 
 	options := []catalog.ServiceOption{
 		catalog.ServiceOwners(team),
-		catalog.ServiceBadges(badge(string(service.Kind), swatch.Name)),
+		catalog.ServiceBadges(kindBadge(string(service.Kind), swatch)),
 	}
 
 	switch service.Kind {
@@ -118,7 +113,7 @@ func (b *builder) roles(service model.Service, message model.Message) []catalog.
 }
 
 func (b *builder) message(message model.Message, schema universe.Message, direction catalog.Direction) catalog.Message {
-	owners := b.serviceIDs(message.Users)
+	owners := catalogServiceIDs(message.Users)
 	handler := catalog.ServiceID(naming.Kebab(message.Owner))
 
 	producers, consumers := owners, []catalog.ServiceID{handler}
@@ -141,6 +136,18 @@ func (b *builder) message(message model.Message, schema universe.Message, direct
 		Producers: producers,
 		Consumers: consumers,
 	}
+}
+
+func catalogServiceIDs(ids []string) []catalog.ServiceID {
+	result := make([]catalog.ServiceID, 0, len(ids))
+
+	for _, id := range ids {
+		result = append(result, catalog.ServiceID(naming.Kebab(id)))
+	}
+
+	slices.Sort(result)
+
+	return result
 }
 
 func catalogKind(kind model.NodeKind) catalog.MessageKind {
