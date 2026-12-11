@@ -355,8 +355,11 @@ THIN = {
     "SalesOrder",
     "OrderFulfillmentSaga",
     "OpenOrders",
+    "OrderHistory",
     "SalesBackoffice",
     "StockItem",
+    "StockLevels",
+    "InventoryGateway",
 }
 
 # (id, title, group, variants)
@@ -412,6 +415,42 @@ OWNED = {
     "X": (0, 0, 0),
 }
 
+# The thin slice as `erp-graph lint` printed it at HEAD ea53dce on 2026-12-11 15:47 CET, and
+# what `go build ./...` and `go test ./...` said about the same commit. Quoted, not computed.
+AT_HEAD = {
+    "sha": "ea53dce",
+    "date": "2026-12-11 15:47",
+    "services": 8,
+    "commands": 9,
+    "events": 12,
+    "queries": 9,
+    "flows": 1,
+    "variants": 3,
+    "edges": 81,
+    "features": 9,
+    "scenarios": 21,
+    "rules": 39,
+    "packages": 13,
+    "packages_with_tests": 1,
+    "build_errors": 6,
+    "rules_missing_from_the_table": 8,
+}
+
+# What the Lean spike of 2026-12-11 counted, quoted from its status report. The spike itself
+# is lost, so none of this was recomputed.
+LEAN_SPIKE = {
+    "states": 21,
+    "entries": 39,
+    "gaps": 14,
+    "trigger_gaps": 3,
+    "gateway_gaps": 13,
+    "theorems": 13,
+}
+
+# The second cut of 2026-11-25: tasks, fine tasks, minutes, and the minutes of its tier 1.
+# Quoted for the errata.
+SECOND_CUT = (31, 181, 1954, 740)
+
 MILESTONES = [
     ("M0", "Foundations"),
     ("M1", "Thin slice end to end"),
@@ -426,7 +465,7 @@ TASKS = [
         "T01",
         "M0",
         "Repo foundation",
-        "Skeleton, living docs and a flake that lint and format from day one",
+        "Skeleton, living docs, a flake and CI that keep the tree green from day one",
         3,
         3,
         [],
@@ -435,9 +474,9 @@ TASKS = [
         [
             ("Directory skeleton: model/, schemas/, cmd/, internal/", 10),
             ("README, VISION, AGENTS, DOMAIN_LANGUAGE first pass", 12),
-            ("flake.nix: BuildFlow lint and format apps", 12),
-            ("CI workflow skeleton: validate, build, lint, site", 10),
-            ("Repo truth pass: every stated command exists or is marked planned", 10),
+            ("flake.nix: dev shell with go, gfl, d2 and node; the erp-graph package", 12),
+            ("flake.nix apps: catalog, graphs, check, site; nix build proven", 12),
+            ("CI workflow: build, vet, test, lint and site on every push", 10),
         ],
     ),
     (
@@ -447,7 +486,7 @@ TASKS = [
         "One documented way to write a context that agents can follow in parallel",
         5,
         5,
-        ["T01"],
+        ["T32"],
         [],
         [],
         [
@@ -458,6 +497,8 @@ TASKS = [
             ("Worked example and anti patterns", 10),
             ("Map every guide rule to a lint rule", 10),
             ("Review the guide against the validated seed", 10),
+            ("Semantics: lifecycle table, silence, saga state, flow preconditions (after Q10)", 10),
+            ("Complete model/vocabulary.yaml from the command lists of the 27 contexts", 12),
         ],
     ),
     (
@@ -475,6 +516,10 @@ TASKS = [
             ("schemas/ layout and file naming", 10),
             ("Universe to gfl event universe exporter", 12),
             ("Manifest validation with clear errors", 5),
+            (
+                "Schema helper in scripts/, rewritten: the /tmp copy is lost; grow schemas/common/definitions.json",
+                12,
+            ),
         ],
     ),
     (
@@ -532,25 +577,31 @@ TASKS = [
             ("Lint R3: every message id resolves, ids unique", 12),
             ("Decisions and triggers become produces and triggers edges", 12),
             ("Flow scenarios become typed hops", 10),
+            (
+                "Split compile/scenarios.go and compile/services.go under 300 lines; unused fields and parameters out",
+                12,
+            ),
         ],
     ),
     (
         "T07",
         "M1",
         "Catalog build",
-        "Causal model to catalog/v4 Builder to the existing exporters",
+        "Causal model to catalog/v4 Builder to the existing exporters. Half written; the package does not compile until T32",
         5,
         5,
-        ["T06"],
+        ["T06", "T32"],
         [],
         [],
         [
             ("Services and messages", 12),
             ("Domains, teams, badges", 12),
-            ("Flows with typed steps", 12),
             ("Data stores and entities", 12),
-            ("Exporter wiring: default tree plus plain ref tree", 12),
+            ("Flows with typed steps", 12),
+            ("erp-graph build: lint, catalog, export; stops on findings", 12),
+            ("Exporter wiring: default tree plus plain ref tree; direction fix with tests (after Q13)", 12),
             ("Deterministic output, sorted D2, catalog.index.json", 12),
+            ("Badge text color from the palette; dead types out; receives[].triggers evaluated", 6),
         ],
     ),
     (
@@ -560,15 +611,16 @@ TASKS = [
         "Linter zero findings, warnings included, and a green site build on every change",
         5,
         5,
-        ["T07"],
+        ["T07", "T01"],
         [],
         [],
         [
-            ("Lint tree with full severity rc", 12),
-            ("Fix pass to zero findings including warnings", 12),
-            ("eventcatalog build gate", 10),
-            ("Nix check and CI job", 10),
-            ("Resource diff: added, removed, changed", 10),
+            ("EC linter pinned in the repo: zero findings, warnings included", 12),
+            ("eventcatalog build gate with link validation; pages and duration recorded", 12),
+            ("Determinism gate: two builds, diff -r", 12),
+            ("erp-graph diff on catalog.index.json: added, removed, changed", 10),
+            ("erp-graph check: every gate in one command", 12),
+            ("nix check app and CI job", 10),
         ],
     ),
     (
@@ -607,6 +659,7 @@ TASKS = [
             ("ADR-001 event sourcing for every aggregate", 12),
             ("ADR-002 no synchronous calls between aggregates", 12),
             ("ADR-003 sagas and outbox across contexts", 12),
+            ("Document that EventCatalog cannot show query response shapes", 8),
         ],
     ),
     (
@@ -616,7 +669,7 @@ TASKS = [
         "Customer management and product master with pricing",
         5,
         5,
-        ["T10"],
+        ["T02", "T08", "T37"],
         ["Customers", "Products"],
         ["LeadToOrder", "OrderCancellation", "OrderReturn", "CreditHoldRelease"],
         [],
@@ -628,7 +681,7 @@ TASKS = [
         "Invoices, credit notes, delivery, dunning, AR ledger",
         5,
         5,
-        ["T10"],
+        ["T02", "T08", "T37"],
         ["Invoicing"],
         ["InvoiceIssuance", "CreditNote", "Dunning"],
         [("InvoiceNumberPolicy linked to NumberRange", 10)],
@@ -640,7 +693,7 @@ TASKS = [
         "Bank accounts, payments, statements, cash position",
         5,
         5,
-        ["T10"],
+        ["T02", "T08", "T37"],
         ["Treasury"],
         ["PaymentCollection", "PaymentRun", "BankReconciliation", "CashForecasting"],
         [],
@@ -652,7 +705,7 @@ TASKS = [
         "Requisition to purchase order, supplier master",
         4,
         4,
-        ["T10"],
+        ["T02", "T08", "T37"],
         ["Purchasing", "Suppliers"],
         ["PurchaseToPay", "SupplierOnboarding", "PurchaseApproval"],
         [],
@@ -664,7 +717,7 @@ TASKS = [
         "Chart of accounts, journal entries, periods, supplier invoices",
         5,
         5,
-        ["T10"],
+        ["T02", "T08", "T37"],
         ["GeneralLedger", "AccountsPayable"],
         ["MonthEndClose"],
         [],
@@ -676,7 +729,7 @@ TASKS = [
         "Identity and access, approvals, notifications",
         4,
         4,
-        ["T10"],
+        ["T02", "T08", "T37"],
         ["IdentityAndAccess", "Approvals", "Notifications"],
         ["UserOnboarding", "ApprovalRoundTrip"],
         [],
@@ -688,7 +741,7 @@ TASKS = [
         "Configuration, analytics and the inventory read side",
         4,
         4,
-        ["T10"],
+        ["T02", "T08", "T37"],
         ["Configuration", "Analytics", "Inventory"],
         ["NumberAllocation"],
         [],
@@ -697,7 +750,7 @@ TASKS = [
         "T18",
         "M2",
         "Cross context flows and check rules v2",
-        "Order to cash end to end, plus the five structural check rules",
+        "Order to cash end to end, rules S56 to S62 proven with tests, edge symmetry checked",
         5,
         5,
         ["T11", "T12", "T13", "T14", "T15", "T16", "T17"],
@@ -706,9 +759,11 @@ TASKS = [
         [
             ("Rule: every flow hop is an existing edge", 12),
             ("Rule: unreachable commands and orphan events", 12),
-            ("Rule: symmetry of declared edges and schema coverage", 12),
             ("Rule: saga cycles warning", 10),
-            ("Gate wiring and CI", 12),
+            ("Order to Cash end to end: every hop a declared edge, every variant a run", 12),
+            ("Rule: symmetry of declared edges and schema coverage", 12),
+            ("Decide the severity of S61 against the zero-warning gate", 6),
+            ("Semantic rules at spine scale: runs and handled commands for every saga", 10),
         ],
     ),
     (
@@ -786,23 +841,24 @@ TASKS = [
     (
         "T25",
         "M3",
-        "Universe schemas and examples",
-        "Every message has a schema and an example payload",
+        "Schema audit and plan check",
+        "Every message has a checked schema and example; the plan targets are recalibrated against the model",
         4,
         4,
         ["T19", "T20", "T21", "T22", "T23", "T24"],
         [],
         [],
         [
-            ("Sell and Buy schemas", 12),
-            ("Operate schemas", 12),
-            ("Finance schemas", 12),
-            ("People and Work schemas", 12),
-            ("Platform schemas", 12),
+            ("Audit Sell and Buy schemas", 12),
+            ("Audit Operate schemas", 12),
+            ("Audit Finance schemas", 12),
+            ("Audit People and Work schemas", 12),
+            ("Audit Platform schemas", 12),
             (
                 "Schema lint against best-practices/schema-required, examples validated",
                 12,
             ),
+            ("Script: compare the compiled model with plan_data.py; recalibrate the targets", 12),
         ],
     ),
     (
@@ -823,7 +879,8 @@ TASKS = [
                 "Global system map at full scale, plus the catalog architecture graph measured",
                 12,
             ),
-            ("ADR set grown to twelve", 12),
+            ("ADR set grown to twelve, one on the event envelope", 12),
+            ("Measure compile time, site build time and memory at full scale", 12),
             ("Ubiquitous language per domain", 12),
         ],
     ),
@@ -864,6 +921,7 @@ TASKS = [
             ("Annotate the HTML plan amendment with its time", 4),
             ("README and AGENTS truth pass", 8),
             ("TODO_LIST: map the status report items to task ids", 4),
+            ("Remove the tracked 9.2 MB executable from the spike directory and ignore it", 6),
         ],
     ),
     (
@@ -889,7 +947,7 @@ TASKS = [
         "The README commands work for someone without this machine's state",
         3,
         2,
-        [],
+        ["T08"],
         [],
         [],
         [
