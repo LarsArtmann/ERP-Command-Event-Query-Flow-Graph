@@ -82,3 +82,28 @@ word is missing, add it here before using it.
 | Number range                   | The source of gapless document numbers, for example invoice numbers.                                   |
 | Approval                       | A decision by a person that unblocks a business step.                                                  |
 | Tenant                         | One company using the ERP. All data belongs to exactly one tenant.                                     |
+
+## Process intelligence
+
+| Term                              | Meaning                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Process intelligence              | The business term for knowing how processes run and improving them. Celonis, SAP Signavio and Appian name products this way.          |
+| Process mining                    | Reconstructing the as-is process from event logs. Three kinds: discovery, conformance checking, enhancement.                            |
+| Event log                         | The record of a process in motion. Each event names a case, an activity and a point in time, and may name the resource. An event sourced ERP's event store is one. |
+| As-is process                     | The process as it actually ran. Discovered from an event log.                                                                          |
+| To-be process                     | The process as designed. In this repo: a flow in `model/flows/`.                                                                        |
+| Conformance                       | Checking an event log against a to-be process and reporting where they differ. Celonis names its product for it Process Adherence Manager. |
+| BPMN                              | Business Process Model and Notation: the OMG standard notation for to-be processes, version 2.0.2.                                    |
+| XES                               | The IEEE standard 1849 for exchanging event logs.                                                                                      |
+| OCEL                              | Object-Centric Event Log: a format for events that touch several objects, such as an order, its invoice and its payment. Version 2.0.  |
+| Digital twin of an organization   | A living model of the business in motion, built from its events. The name of Gartner's market and of Celonis's description of its own platform. |
+| Task mining                       | Recording what people do on their desktops, to see work that no system records.                                                         |
+| Process-aware information system  | The academic name for a system whose process is explicit and drives what the system does (Dumas, van der Aalst and ter Hofstede, 2005). This blueprint describes one. |
+
+Sources, read on 2026-12-10 and 2026-12-11: [Celonis platform](https://www.celonis.com/platform),
+[SAP Signavio](https://www.signavio.com/),
+[Appian](https://appian.com/products/platform/process-intelligence),
+[OMG BPMN](https://www.omg.org/spec/BPMN/), [IEEE 1849](https://standards.ieee.org/ieee/1849/10907/),
+[OCEL 2.0](https://ocel-standard.org/),
+[Process Mining Manifesto](https://www.tf-pm.org/resources/manifesto),
+[Celonis on the digital twin market](https://www.celonis.com/insights/reports/gartner-magic-quadrant/digital-twin-organization).
