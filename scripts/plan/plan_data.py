@@ -1317,7 +1317,7 @@ TIERS = [
         1,
         "1%: green",
         "51%",
-        "The tree builds, vets and tests. Nothing can be verified until this is true, and it has been false since 2026-11-26.",
+        "The tree builds, vets and tests. Nothing can be verified until this is true. It was false from 2026-11-26 to 2026-12-11, and nothing in the repo would notice a relapse.",
     ),
     (
         2,
