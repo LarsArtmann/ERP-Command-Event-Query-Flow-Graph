@@ -769,9 +769,9 @@ def verify_graph() -> None:
 
 
 def verify_routing() -> None:
-    assert {source for source, _numbers, _lives_in, _state in ROUTING} <= set(REPORTS), (
-        "a routing row names a report that is not in REPORTS"
-    )
+    assert {source for source, _numbers, _lives_in, _state in ROUTING} <= set(
+        REPORTS
+    ), "a routing row names a report that is not in REPORTS"
     for report, (_path, items, _section, _note) in REPORTS.items():
         routed = [
             item
