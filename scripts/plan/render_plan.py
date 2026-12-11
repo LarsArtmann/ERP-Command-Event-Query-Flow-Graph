@@ -535,10 +535,8 @@ def fine_state(text: str) -> str:
     return ""
 
 
-def state_of(
-    task_id: str, minutes: dict[str, int], fine: list[tuple[str, str, int]]
-) -> str:
-    """done, written, partial or not started. A blocked task says so first."""
+def progress(task_id: str, fine: list[tuple[str, str, int]]) -> tuple[int, int]:
+    """Minutes of a task that are done, and minutes that are written."""
     done = sum(
         count
         for tid, text, count in fine
@@ -549,6 +547,24 @@ def state_of(
         for tid, text, count in fine
         if tid == task_id and fine_state(text) == "written"
     )
+    return done, written
+
+
+def minutes_left(
+    minutes: dict[str, int], fine: list[tuple[str, str, int]]
+) -> dict[str, int]:
+    """Minutes of each task that are neither done nor written."""
+    return {
+        task_id: total - sum(progress(task_id, fine))
+        for task_id, total in minutes.items()
+    }
+
+
+def state_of(
+    task_id: str, minutes: dict[str, int], fine: list[tuple[str, str, int]]
+) -> str:
+    """done, written, partial or not started. A blocked task says so first."""
+    done, written = progress(task_id, fine)
     total = minutes[task_id]
     if done == total:
         state = "done"
@@ -1042,17 +1058,21 @@ def render_where_it_stands(
 
 def render_pareto(minutes: dict[str, int], fine: list[tuple[str, str, int]]) -> str:
     total_minutes = sum(minutes.values())
+    left = minutes_left(minutes, fine)
+    total_left = sum(left.values())
     parts: list[str] = []
     parts.append("## 3. Pareto breakdown\n")
     parts.append(
         "The result is the eight success criteria of VISION.md. The Pareto shares are the frame "
-        "for the order. Effort and Share are what each tier costs, measured in fine task "
-        "minutes. They stand next to the shares so that nobody reads 1 percent as a promise.\n"
+        "for the order. Effort is what a tier costs, Left is what is neither done nor written, "
+        "both in fine task minutes. They stand next to the shares so that nobody reads 1 percent "
+        "as a promise.\n"
     )
     rows = []
     for tier, label, result, outcome in TIERS:
         tasks = tier_tasks(tier)
         tier_minutes = sum(minutes[task[0]] for task in tasks)
+        tier_left = sum(left[task[0]] for task in tasks)
         tier_fine = sum(1 for entry in fine if TIER_OF[entry[0]] == tier)
         rows.append(
             [
@@ -1063,7 +1083,8 @@ def render_pareto(minutes: dict[str, int], fine: list[tuple[str, str, int]]) -> 
                 str(len(tasks)),
                 str(tier_fine),
                 hours(tier_minutes),
-                share(tier_minutes, total_minutes),
+                hours(tier_left),
+                share(tier_left, total_left),
                 outcome,
             ]
         )
@@ -1077,37 +1098,45 @@ def render_pareto(minutes: dict[str, int], fine: list[tuple[str, str, int]]) -> 
                 "#",
                 "Fine",
                 "Effort",
-                "Share of hours",
+                "Left",
+                "Share of the hours left",
                 "Outcome",
             ],
             rows,
         )
     )
     cut_tasks, cut_fine, cut_minutes, cut_tier_one = SECOND_CUT
+    first_left = sum(left[task[0]] for tier in (1, 2) for task in tier_tasks(tier))
+    third_left = sum(left[task[0]] for task in tier_tasks(3))
     parts.append(
-        f"Total: {len(TASKS)} tasks, {len(fine)} fine tasks, {hours(total_minutes)}. The second "
-        f"cut had {cut_tasks} tasks and {cut_fine} fine tasks in {hours(cut_minutes)}, and it "
-        f"called {hours(cut_tier_one)} of them its 1 percent.\n"
+        f"Total: {len(TASKS)} tasks, {len(fine)} fine tasks, {hours(total_minutes)}, of which "
+        f"{hours(total_left)} are left. The second cut had {cut_tasks} tasks and {cut_fine} fine "
+        f"tasks in {hours(cut_minutes)}, and it called {hours(cut_tier_one)} of them its 1 percent.\n"
     )
     parts.append(
-        "What is true behind the frame: after tier 3, five of the eight success criteria hold, "
-        "each on the thin slice (validate, profile linter, catalog linter, site build, "
-        "determinism). The other three are content. A task of tier 4 that starts before its tier "
-        "3 dependencies are done is the mistake of the last fifteen days, when content was "
-        "modeled before the guide existed and nothing could be built.\n"
+        "What is true behind the frame: tiers 1 and 2 together are "
+        f"{share(first_left, total_left)} of the hours left, and tier 3 is "
+        f"{share(third_left, total_left)}, not 20. The machinery was built without tests and left "
+        "red, and this is what it costs to make it trustworthy. After tier 3, five of the eight "
+        "success criteria hold, each on the thin slice (validate, profile linter, catalog linter, "
+        "site build, determinism). The other three are content. A task of tier 4 that starts "
+        "before its tier 3 dependencies are done is the mistake of the last fifteen days, when "
+        "content was modeled before the guide existed and nothing could be built.\n"
     )
     parts.append("### Each tier broken down\n")
     for tier, label, _result, _outcome in TIERS:
-        tier_minutes = sum(minutes[task[0]] for task in tier_tasks(tier))
+        tier_left = sum(left[task[0]] for task in tier_tasks(tier))
         parts.append(
-            f"#### Tier {tier}, {label}: {len(tier_tasks(tier))} tasks, {hours(tier_minutes)}\n"
+            f"#### Tier {tier}, {label}: {len(tier_tasks(tier))} tasks, {hours(tier_left)} left\n"
         )
         for breakdown_tier, heading, task_ids, why in BREAKDOWN:
             if breakdown_tier != tier:
                 continue
+            group_left = sum(left[task_id] for task_id in task_ids)
             group_minutes = sum(minutes[task_id] for task_id in task_ids)
             parts.append(
-                f"- **{heading}**, {', '.join(task_ids)}, {hours(group_minutes)}: {why}"
+                f"- **{heading}**, {', '.join(task_ids)}, {hours(group_left)} left of "
+                f"{hours(group_minutes)}: {why}"
             )
         parts.append("")
     return "\n".join(parts)
@@ -1425,6 +1454,8 @@ def main() -> int:
     verify(fine, minutes)
     totals = counts()
     total_minutes = sum(minutes.values())
+    left = minutes_left(minutes, fine)
+    total_left = sum(left.values())
     repo = Path(__file__).resolve().parents[2]
 
     if arguments.check_todo:
@@ -1437,7 +1468,9 @@ def main() -> int:
         return 1 if wrong else 0
 
     if arguments.counts or not arguments.stamp:
-        summary = dict(totals, tasks=len(TASKS), fine=len(fine), minutes=total_minutes)
+        summary = dict(
+            totals, tasks=len(TASKS), fine=len(fine), minutes=total_minutes, left=total_left
+        )
         print(" ".join(f"{key}={value}" for key, value in sorted(summary.items())))
         for task in TASKS:
             print(
@@ -1445,9 +1478,11 @@ def main() -> int:
             )
         for tier, label, _result, _outcome in TIERS:
             tier_minutes = sum(minutes[task[0]] for task in tier_tasks(tier))
+            tier_left = sum(left[task[0]] for task in tier_tasks(tier))
             print(
                 f"tier {tier} {label}: tasks={len(tier_tasks(tier))} "
-                f"minutes={tier_minutes} share={share(tier_minutes, total_minutes)}"
+                f"minutes={tier_minutes} left={tier_left} "
+                f"share_of_hours_left={share(tier_left, total_left)}"
             )
         return 0
 
