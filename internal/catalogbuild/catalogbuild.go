@@ -1,7 +1,6 @@
 package catalogbuild
 
 import (
-	"encoding/json/v2"
 	"fmt"
 	"slices"
 	"strings"
@@ -9,6 +8,7 @@ import (
 	"github.com/larsartmann/erp-command-event-query-flow-graph/internal/manifest"
 	"github.com/larsartmann/erp-command-event-query-flow-graph/internal/model"
 	"github.com/larsartmann/erp-command-event-query-flow-graph/internal/naming"
+	"github.com/larsartmann/erp-command-event-query-flow-graph/internal/palette"
 	"github.com/larsartmann/erp-command-event-query-flow-graph/internal/universe"
 	"github.com/larsartmann/go-cqrs-lite/catalog/v4"
 )
@@ -30,7 +30,6 @@ type builder struct {
 	options Options
 	inner   *catalog.Builder
 	teams   map[string]string
-	sorter  []string
 }
 
 func Build(options Options) (Result, error) {
@@ -46,7 +45,7 @@ func Build(options Options) (Result, error) {
 	b.addServices()
 	b.addDomains()
 	b.addFlows()
-	b.addDecisions()
+	b.addDocs()
 
 	built := b.inner.Build()
 
@@ -112,7 +111,7 @@ func (b *builder) addEntities() {
 
 func (b *builder) addDomains() {
 	for _, group := range b.options.Model.Groups {
-		serviceIDs := b.serviceIDs(groupContexts(b.options.Model, group.ID))
+		serviceIDs := b.serviceIDsInContexts(groupContexts(b.options.Model, group.ID))
 
 		b.inner.AddDomain(catalog.DomainID(group.ID), group.Name, b.options.Versions.Service, group.Summary, serviceIDs...)
 
@@ -162,10 +161,20 @@ func (b *builder) contextIDs(group string) []catalog.DomainID {
 }
 
 func (b *builder) serviceIDs(context string) []catalog.ServiceID {
+	return b.serviceIDsInContexts([]model.Context{{ID: context}})
+}
+
+func (b *builder) serviceIDsInContexts(contexts []model.Context) []catalog.ServiceID {
+	wanted := make(map[string]bool, len(contexts))
+
+	for _, context := range contexts {
+		wanted[context.ID] = true
+	}
+
 	ids := make([]catalog.ServiceID, 0, 8)
 
 	for _, service := range b.options.Model.Services {
-		if context == "" || service.Context == context {
+		if wanted[service.Context] {
 			ids = append(ids, catalog.ServiceID(naming.Kebab(service.ID)))
 		}
 	}
@@ -173,6 +182,16 @@ func (b *builder) serviceIDs(context string) []catalog.ServiceID {
 	slices.Sort(ids)
 
 	return ids
+}
+
+func (b *builder) addDocs() {
+	for _, adr := range b.options.ADRs {
+		b.inner.AddADR(adr)
+	}
+
+	for _, doc := range b.options.Docs {
+		b.inner.AddCustomDoc(doc)
+	}
 }
 
 func ringColor(ring int) string {
@@ -186,14 +205,15 @@ func ringColor(ring int) string {
 	}
 }
 
-func example(raw []byte) any {
-	if len(raw) == 0 {
-		return nil
+func badge(content, color string) catalog.Badge {
+	return catalog.Badge{Content: content, BackgroundColor: catalog.Color(color), TextColor: catalog.Color("white")}
+}
+
+func kindBadge(content string, swatch palette.Swatch) catalog.Badge {
+	text := "white"
+	if !swatch.Dark {
+		text = "black"
 	}
 
-	var value any
-
-	_ = json.Unmarshal(raw, &value)
-
-	return value
+	return catalog.Badge{Content: content, BackgroundColor: catalog.Color(swatch.Name), TextColor: catalog.Color(text)}
 }
